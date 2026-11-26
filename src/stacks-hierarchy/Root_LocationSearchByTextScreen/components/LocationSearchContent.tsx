@@ -140,7 +140,7 @@ export function LocationSearchContent({
     <>
       <View style={[styles.header, borderStyle]}>
         <ScreenReaderAnnouncement message={errorMessage} />
-        <Section style={styles.contentBlock}>
+        <Section style={styles.searchInput}>
           <TextInputSectionItem
             radius="top-bottom"
             label={label}
@@ -257,28 +257,34 @@ const useThemeStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   header: {
     backgroundColor: getThemeColor(theme).background,
     paddingBottom: theme.spacing.medium,
-    paddingLeft: left,
-    paddingRight: right,
+  },
+  // The header content is padded individually, so the favorite chips can
+  // scroll all the way to the screen edges
+  searchInput: {
+    marginLeft: left,
+    marginRight: right,
   },
   errorMessage: {
     margin: theme.spacing.medium,
-    marginLeft: theme.spacing.medium + left,
-    marginRight: theme.spacing.medium + right,
+    marginLeft: left,
+    marginRight: right,
   },
   scrollContent: {
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   withMargin: {
     margin: theme.spacing.medium,
   },
   chipBox: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
   },
   onlyStopPlacesCheckbox: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
   },
   contentBlock: {
     marginHorizontal: theme.spacing.medium,

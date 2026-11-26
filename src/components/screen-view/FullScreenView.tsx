@@ -249,18 +249,20 @@ const ChildrenInNormalScrollView = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
-  headerContainer: {
-    paddingHorizontal: theme.spacing.medium,
-  },
-  childrenContainer: {
-    paddingBottom: theme.spacing.medium,
-    paddingLeft: left,
-    paddingRight: right,
-  },
-  childrenContent: {
-    flexGrow: 1,
-    paddingLeft: left,
-    paddingRight: right,
-  },
-}));
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => {
+  return {
+    headerContainer: {
+      paddingHorizontal: theme.spacing.medium,
+    },
+    childrenContainer: {
+      paddingBottom: theme.spacing.medium,
+      paddingLeft: left - theme.spacing.medium,
+      paddingRight: right - theme.spacing.medium,
+    },
+    childrenContent: {
+      flexGrow: 1,
+      paddingLeft: left - theme.spacing.medium,
+      paddingRight: right - theme.spacing.medium,
+    },
+  };
+});

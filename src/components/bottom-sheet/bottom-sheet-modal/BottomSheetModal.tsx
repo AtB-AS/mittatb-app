@@ -18,7 +18,7 @@ import {Platform, useWindowDimensions, View} from 'react-native';
 import {useBottomSheetStyles} from '../use-bottom-sheet-styles';
 import {ReduceMotion} from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useThemeContext} from '@atb/theme';
+import {useSafeAreaPadding, useThemeContext} from '@atb/theme';
 import {useBottomSheetContext} from '../BottomSheetContext';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
 import {giveFocus} from '@atb/utils/use-focus-on-load';
@@ -74,8 +74,12 @@ export const BottomSheetModal = ({
   const styles = useBottomSheetStyles();
   const {height: screenHeight} = useWindowDimensions();
   const {top: safeAreaTop} = useSafeAreaInsets();
+  const safeAreaPadding = useSafeAreaPadding();
   const [footerHeight, setFooterHeight] = useState(0);
   const {theme} = useThemeContext();
+  // The content applies spacing medium itself
+  const paddingLeft = safeAreaPadding.left - theme.spacing.medium;
+  const paddingRight = safeAreaPadding.right - theme.spacing.medium;
   const focusRef = React.useRef<View>(null);
   const {setIsOpen, isOpen} = useBottomSheetContext();
   const {isScreenReaderEnabled} = useAccessibilityContext();
@@ -118,6 +122,8 @@ export const BottomSheetModal = ({
           style={{
             backgroundColor: theme.color.background.neutral[1].background,
             paddingTop: theme.spacing.large,
+            paddingLeft,
+            paddingRight,
           }}
         >
           <View onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}>
@@ -125,7 +131,13 @@ export const BottomSheetModal = ({
           </View>
         </GorhomBottomSheetFooter>
       ),
-    [Footer, theme.color.background.neutral, theme.spacing.large],
+    [
+      Footer,
+      theme.color.background.neutral,
+      theme.spacing.large,
+      paddingLeft,
+      paddingRight,
+    ],
   );
 
   const canRunCallbacksRef = useRef<boolean>(isOpen);
@@ -215,22 +227,22 @@ const useBottomSheetContent = (
   footerHeight: number,
 ) => {
   const {theme} = useThemeContext();
-  const {
-    bottom: safeAreaBottom,
-    left: safeAreaLeft,
-    right: safeAreaRight,
-  } = useSafeAreaInsets();
+  const {bottom: safeAreaBottom} = useSafeAreaInsets();
+  const safeAreaPadding = useSafeAreaPadding();
+  // The content applies spacing medium itself
+  const paddingLeft = safeAreaPadding.left - theme.spacing.medium;
+  const paddingRight = safeAreaPadding.right - theme.spacing.medium;
 
   const contentContainerStyle = useMemo(
     () => ({
       paddingTop: theme.spacing.medium,
-      paddingLeft: safeAreaLeft,
-      paddingRight: safeAreaRight,
+      paddingLeft,
+      paddingRight,
       paddingBottom:
         Math.max(safeAreaBottom, footerHeight) +
         (footerHeight > 0 ? theme.spacing.large : theme.spacing.medium),
     }),
-    [safeAreaBottom, safeAreaLeft, safeAreaRight, theme, footerHeight],
+    [safeAreaBottom, paddingLeft, paddingRight, theme, footerHeight],
   );
 
   return useMemo(

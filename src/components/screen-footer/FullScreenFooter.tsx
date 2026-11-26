@@ -29,13 +29,11 @@ export function FullScreenFooter({
 }
 
 const useStyles = StyleSheet.createThemeHook(
-  (theme: Theme, {bottom, left, right}) => {
-    return {
-      container: {
-        paddingBottom: bottom + theme.spacing.medium,
-        paddingLeft: theme.spacing.medium + left,
-        paddingRight: theme.spacing.medium + right,
-      },
-    };
-  },
+  (_theme: Theme, {bottom, left, right}) => ({
+    container: {
+      paddingBottom: bottom,
+      paddingLeft: left,
+      paddingRight: right,
+    },
+  }),
 );

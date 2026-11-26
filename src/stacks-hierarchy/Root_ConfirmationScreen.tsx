@@ -54,8 +54,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
     backgroundColor: getThemeColor(theme).background,
   },
   circle: {

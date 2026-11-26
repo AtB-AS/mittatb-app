@@ -109,13 +109,13 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   },
   scrollViewContent: {
     flexDirection: 'row',
-    paddingLeft: theme.spacing.medium + left,
-    paddingRight: theme.spacing.medium + right,
+    paddingLeft: left,
+    paddingRight: right,
     columnGap: theme.spacing.medium,
   },
   header: {
     marginTop: theme.spacing.xLarge,
-    marginLeft: theme.spacing.xLarge + left,
+    marginLeft: left + theme.spacing.medium,
     marginRight: right,
   },
 }));

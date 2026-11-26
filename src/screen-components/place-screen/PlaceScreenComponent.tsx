@@ -146,6 +146,7 @@ export const PlaceScreenComponent = ({
           selectedQuay={selectedQuay}
           onPress={(quayId) => onPressQuay?.(quayId)}
           style={styles.stopPlaceAndQuaySelection}
+          contentContainerStyle={styles.stopPlaceAndQuaySelectionContent}
         />
       </View>
 
@@ -162,6 +163,7 @@ export const PlaceScreenComponent = ({
             testID="departuresContentView"
             stopPlace={place}
             onScroll={onScroll}
+            contentContainerStyle={styles.quayDataContent}
           />
         ) : (
           <StopPlacesView
@@ -175,6 +177,7 @@ export const PlaceScreenComponent = ({
             setShowOnlyFavorites={setShowOnlyFavorites}
             testID="departuresContentView"
             onScroll={onScroll}
+            contentContainerStyle={styles.quayDataContent}
           />
         )}
       </View>
@@ -189,10 +192,17 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   },
   stopPlaceAndQuaySelection: {
     marginBottom: theme.spacing.medium,
-    marginLeft: left,
-    marginRight: right,
   },
-  quayData: {flex: 1, paddingLeft: left, paddingRight: right},
+  // Padding inside the scroll views, so they still span the full width
+  stopPlaceAndQuaySelectionContent: {
+    paddingLeft: left,
+    paddingRight: right,
+  },
+  quayData: {flex: 1},
+  quayDataContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
   messageBox: {
     margin: theme.spacing.medium,
   },

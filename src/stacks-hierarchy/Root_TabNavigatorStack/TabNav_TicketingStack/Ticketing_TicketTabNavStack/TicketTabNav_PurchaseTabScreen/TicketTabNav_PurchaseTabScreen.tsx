@@ -172,9 +172,7 @@ export const TicketTabNav_PurchaseTabScreen = ({navigation}: Props) => {
       scrollEventThrottle={16}
       refreshControl={<RefreshControl {...refreshControlProps} />}
     >
-      <View style={styles.accountWrongMessageContainer}>
-        <ErrorWithAccountMessage style={styles.accountWrongMessage} />
-      </View>
+      <ErrorWithAccountMessage style={styles.accountWrongMessage} />
       <RecentFareContracts
         recentFareContracts={recentFareContracts}
         loading={recentFareContractsLoading}
@@ -231,21 +229,18 @@ export const TicketTabNav_PurchaseTabScreen = ({navigation}: Props) => {
 const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     paddingBottom: theme.spacing.medium,
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   heading: {
     margin: theme.spacing.medium,
     marginLeft: theme.spacing.xLarge,
     marginTop: theme.spacing.large,
   },
-  accountWrongMessageContainer: {
-    paddingLeft: left,
-    paddingRight: right,
-  },
   accountWrongMessage: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
+    marginLeft: left,
+    marginRight: right,
   },
   transferCode: {
     padding: theme.spacing.medium,

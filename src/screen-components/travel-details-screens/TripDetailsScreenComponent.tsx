@@ -472,7 +472,7 @@ const useStyle = StyleSheet.createThemeHook((theme, {left, right}) => ({
   footer: {
     borderTopColor: theme.color.border.primary.background,
     borderTopWidth: theme.border.width.slim,
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
 }));

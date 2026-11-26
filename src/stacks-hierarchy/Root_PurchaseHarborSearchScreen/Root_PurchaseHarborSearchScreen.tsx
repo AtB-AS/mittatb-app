@@ -138,12 +138,12 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom, left, right}) => {
     },
     withPadding: {
       padding: theme.spacing.medium,
-      paddingLeft: theme.spacing.medium + left,
-      paddingRight: theme.spacing.medium + right,
+      paddingLeft: left,
+      paddingRight: right,
     },
     contentBlock: {
-      marginLeft: theme.spacing.medium + left,
-      marginRight: theme.spacing.medium + right,
+      marginLeft: left,
+      marginRight: right,
     },
     scroll: {
       flex: 1,

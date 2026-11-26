@@ -52,7 +52,7 @@ const useStyles = StyleSheet.createThemeHook((theme: Theme, {left, right}) => ({
   },
   error: {
     margin: theme.spacing.medium,
-    marginLeft: theme.spacing.medium + left,
-    marginRight: theme.spacing.medium + right,
+    marginLeft: left,
+    marginRight: right,
   },
 }));

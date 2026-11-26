@@ -467,7 +467,7 @@ const useStyles = StyleSheet.createThemeHook((theme, {right}) => ({
     flex: 1,
   },
   topControls: {
-    right: theme.spacing.medium + right,
+    right,
     alignItems: 'flex-start',
     gap: theme.spacing.medium,
   },

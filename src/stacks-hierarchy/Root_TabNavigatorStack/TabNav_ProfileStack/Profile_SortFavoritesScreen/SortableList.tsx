@@ -70,8 +70,8 @@ const useListStyle = StyleSheet.createThemeHook(
   (theme: Theme, {left, right}) => ({
     container: {
       margin: theme.spacing.medium,
-      marginLeft: theme.spacing.medium + left,
-      marginRight: theme.spacing.medium + right,
+      marginLeft: left,
+      marginRight: right,
     },
     item: {
       marginBottom: theme.spacing.medium,

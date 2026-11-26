@@ -278,8 +278,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   },
   content: {
     padding: theme.spacing.medium,
-    paddingLeft: theme.spacing.medium + left,
-    paddingRight: theme.spacing.medium + right,
+    paddingLeft: left,
+    paddingRight: right,
     rowGap: theme.spacing.large,
   },
 }));

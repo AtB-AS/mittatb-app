@@ -136,8 +136,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   },
   mainView: {
     padding: theme.spacing.large,
-    paddingLeft: theme.spacing.large + left,
-    paddingRight: theme.spacing.large + right,
+    paddingLeft: left + theme.spacing.small,
+    paddingRight: right + theme.spacing.small,
   },
   title: {
     textAlign: 'center',

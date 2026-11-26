@@ -120,10 +120,10 @@ const useStyles = StyleSheet.createThemeHook(
       container: {
         gap: theme.spacing.medium,
         backgroundColor: 'black',
-        paddingTop: top + theme.spacing.medium,
+        paddingTop: top,
         paddingBottom: theme.spacing.medium,
-        paddingLeft: left,
-        paddingRight: right,
+        paddingLeft: left - theme.spacing.medium,
+        paddingRight: right - theme.spacing.medium,
       },
       header: {
         flexDirection: 'row',
@@ -146,9 +146,9 @@ const useStyles = StyleSheet.createThemeHook(
         flexGrow: 1,
         justifyContent: 'center',
         padding: theme.spacing.medium,
-        paddingBottom: bottom + theme.spacing.medium,
-        paddingLeft: left + theme.spacing.medium,
-        paddingRight: right + theme.spacing.medium,
+        paddingBottom: bottom,
+        paddingLeft: left,
+        paddingRight: right,
       },
     };
   },

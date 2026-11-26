@@ -783,7 +783,7 @@ const useStyles = StyleSheet.createThemeHook((theme, {top, bottom}) => ({
   paymentInProgressScreen: {
     flex: 1,
     marginHorizontal: theme.spacing.medium,
-    marginBottom: theme.spacing.medium + bottom,
+    marginBottom: bottom,
     marginTop: top,
   },
   loading: {

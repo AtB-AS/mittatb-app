@@ -296,8 +296,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     paddingTop: theme.spacing.medium,
   },
   scrollContent: {
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   errorMessageBox: {
     marginHorizontal: theme.spacing.medium,

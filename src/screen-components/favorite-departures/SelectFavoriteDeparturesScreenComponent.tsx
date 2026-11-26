@@ -80,6 +80,7 @@ export const SelectFavoriteDeparturesScreenComponent = ({
           onNavigateToQuay={onNavigateToQuay}
           onComplete={onComplete}
           onScroll={onScroll}
+          contentContainerStyle={styles.quayDataContent}
         />
       </View>
     </View>
@@ -98,8 +99,17 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   stopPlaceAndQuaySelection: {
     paddingBottom: theme.spacing.medium,
   },
-  quayData: {flex: 1, paddingLeft: left, paddingRight: right},
-  content: {flex: 1, paddingLeft: left, paddingRight: right},
+  quayData: {flex: 1},
+  // Padding inside the list, so it still spans the full width
+  quayDataContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
+  content: {
+    flex: 1,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
   messageBox: {
     margin: theme.spacing.medium,
   },

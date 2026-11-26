@@ -249,13 +249,13 @@ const useThemeStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     padding: theme.spacing.medium,
   },
   searchBar: {
-    paddingLeft: theme.spacing.medium + left,
-    paddingRight: theme.spacing.medium + right,
+    paddingLeft: left,
+    paddingRight: right,
   },
   contentBlock: {
     margin: theme.spacing.medium,
-    marginLeft: theme.spacing.medium + left,
-    marginRight: theme.spacing.medium + right,
+    marginLeft: left,
+    marginRight: right,
   },
   scroll: {
     flex: 1,

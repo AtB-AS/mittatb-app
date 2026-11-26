@@ -58,8 +58,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     alignItems: 'center',
   },
   textContent: {
-    paddingLeft: theme.spacing.large + left,
-    paddingRight: theme.spacing.large + right,
+    paddingLeft: left + theme.spacing.small,
+    paddingRight: right + theme.spacing.small,
     marginBottom: theme.spacing.xLarge,
     boxShadow: 'inset 0',
   },

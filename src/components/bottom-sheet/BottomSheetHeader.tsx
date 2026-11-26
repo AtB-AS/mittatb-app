@@ -89,52 +89,54 @@ export const BottomSheetHeader = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
-  headerContainer: {
-    flexDirection: 'column',
-    paddingLeft: left,
-    paddingRight: right,
-  },
-  headerContent: {
-    flexDirection: 'row',
-    gap: theme.spacing.small,
-    paddingBottom: theme.spacing.large,
-    paddingRight: theme.spacing.medium,
-    alignItems: 'center',
-  },
-  headerNodeContainer: {
-    flex: 1,
-    paddingLeft: theme.spacing.medium,
-    paddingRight: theme.spacing.medium,
-    paddingBottom: theme.spacing.small,
-  },
-  headerLeft: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing.medium,
-    paddingLeft: theme.spacing.large,
-  },
-  headingWrapper: {
-    gap: theme.spacing.xSmall,
-    flexShrink: 1,
-  },
-  headerRight: {
-    paddingHorizontal: theme.spacing.medium,
-    paddingVertical: theme.spacing.xSmall,
-    alignSelf: 'flex-start',
-  },
-  dismissButton: {
-    gap: theme.spacing.xSmall,
-    flexDirection: 'row',
-  },
-  handleIndicatorStyle: {
-    backgroundColor: theme.color.foreground.inverse.secondary,
-    width: 75,
-    height: 6,
-    alignSelf: 'center',
-    borderRadius: theme.border.radius.regular,
-    marginBottom: theme.spacing.medium,
-    marginTop: theme.spacing.small,
-  },
-}));
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => {
+  return {
+    headerContainer: {
+      flexDirection: 'column',
+      paddingLeft: left - theme.spacing.medium,
+      paddingRight: right - theme.spacing.medium,
+    },
+    headerContent: {
+      flexDirection: 'row',
+      gap: theme.spacing.small,
+      paddingBottom: theme.spacing.large,
+      paddingRight: theme.spacing.medium,
+      alignItems: 'center',
+    },
+    headerNodeContainer: {
+      flex: 1,
+      paddingLeft: theme.spacing.medium,
+      paddingRight: theme.spacing.medium,
+      paddingBottom: theme.spacing.small,
+    },
+    headerLeft: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.medium,
+      paddingLeft: theme.spacing.large,
+    },
+    headingWrapper: {
+      gap: theme.spacing.xSmall,
+      flexShrink: 1,
+    },
+    headerRight: {
+      paddingHorizontal: theme.spacing.medium,
+      paddingVertical: theme.spacing.xSmall,
+      alignSelf: 'flex-start',
+    },
+    dismissButton: {
+      gap: theme.spacing.xSmall,
+      flexDirection: 'row',
+    },
+    handleIndicatorStyle: {
+      backgroundColor: theme.color.foreground.inverse.secondary,
+      width: 75,
+      height: 6,
+      alignSelf: 'center',
+      borderRadius: theme.border.radius.regular,
+      marginBottom: theme.spacing.medium,
+      marginTop: theme.spacing.small,
+    },
+  };
+});

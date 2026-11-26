@@ -218,8 +218,8 @@ export {FareZonesSelectorMap};
 
 const useMapStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   saveButton: {
-    marginLeft: theme.spacing.medium + left,
-    marginRight: theme.spacing.medium + right,
+    marginLeft: left,
+    marginRight: right,
   },
   bottomControls: {
     position: 'absolute',
@@ -229,7 +229,7 @@ const useMapStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   mapControls: {
     position: 'absolute',
     bottom: theme.spacing.medium,
-    right: theme.spacing.medium + right,
+    right,
   },
   waitingForInitialCoords: {
     flex: 1,

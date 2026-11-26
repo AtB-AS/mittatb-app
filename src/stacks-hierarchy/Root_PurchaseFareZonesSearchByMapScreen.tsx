@@ -108,8 +108,8 @@ const useMapStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     marginHorizontal: theme.spacing.medium,
   },
   selectorButtonsContainer: {
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   selectorButtons: {
     margin: theme.spacing.medium,

@@ -150,7 +150,7 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   },
   sectionListContent: {
     gap: theme.spacing.medium,
-    paddingLeft: theme.spacing.medium + left,
-    paddingRight: theme.spacing.medium + right,
+    paddingLeft: left,
+    paddingRight: right,
   },
 }));

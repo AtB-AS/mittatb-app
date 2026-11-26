@@ -799,8 +799,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     flex: 1,
   },
   scrollContent: {
-    paddingLeft: left,
-    paddingRight: right,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   icons: {
     flexDirection: 'row',

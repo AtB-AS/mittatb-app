@@ -71,8 +71,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     justifyContent: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: theme.spacing.medium + left,
-    marginRight: theme.spacing.medium + right,
+    marginLeft: left,
+    marginRight: right,
   },
   icon: {
     alignItems: 'center',
