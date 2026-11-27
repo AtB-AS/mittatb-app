@@ -85,7 +85,7 @@ export const FavoriteDialogSheet = ({
       Footer={Footer}
       testID="chooseFavorite"
     >
-      <View style={styles.text} accessible={true}>
+      <View accessible={true}>
         <ThemeText>
           {t(
             DeparturesTexts.favoriteDialogSheet.description(
@@ -100,9 +100,6 @@ export const FavoriteDialogSheet = ({
 };
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
-  text: {
-    marginHorizontal: theme.spacing.medium,
-  },
   buttonContainer: {
     gap: theme.spacing.small,
   },

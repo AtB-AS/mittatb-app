@@ -76,7 +76,7 @@ export const Profile_DefaultUserProfileScreen = ({navigation}: Props) => {
 
 const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
   content: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     rowGap: theme.spacing.small,
   },
 }));

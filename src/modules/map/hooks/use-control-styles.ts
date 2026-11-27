@@ -1,11 +1,13 @@
-import {useThemeContext} from '@atb/theme';
+import {getHorizontalMargins, useThemeContext} from '@atb/theme';
 import {useMemo} from 'react';
 import {ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 export function useControlPositionsStyle(extraPaddingBottom = false) {
-  const {top, bottom} = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
+  const {top, bottom} = insets;
   const {theme} = useThemeContext();
+  const {left, right} = getHorizontalMargins(theme, insets);
 
   return useMemo<{
     [key in
@@ -18,7 +20,7 @@ export function useControlPositionsStyle(extraPaddingBottom = false) {
       backArrowContainer: {
         position: 'absolute',
         top: top + theme.spacing.medium,
-        left: theme.spacing.medium,
+        left,
       },
 
       mapButtonsContainer: {
@@ -27,15 +29,15 @@ export function useControlPositionsStyle(extraPaddingBottom = false) {
       },
 
       mapButtonsContainerRight: {
-        right: theme.spacing.medium,
+        right,
       },
 
       topRightContainer: {
         position: 'absolute',
         top: top + theme.spacing.xSmall,
-        right: theme.spacing.medium,
+        right,
       },
     }),
-    [top, theme.spacing, extraPaddingBottom, bottom],
+    [top, theme.spacing, left, right, extraPaddingBottom, bottom],
   );
 }

@@ -493,7 +493,7 @@ export const Profile_RootScreen = ({navigation}: ProfileProps) => {
 const useProfileHomeStyle = StyleSheet.createThemeHook((theme: Theme) => ({
   contentContainer: {
     rowGap: theme.spacing.medium,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   mediumGap: {
     rowGap: theme.spacing.medium,

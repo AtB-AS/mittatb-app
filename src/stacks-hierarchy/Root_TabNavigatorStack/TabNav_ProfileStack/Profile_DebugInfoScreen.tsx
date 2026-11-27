@@ -802,7 +802,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   section: {
     marginTop: theme.spacing.large,
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
   },
   buttons: {

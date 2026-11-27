@@ -179,7 +179,7 @@ const flowHorizontallyAndTopAlignVertically: ViewStyle = {
   alignItems: 'flex-start',
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, _insets, {width}) => ({
   snackbarContainer: {
     position: 'absolute',
     width: '100%',
@@ -191,7 +191,9 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     ...shadows,
     ...flowHorizontallyAndTopAlignVertically,
     backgroundColor: getThemeColor(theme).background,
-    width: '88%',
+    // Relative to the window, as the snackbar parent may be inside the
+    // horizontal margins
+    width: width * 0.88,
     padding: theme.spacing.medium,
     borderRadius: theme.border.radius.regular,
     gap: theme.spacing.small,

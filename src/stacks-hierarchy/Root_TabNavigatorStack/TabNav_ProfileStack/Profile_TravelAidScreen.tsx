@@ -107,7 +107,7 @@ export const Profile_TravelAidScreen = ({navigation}: Props) => {
 
 const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
   content: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     rowGap: theme.spacing.small,
   },
   buttonContainer: {

@@ -114,6 +114,6 @@ export const Root_ChooseTicketRecipientScreen = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
   },
 }));

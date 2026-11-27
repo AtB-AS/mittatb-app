@@ -68,7 +68,7 @@ export function SortableList({
 }
 const useListStyle = StyleSheet.createThemeHook((theme: Theme) => ({
   container: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   item: {
     marginBottom: theme.spacing.medium,

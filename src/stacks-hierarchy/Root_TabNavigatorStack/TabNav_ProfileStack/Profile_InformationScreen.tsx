@@ -155,6 +155,6 @@ export const Profile_InformationScreen = ({navigation}: Props) => {
 const useStyle = StyleSheet.createThemeHook((theme: Theme) => ({
   contentContainer: {
     rowGap: theme.spacing.small,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
 }));

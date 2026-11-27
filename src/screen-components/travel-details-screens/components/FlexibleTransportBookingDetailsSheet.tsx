@@ -150,7 +150,6 @@ const useStyle = StyleSheet.createThemeHook((theme) => ({
   container: {
     backgroundColor: theme.color.surface.neutral.strong.background,
     borderRadius: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
     flex: 1,
   },
   messageBoxContainer: {

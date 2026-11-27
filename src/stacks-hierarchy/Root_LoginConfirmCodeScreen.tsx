@@ -181,7 +181,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     paddingBottom: theme.spacing.xLarge,
   },
   contentContainerStyle: {
-    paddingHorizontal: theme.spacing.large,
+    paddingHorizontal: theme.spacing.small,
     paddingBottom: theme.spacing.xLarge,
   },
   title: {

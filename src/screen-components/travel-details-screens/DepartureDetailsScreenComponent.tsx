@@ -316,7 +316,7 @@ export const DepartureDetailsScreenComponent = ({
           title: t(DepartureDetailsTexts.header.alternateTitle),
         }}
         headerContent={(focusRef) => (
-          <View style={styles.headerContent}>
+          <View>
             <View
               style={styles.headerContainer}
               ref={focusRef}
@@ -996,7 +996,6 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
     flex: 1,
     marginRight: theme.spacing.medium,
   },
-  headerContent: {marginHorizontal: theme.spacing.medium},
   date: {
     alignItems: 'center',
   },
@@ -1058,7 +1057,7 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
     marginBottom: theme.spacing.medium,
   },
   scrollView__content: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     paddingBottom: theme.spacing.large,
   },
   boardingInfo: {

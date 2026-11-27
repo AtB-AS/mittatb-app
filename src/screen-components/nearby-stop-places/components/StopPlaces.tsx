@@ -60,7 +60,7 @@ export const StopPlaces = ({
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     rowGap: theme.spacing.small,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     marginTop: 0,
   },
   noStopMessage: {

@@ -7,6 +7,7 @@ import {ExploreLocationMap} from '@atb/modules/map';
 import {Location} from '@atb/modules/favorites';
 import {RootStackScreenProps} from '@atb/stacks-hierarchy/navigation-types';
 import {usePendingLocationSearchStore} from './Root_LocationSearchByTextScreen/use-location-search-store';
+import {HorizontalMarginsView} from '@atb/components/screen-layout';
 
 export type Props = RootStackScreenProps<'Root_LocationSearchByMapScreen'>;
 
@@ -30,11 +31,13 @@ export const Root_LocationSearchByMapScreen: React.FC<Props> = ({
   const {t} = useTranslation();
   return (
     <View style={styles.container}>
-      <FullScreenHeader
-        title={t(LocationSearchTexts.mapSelection.header.title)}
-        leftButton={{type: 'back'}}
-        showBorder={false}
-      />
+      <HorizontalMarginsView>
+        <FullScreenHeader
+          title={t(LocationSearchTexts.mapSelection.header.title)}
+          leftButton={{type: 'back'}}
+          showBorder={false}
+        />
+      </HorizontalMarginsView>
       <ExploreLocationMap
         onLocationSelect={onLocationSelect}
         initialLocation={initialLocation}

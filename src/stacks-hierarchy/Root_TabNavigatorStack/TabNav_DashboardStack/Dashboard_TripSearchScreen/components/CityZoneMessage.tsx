@@ -45,7 +45,6 @@ export const CityZoneMessage: React.FC<CityZoneMessageProps> = ({
   to,
   onDismiss,
 }) => {
-  const style = useStyle();
   const {t} = useTranslation();
   const {cityZones} = useFirestoreConfigurationContext();
   const enabledCityZones = cityZones.filter((cityZone) => cityZone.enabled);
@@ -63,7 +62,7 @@ export const CityZoneMessage: React.FC<CityZoneMessageProps> = ({
 
   if (actionButtons.length > 0) {
     return (
-      <Section style={style.cityZoneMessage}>
+      <Section>
         <CityZoneBox
           message={t(CityBoxMessageTexts.message(fromCityZone.name))}
           onDismiss={onDismiss}
@@ -198,9 +197,6 @@ const useActionButtons = (cityZone?: CityZone) => {
 };
 
 export const useStyle = StyleSheet.createThemeHook((theme) => ({
-  cityZoneMessage: {
-    marginHorizontal: theme.spacing.medium,
-  },
   container: {
     padding: theme.spacing.medium,
     borderRadius: theme.border.radius.regular,

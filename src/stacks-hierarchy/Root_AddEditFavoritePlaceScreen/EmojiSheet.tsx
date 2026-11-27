@@ -111,7 +111,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
 
   categoryOuter: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   categoryInner: {
     flexWrap: 'wrap',

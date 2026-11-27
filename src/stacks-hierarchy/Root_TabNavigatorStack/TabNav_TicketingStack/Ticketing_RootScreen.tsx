@@ -10,6 +10,7 @@ import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
 import {TicketingScreenProps} from './navigation-types';
 import {useNestedProfileScreenParams} from '@atb/utils/use-nested-profile-screen-params';
 import {BonusBalanceButton} from '@atb/modules/bonus';
+import {HorizontalMarginsView} from '@atb/components/screen-layout';
 
 type Props = TicketingScreenProps<'Ticketing_RootScreen'>;
 
@@ -26,21 +27,23 @@ export const Ticketing_RootScreen = ({navigation}: Props) => {
 
   return (
     <View style={styles.container}>
-      <FullScreenHeader
-        showBorder={false}
-        globalMessageContext={GlobalMessageContextEnum.appTicketing}
-      />
-      <View style={styles.headingContainer}>
-        <ScreenHeading
-          ref={focusRef}
-          text={t(TicketingTexts.header.title)}
-          isLarge={true}
+      <HorizontalMarginsView>
+        <FullScreenHeader
+          showBorder={false}
+          globalMessageContext={GlobalMessageContextEnum.appTicketing}
         />
-        <BonusBalanceButton
-          onPress={onNavigateToBonusScreen}
-          style={styles.bonusBalanceButton}
-        />
-      </View>
+        <View style={styles.headingContainer}>
+          <ScreenHeading
+            ref={focusRef}
+            text={t(TicketingTexts.header.title)}
+            isLarge={true}
+          />
+          <BonusBalanceButton
+            onPress={onNavigateToBonusScreen}
+            style={styles.bonusBalanceButton}
+          />
+        </View>
+      </HorizontalMarginsView>
       <Ticketing_TicketTabNavStack />
     </View>
   );
@@ -56,7 +59,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     alignItems: 'center',
     rowGap: theme.spacing.small,
     paddingBottom: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
   },
   bonusBalanceButton: {
     marginLeft: 'auto',

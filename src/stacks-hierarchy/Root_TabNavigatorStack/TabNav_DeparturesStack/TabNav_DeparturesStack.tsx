@@ -10,6 +10,10 @@ import {Departures_TravelDetailsMapScreen} from './Departures_TravelDetailsMapSc
 import {Departures_PlaceScreen} from './Departures_PlaceScreen';
 import {screenOptions} from '@atb/stacks-hierarchy/navigation-utils';
 import {Departures_TravelAidScreen} from './Departures_TravelAidScreen';
+import {
+  fullWidthScreenLayout,
+  paddedScreenLayout,
+} from '@atb/components/screen-layout';
 
 const Stack = createStackNavigator<DeparturesStackParams>();
 
@@ -17,6 +21,7 @@ export const TabNav_DeparturesStack = ({}: RootDeparturesScreenProps) => {
   return (
     <Stack.Navigator
       initialRouteName="Departures_NearbyStopPlacesScreen"
+      screenLayout={paddedScreenLayout}
       screenOptions={screenOptions(TransitionPresets.SlideFromRightIOS, {
         headerShown: false,
       })}
@@ -37,6 +42,8 @@ export const TabNav_DeparturesStack = ({}: RootDeparturesScreenProps) => {
       <Stack.Screen
         name="Departures_TravelDetailsMapScreen"
         component={Departures_TravelDetailsMapScreen}
+        // Map rendered edge to edge
+        layout={fullWidthScreenLayout}
       />
       <Stack.Screen
         name="Departures_TravelAidScreen"

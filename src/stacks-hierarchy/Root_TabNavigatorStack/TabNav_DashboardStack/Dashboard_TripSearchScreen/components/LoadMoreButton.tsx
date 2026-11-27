@@ -5,6 +5,7 @@ import {ThemeText} from '@atb/components/text';
 import {ThemeIcon} from '@atb/components/theme-icon';
 import {TripSearchTexts, useTranslation} from '@atb/translations';
 import {StyleSheet} from '@atb/theme';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = {
   loadMoreTrips?: () => void;
@@ -21,6 +22,7 @@ export const LoadMoreButton = ({
 }: Props) => {
   const {t} = useTranslation();
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
 
   if (tripsIsError || !tripSearchEnabled || isSearching || !loadMoreTrips)
     return null;
@@ -29,7 +31,7 @@ export const LoadMoreButton = ({
     <NativeTouchable
       variant="block"
       onPress={loadMoreTrips}
-      style={styles.loadMoreButton}
+      style={[fullWidthStyles.container, styles.loadMoreButton]}
       testID="loadMoreButton"
     >
       <ThemeIcon color="secondary" svg={ExpandMore} size="normal" />

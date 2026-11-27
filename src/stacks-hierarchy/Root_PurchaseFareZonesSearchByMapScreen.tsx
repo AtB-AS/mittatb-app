@@ -10,6 +10,7 @@ import {
 } from '@atb/modules/fare-zones-selector';
 import {useParamAsState} from '@atb/utils/use-param-as-state';
 import {usePreviousZonesStore} from '@atb/modules/purchase-selection';
+import {HorizontalMarginsView} from '@atb/components/screen-layout';
 
 type Props = RootStackScreenProps<'Root_PurchaseFareZonesSearchByMapScreen'>;
 
@@ -60,23 +61,25 @@ export const Root_PurchaseFareZonesSearchByMapScreen = ({
 
   return (
     <View style={styles.container}>
-      <FullScreenHeader
-        showBorder={false}
-        title={
-          isApplicableOnSingleZoneOnly
-            ? t(FareZonesTexts.header.title.singleZone)
-            : t(FareZonesTexts.header.title.multipleZone)
-        }
-        leftButton={{type: 'back', onPress: onSave}}
-      />
+      <HorizontalMarginsView>
+        <FullScreenHeader
+          showBorder={false}
+          title={
+            isApplicableOnSingleZoneOnly
+              ? t(FareZonesTexts.header.title.singleZone)
+              : t(FareZonesTexts.header.title.multipleZone)
+          }
+          leftButton={{type: 'back', onPress: onSave}}
+        />
 
-      <FareZonesSelectorButtons
-        selection={selection}
-        selectNext={selectNext}
-        onVenueSearchClick={onVenueSearchClick}
-        isApplicableOnSingleZoneOnly={isApplicableOnSingleZoneOnly}
-        style={styles.selectorButtons}
-      />
+        <FareZonesSelectorButtons
+          selection={selection}
+          selectNext={selectNext}
+          onVenueSearchClick={onVenueSearchClick}
+          isApplicableOnSingleZoneOnly={isApplicableOnSingleZoneOnly}
+          style={styles.selectorButtons}
+        />
+      </HorizontalMarginsView>
 
       <FareZonesSelectorMap
         selection={selection}
@@ -106,6 +109,6 @@ const useMapStyles = StyleSheet.createThemeHook((theme) => ({
     marginHorizontal: theme.spacing.medium,
   },
   selectorButtons: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
 }));

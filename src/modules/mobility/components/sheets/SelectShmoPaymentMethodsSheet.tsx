@@ -102,7 +102,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     paddingBottom: theme.spacing.small,
   },
   paymentMethods: {
-    paddingHorizontal: theme.spacing.medium,
     paddingBottom: theme.spacing.medium,
     gap: theme.spacing.xSmall,
   },

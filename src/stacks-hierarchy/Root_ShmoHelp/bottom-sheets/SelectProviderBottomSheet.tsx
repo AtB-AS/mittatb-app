@@ -49,7 +49,7 @@ export const SelectProviderBottomSheet = ({
       }}
     >
       <>
-        <ThemeText style={styles.content}>
+        <ThemeText>
           {qrScanFailed
             ? t(ParkingViolationTexts.selectProvider.qrFailedDescription)
             : t(ParkingViolationTexts.selectProvider.description)}
@@ -57,7 +57,6 @@ export const SelectProviderBottomSheet = ({
         <ScrollView style={styles.providerList}>
           <SelectGroup
             mode="radio"
-            style={styles.content}
             items={providers}
             onSelect={setSelectedProvider}
             keyExtractor={(provider) => 'provider' + provider.id}
@@ -80,7 +79,7 @@ export const SelectProviderBottomSheet = ({
             )}
           />
         </ScrollView>
-        <View style={[styles.content, styles.footer]}>
+        <View style={styles.footer}>
           <Button
             surfaceColor="accent"
             expanded={true}
@@ -98,9 +97,6 @@ export const SelectProviderBottomSheet = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
-    content: {
-      marginHorizontal: theme.spacing.medium,
-    },
     providerList: {
       marginTop: theme.spacing.medium,
       flexGrow: 1,

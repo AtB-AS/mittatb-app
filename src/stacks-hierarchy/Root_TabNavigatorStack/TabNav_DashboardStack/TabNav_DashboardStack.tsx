@@ -10,6 +10,10 @@ import {Dashboard_PlaceScreen} from '@atb/stacks-hierarchy/Root_TabNavigatorStac
 import {Dashboard_FavoriteDeparturesScreen} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_DashboardStack/Dashboard_FavoriteDeparturesScreen';
 import {Dashboard_TripDetailsScreen} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_DashboardStack/Dashboard_TripDetailsScreen';
 import {screenOptions} from '@atb/stacks-hierarchy/navigation-utils';
+import {
+  fullWidthScreenLayout,
+  paddedScreenLayout,
+} from '@atb/components/screen-layout';
 import {Dashboard_TravelAidScreen} from './Dashboard_TravelAidScreen';
 import {Dashboard_SelectFavoriteDeparturesScreen} from './Dashboard_SelectFavoriteDeparturesScreen';
 
@@ -19,6 +23,7 @@ export const TabNav_DashboardStack = () => {
   return (
     <Stack.Navigator
       initialRouteName="Dashboard_RootScreen"
+      screenLayout={paddedScreenLayout}
       screenOptions={screenOptions(TransitionPresets.SlideFromRightIOS, {
         headerShown: false,
       })}
@@ -42,6 +47,8 @@ export const TabNav_DashboardStack = () => {
       <Stack.Screen
         name="Dashboard_TravelDetailsMapScreen"
         component={Dashboard_TravelDetailsMapScreen}
+        // Renders a map edge to edge
+        layout={fullWidthScreenLayout}
       />
       <Stack.Screen
         name="Dashboard_NearbyStopPlacesScreen"

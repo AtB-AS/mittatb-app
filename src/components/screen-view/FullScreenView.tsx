@@ -17,6 +17,7 @@ import {FullScreenFooter} from '../screen-footer';
 import {ContrastColor} from '@atb/theme/colors';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
 import {useLayout} from '@atb/utils/use-layout';
+import {useScreenBackgroundColor} from '../screen-layout';
 
 type Props = {
   headerProps: Omit<ScreenHeaderProps, 'showBorder' | 'textOpacity'>;
@@ -55,6 +56,7 @@ export function FullScreenView(props: Props) {
   const backgroundColor = (
     props.contentColor ?? theme.color.background.neutral[1]
   ).background;
+  useScreenBackgroundColor(backgroundColor);
 
   const {isScreenReaderEnabled} = useAccessibilityContext();
 

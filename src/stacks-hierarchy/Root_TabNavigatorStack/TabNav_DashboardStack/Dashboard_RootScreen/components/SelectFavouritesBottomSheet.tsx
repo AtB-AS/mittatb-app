@@ -192,7 +192,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     },
     flatListArea: {
       backgroundColor: getThemeColor(theme).background,
-      marginHorizontal: theme.spacing.medium,
       borderRadius: theme.border.radius.regular,
     },
     selectableDeparture: {

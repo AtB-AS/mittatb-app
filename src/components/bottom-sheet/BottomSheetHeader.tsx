@@ -97,13 +97,10 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     flexDirection: 'row',
     gap: theme.spacing.small,
     paddingBottom: theme.spacing.large,
-    paddingRight: theme.spacing.medium,
     alignItems: 'center',
   },
   headerNodeContainer: {
     flex: 1,
-    paddingLeft: theme.spacing.medium,
-    paddingRight: theme.spacing.medium,
     paddingBottom: theme.spacing.small,
   },
   headerLeft: {
@@ -111,7 +108,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.medium,
-    paddingLeft: theme.spacing.large,
+    paddingLeft: theme.spacing.small,
   },
   headingWrapper: {
     gap: theme.spacing.xSmall,

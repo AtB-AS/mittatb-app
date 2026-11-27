@@ -36,7 +36,7 @@ export const TravellerSelectionSheetContent = ({
   }, [userCountState.state, baggageCountState.state, updateCurrentSelection]);
 
   return (
-    <View style={styles.container}>
+    <View>
       {!!message && (
         <Section style={styles.messageContainer}>
           <MessageSectionItem
@@ -61,9 +61,6 @@ export const TravellerSelectionSheetContent = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
-    container: {
-      marginHorizontal: theme.spacing.medium,
-    },
     messageContainer: {
       marginBottom: theme.spacing.medium,
     },

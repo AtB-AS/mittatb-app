@@ -11,6 +11,10 @@ import {useGetHasReservationOrAvailableFareContract} from '@atb/modules/ticketin
 import {ThemedTicket} from '@atb/theme/ThemedAssets';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {LogIn} from '@atb/assets/svg/mono-icons/profile';
+import {
+  useFullWidthStyles,
+  useScreenBackgroundColor,
+} from '@atb/components/screen-layout';
 
 const getThemeColor = (theme: Theme) => theme.color.background.accent[0];
 
@@ -23,10 +27,12 @@ export const Root_LoginRequiredForFareProductScreen = ({
   const {enable_vipps_login} = useRemoteConfigContext();
   const {t} = useTranslation();
   const styles = useThemeStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {theme} = useThemeContext();
   const focusRef = useFocusOnLoad(navigation);
 
   const themeColor = getThemeColor(theme);
+  useScreenBackgroundColor(themeColor.background);
 
   const getHasReservationOrAvailableFareContract =
     useGetHasReservationOrAvailableFareContract();
@@ -52,7 +58,7 @@ export const Root_LoginRequiredForFareProductScreen = ({
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.mainView}>
+      <View style={[styles.mainView, fullWidthStyles.container]}>
         <ThemedTicket style={styles.illustration} width={100} height={87} />
         <View accessible={true} accessibilityRole="header" ref={focusRef}>
           <ThemeText
@@ -119,7 +125,8 @@ const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
   buttonView: {
     marginTop: theme.spacing.medium,
     gap: theme.spacing.medium,
-    padding: theme.spacing.xLarge,
+    paddingVertical: theme.spacing.xLarge,
+    paddingHorizontal: theme.spacing.medium,
   },
   illustration: {
     alignSelf: 'center',

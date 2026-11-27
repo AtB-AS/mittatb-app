@@ -67,10 +67,9 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
       justifyContent: 'center',
       gap: theme.spacing.medium,
       padding: theme.spacing.medium,
-      margin: theme.spacing.medium,
+      marginVertical: theme.spacing.medium,
     },
     footer: {
-      marginHorizontal: theme.spacing.medium,
       marginTop: theme.spacing.medium,
     },
   };

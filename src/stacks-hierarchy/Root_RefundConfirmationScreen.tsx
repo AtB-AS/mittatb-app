@@ -152,7 +152,7 @@ export function Root_RefundConfirmationScreen({navigation, route}: Props) {
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   content: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     gap: theme.spacing.medium,
   },
   descriptionRow: {

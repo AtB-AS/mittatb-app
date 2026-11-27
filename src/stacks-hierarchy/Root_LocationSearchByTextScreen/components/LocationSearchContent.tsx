@@ -34,6 +34,7 @@ import {RequestError, toAxiosErrorKind} from '@atb/api/utils';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Loading} from '@atb/components/loading';
 import {useScrollBorder} from '@atb/utils/use-scroll-border';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type LocationSearchContentProps = {
   label: string;
@@ -63,6 +64,7 @@ export function LocationSearchContent({
   onlyStopPlacesCheckboxInitialState,
 }: LocationSearchContentProps) {
   const styles = useThemeStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {favorites} = useFavoritesContext();
   const {history, addSearchEntry} = useSearchHistoryContext();
   const {t} = useTranslation();
@@ -138,9 +140,16 @@ export function LocationSearchContent({
 
   return (
     <>
-      <View style={[styles.header, borderStyle]}>
+      <View
+        style={[
+          styles.header,
+          fullWidthStyles.container,
+          fullWidthStyles.content,
+          borderStyle,
+        ]}
+      >
         <ScreenReaderAnnouncement message={errorMessage} />
-        <Section style={styles.contentBlock}>
+        <Section>
           <TextInputSectionItem
             radius="top-bottom"
             label={label}
@@ -165,12 +174,14 @@ export function LocationSearchContent({
         </Section>
 
         {searchBarIsEmpty && (
-          <FavoriteChips
-            onSelectLocation={onSelect}
-            onMapSelection={onMapSelection}
-            chipTypes={favoriteChipTypes}
-            style={styles.chipBox}
-          />
+          <View style={fullWidthStyles.container}>
+            <FavoriteChips
+              onSelectLocation={onSelect}
+              onMapSelection={onMapSelection}
+              chipTypes={favoriteChipTypes}
+              style={[styles.chipBox, fullWidthStyles.content]}
+            />
+          </View>
         )}
         {isOnlyStopPlacesCheckboxEnabled && (
           <CheckboxWithLabel
@@ -197,7 +208,7 @@ export function LocationSearchContent({
       )}
       <ScrollView
         style={{...styles.fullFlex}}
-        contentContainerStyle={[styles.contentBlock, {paddingBottom: bottom}]}
+        contentContainerStyle={{paddingBottom: bottom}}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={() => Keyboard.dismiss()}
         onScroll={onScroll}
@@ -255,15 +266,13 @@ const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
     paddingBottom: theme.spacing.medium,
   },
   withMargin: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   chipBox: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
   },
   onlyStopPlacesCheckbox: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
   },
   contentBlock: {
     marginHorizontal: theme.spacing.medium,

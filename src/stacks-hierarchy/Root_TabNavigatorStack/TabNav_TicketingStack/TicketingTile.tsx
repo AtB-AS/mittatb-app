@@ -88,7 +88,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     width: '100%',
     flexShrink: 1,
     alignSelf: 'stretch',
-    marginRight: theme.spacing.medium,
     padding: theme.spacing.xLarge,
     paddingBottom: theme.spacing.xLarge - 2 * theme.border.width.medium,
     borderBottomWidth: 2 * theme.border.width.medium,

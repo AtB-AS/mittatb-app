@@ -68,6 +68,6 @@ export const Profile_TravelTokenScreen = ({navigation}: Props) => {
 const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
   content: {
     rowGap: theme.spacing.medium,
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
   },
 }));

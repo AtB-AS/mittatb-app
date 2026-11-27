@@ -33,6 +33,7 @@ import {
 import {Loading} from '@atb/components/loading';
 import {useScreenshotAware} from 'react-native-screenshot-aware';
 import {SessionReplayMask} from '@atb/modules/analytics';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = {
   validityStatus: ValidityStatus;
@@ -412,6 +413,7 @@ const StaticBarcodeBottomSheet = ({
   bottomSheetModalRef: RefObject<BottomSheetModalMethods | null>;
 }) => {
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {t} = useTranslation();
 
   return (
@@ -423,7 +425,9 @@ const StaticBarcodeBottomSheet = ({
       enableDynamicSizing={false}
       snapPoints={['80%']}
     >
-      <SessionReplayMask style={styles.staticBottomContainer}>
+      <SessionReplayMask
+        style={[styles.staticBottomContainer, fullWidthStyles.container]}
+      >
         <View style={[styles.aztecCode, styles.staticQrCode]}>
           <NativeTouchable
             variant="block"

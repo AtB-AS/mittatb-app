@@ -122,7 +122,6 @@ export const TransferCodeBottomSheet = ({
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     gap: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
   },
   infoContainer: {
     flexDirection: 'row',

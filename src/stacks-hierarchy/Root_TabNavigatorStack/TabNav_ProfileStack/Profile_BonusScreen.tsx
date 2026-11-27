@@ -241,7 +241,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     rowGap: theme.spacing.small,
     marginTop: theme.spacing.large,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   noAccount: {marginTop: theme.spacing.xSmall},
   wantToJoinIcon: {

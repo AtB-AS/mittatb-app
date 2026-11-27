@@ -88,7 +88,6 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
       paddingVertical: theme.spacing.medium,
     },
     header: {
-      paddingHorizontal: theme.spacing.medium,
       marginBottom: theme.spacing.large,
     },
     secondaryText: {
@@ -99,7 +98,6 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
       justifyContent: 'center',
     },
     actionButtons: {
-      marginHorizontal: theme.spacing.medium,
       marginBottom: Math.max(bottom, theme.spacing.medium),
     },
   };

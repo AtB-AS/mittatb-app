@@ -16,6 +16,7 @@ import {findZoneInLocation} from '@atb/utils/use-find-zone-in-location';
 import {useMemo} from 'react';
 import Animated, {LinearTransition} from 'react-native-reanimated';
 import {ONE_MINUTE_MS} from '@atb/utils/durations';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = {
   style?: StyleProp<ViewStyle>;
@@ -38,6 +39,7 @@ export const Announcements = ({style, isFocused}: Props) => {
   const enrollmentIds = useGetEnrollments().map((e) => e.programId);
 
   const styles = useStyle();
+  const fullWidthStyles = useFullWidthStyles();
   const {isScreenReaderEnabled} = useAccessibilityContext();
 
   const {fareZone, cityZone, carPoolingZone} = useZones();
@@ -61,7 +63,7 @@ export const Announcements = ({style, isFocused}: Props) => {
 
   return (
     <Animated.View
-      style={[style, styles.container]}
+      style={[style, fullWidthStyles.container, styles.container]}
       testID="announcements"
       layout={LinearTransition}
     >
@@ -69,7 +71,7 @@ export const Announcements = ({style, isFocused}: Props) => {
         <ContentHeading text={t(DashboardTexts.announcements.header)} />
       </View>
       <ScrollView
-        contentContainerStyle={styles.scrollView}
+        contentContainerStyle={[fullWidthStyles.content, styles.scrollView]}
         horizontal={showHorizontally}
         showsHorizontalScrollIndicator={false}
       >
@@ -93,7 +95,6 @@ const useStyle = StyleSheet.createThemeHook((theme, _, {width}) => ({
     marginHorizontal: theme.spacing.medium,
   },
   scrollView: {
-    paddingHorizontal: theme.spacing.medium,
     gap: theme.spacing.medium,
   },
   announcement: {

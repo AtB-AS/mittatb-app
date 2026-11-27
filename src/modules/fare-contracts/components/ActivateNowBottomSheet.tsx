@@ -94,7 +94,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
       backgroundColor: theme.color.background.neutral[1].background,
-      marginHorizontal: theme.spacing.medium,
       rowGap: theme.spacing.medium,
     },
   };

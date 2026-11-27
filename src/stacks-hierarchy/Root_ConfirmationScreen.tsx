@@ -6,6 +6,7 @@ import ConfirmSvg from '@atb/assets/svg/mono-icons/actions/Confirm';
 import {useEffect} from 'react';
 import {ThemeIcon} from '@atb/components/theme-icon';
 import {Theme} from '@atb/theme/colors';
+import {useScreenBackgroundColor} from '@atb/components/screen-layout';
 
 type Props = RootStackScreenProps<'Root_ConfirmationScreen'>;
 
@@ -24,6 +25,7 @@ export const Root_ConfirmationScreen = ({
   const {theme} = useThemeContext();
   const themeColor = getThemeColor(theme);
   const circleColor = getCircleColor(theme);
+  useScreenBackgroundColor(themeColor.background);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -67,6 +69,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   message: {
     textAlign: 'center',
-    paddingHorizontal: theme.spacing.xLarge,
+    paddingHorizontal: theme.spacing.medium,
   },
 }));

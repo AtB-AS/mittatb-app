@@ -32,7 +32,6 @@ const useStyles = StyleSheet.createThemeHook((theme: Theme, {bottom}) => {
   return {
     container: {
       paddingBottom: bottom + theme.spacing.medium,
-      paddingHorizontal: theme.spacing.medium,
     },
   };
 });

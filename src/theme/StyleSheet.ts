@@ -10,6 +10,7 @@ import {Theme} from './colors';
 import {useThemeContext} from './ThemeContext';
 import {useSafeAreaInsets, EdgeInsets} from 'react-native-safe-area-context';
 import {MAX_FONT_SCALE} from '@atb/components/text';
+import {getHorizontalMargins, HorizontalMargins} from './horizontal-margins';
 
 export type NamedStyles<T> = {
   [P in keyof T]: ViewStyle | TextStyle | ImageStyle;
@@ -18,6 +19,7 @@ export type ThemedStyles<T> = (
   theme: Theme,
   insets: EdgeInsets,
   dimensions: ScaledSize,
+  horizontalMargins: HorizontalMargins,
 ) => T;
 
 // MarginStyle is a subset of ViewStyle containing only margin-related
@@ -46,7 +48,7 @@ export function useStyle<T extends NamedStyles<T>>(
   if (!isThemedStyles<T>(style)) {
     return style;
   }
-  return style(theme, insets, dimensions);
+  return style(theme, insets, dimensions, getHorizontalMargins(theme, insets));
 }
 
 function isThemedStyles<T>(style: any): style is ThemedStyles<T> {

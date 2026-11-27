@@ -182,26 +182,30 @@ function getLocationText(
   };
 }
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: theme.spacing.medium,
-    backgroundColor: getThemeColor(theme).background,
-  },
-  innerContainer: {
-    paddingRight: theme.spacing.small,
-    paddingVertical: theme.spacing.small,
-    borderRadius: theme.border.radius.regular,
-    backgroundColor: getBackgroundColor(theme).background,
-    flexDirection: 'row',
-    flexGrow: 1,
-    justifyContent: 'space-between',
-  },
-  locationContainer: {flexDirection: 'row', alignItems: 'center', height: 44},
-  button: {
-    width: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-}));
+const useStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {left, right}) => ({
+    container: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: theme.spacing.medium,
+      paddingLeft: left,
+      paddingRight: right,
+      backgroundColor: getThemeColor(theme).background,
+    },
+    innerContainer: {
+      paddingRight: theme.spacing.small,
+      paddingVertical: theme.spacing.small,
+      borderRadius: theme.border.radius.regular,
+      backgroundColor: getBackgroundColor(theme).background,
+      flexDirection: 'row',
+      flexGrow: 1,
+      justifyContent: 'space-between',
+    },
+    locationContainer: {flexDirection: 'row', alignItems: 'center', height: 44},
+    button: {
+      width: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  }),
+);

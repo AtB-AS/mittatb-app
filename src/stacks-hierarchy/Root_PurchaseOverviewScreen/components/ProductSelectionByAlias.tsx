@@ -20,6 +20,7 @@ import {
   usePurchaseSelectionBuilder,
 } from '@atb/modules/purchase-selection';
 import {isProductSellableInApp} from '@atb/utils/is-product-sellable-in-app';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = {
   selection: PurchaseSelectionType;
@@ -34,6 +35,7 @@ export function ProductSelectionByAlias({
 }: Props) {
   const {t, language} = useTranslation();
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {data: preassignedFareProducts} = useGetFareProductsQuery();
   const {customerProfile} = useTicketingContext();
   const selectionBuilder = usePurchaseSelectionBuilder();
@@ -53,8 +55,11 @@ export function ProductSelectionByAlias({
         text={title || t(PurchaseOverviewTexts.productSelection.title)}
       />
       <ScrollView
-        style={styles.durationScrollView}
-        contentContainerStyle={styles.durationContentContainer}
+        style={fullWidthStyles.container}
+        contentContainerStyle={[
+          styles.durationContentContainer,
+          fullWidthStyles.content,
+        ]}
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         testID="selectDurationScrollView"
@@ -90,14 +95,8 @@ export function ProductSelectionByAlias({
 }
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
-  durationScrollView: {
-    marginLeft: -theme.spacing.medium,
-    marginRight: -theme.spacing.medium,
-  },
   durationContentContainer: {
     flexDirection: 'row',
     gap: theme.spacing.small,
-    marginLeft: theme.spacing.medium,
-    paddingRight: theme.spacing.medium,
   },
 }));

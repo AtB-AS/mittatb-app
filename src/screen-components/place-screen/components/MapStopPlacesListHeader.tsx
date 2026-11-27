@@ -75,7 +75,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     marginBottom: theme.spacing.medium,
   },
   buttonsContainer: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     flexDirection: 'row',
   },
   travelButton: {
@@ -89,7 +89,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   title: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
   },
   walkingDistance: {
     paddingBottom: theme.spacing.medium,

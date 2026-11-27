@@ -1,6 +1,4 @@
-import {StyleSheet} from '@atb/theme';
 import React, {JSX, useRef} from 'react';
-import {View} from 'react-native';
 import {DeparturesTexts, dictionary, useTranslation} from '@atb/translations';
 import {Quay, StopPlace} from '@atb/api/types/departures';
 import {MessageInfoBox} from '@atb/components/message-info-box';
@@ -45,7 +43,6 @@ export const DeparturesDialogSheet = ({
   locationArrowOnPress,
 }: DeparturesDialogSheetProps) => {
   const {t} = useTranslation();
-  const styles = useBottomSheetStyles();
   const searchDateRef = useRef(new Date().toISOString());
   const [longitude, latitude] = stopPlaceFeature.geometry.coordinates;
 
@@ -92,33 +89,25 @@ export const DeparturesDialogSheet = ({
         );
       } else {
         StopPlaceViewOrError = (
-          <View style={styles.paddingHorizontal}>
-            <MessageInfoBox
-              type="info"
-              message={t(DeparturesTexts.message.emptyResult)}
-            />
-          </View>
+          <MessageInfoBox
+            type="info"
+            message={t(DeparturesTexts.message.emptyResult)}
+          />
         );
       }
     } else if (stopDetailsStatus === 'error') {
       StopPlaceViewOrError = (
-        <View style={styles.paddingHorizontal}>
-          <MessageInfoBox
-            type="error"
-            message={t(DeparturesTexts.message.resultFailed)}
-            onPressConfig={{
-              action: refetchStopDetails,
-              text: t(dictionary.retry),
-            }}
-          />
-        </View>
+        <MessageInfoBox
+          type="error"
+          message={t(DeparturesTexts.message.resultFailed)}
+          onPressConfig={{
+            action: refetchStopDetails,
+            text: t(dictionary.retry),
+          }}
+        />
       );
     } else if (stopDetailsStatus === 'pending') {
-      StopPlaceViewOrError = (
-        <View style={styles.paddingHorizontal}>
-          <Loading size="large" />
-        </View>
-      );
+      StopPlaceViewOrError = <Loading size="large" />;
     }
   }
 
@@ -155,9 +144,3 @@ const getStopPlaceIds = (feature: Feature<Point>): string[] => {
   }
   return [stopPlaceId, ...adjacentSiteIds].filter(isDefined);
 };
-
-const useBottomSheetStyles = StyleSheet.createThemeHook((theme) => ({
-  paddingHorizontal: {
-    paddingHorizontal: theme.spacing.medium,
-  },
-}));

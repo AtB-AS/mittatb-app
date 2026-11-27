@@ -182,6 +182,7 @@ export const BottomSheetModal = ({
       accessibilityViewIsModal
       importantForAccessibility="yes"
       handleComponent={renderHandle}
+      style={styles.body}
       backgroundStyle={styles.sheet}
       snapPoints={snapPoints}
       enablePanDownToClose={enablePanDownToClose}

@@ -426,7 +426,6 @@ const getDisplayedBenefit = ({
 const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
-      paddingHorizontal: theme.spacing.medium,
       paddingBottom: theme.spacing.medium,
       gap: theme.spacing.large,
     },

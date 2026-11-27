@@ -96,7 +96,6 @@ export const Profile_PrivacyScreen = ({navigation}: Props) => {
 
 const useStyle = StyleSheet.createThemeHook((theme: Theme) => ({
   content: {
-    marginHorizontal: theme.spacing.medium,
     marginTop: theme.spacing.small,
     rowGap: theme.spacing.small,
   },

@@ -259,7 +259,6 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
         headerContent={(focusRef) => (
           <FareProductHeader
             ref={params.onFocusElement ? undefined : focusRef}
-            style={styles.header}
             fareProductTypeConfig={selection.fareProductTypeConfig}
             onTicketInfoButtonPress={handleTicketInfoButtonPress}
           />
@@ -446,12 +445,9 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
-    header: {
-      marginHorizontal: theme.spacing.medium,
-    },
     contentContainer: {
       rowGap: theme.spacing.medium,
-      margin: theme.spacing.medium,
+      marginVertical: theme.spacing.medium,
     },
     isFreeMessage: {
       marginTop: theme.spacing.medium,

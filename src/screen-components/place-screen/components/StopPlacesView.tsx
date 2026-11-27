@@ -152,9 +152,7 @@ export const StopPlacesView = (props: Props) => {
           {mode === 'Departure' ? (
             <View
               style={
-                showTimeNavigation
-                  ? styles.headerWithNavigation
-                  : styles.headerWithoutNavigation
+                showTimeNavigation ? styles.headerWithNavigation : undefined
               }
             >
               {placeHasFavorites && (
@@ -199,9 +197,5 @@ export const StopPlacesView = (props: Props) => {
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   headerWithNavigation: {
     paddingTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
-  },
-  headerWithoutNavigation: {
-    marginHorizontal: theme.spacing.medium,
   },
 }));

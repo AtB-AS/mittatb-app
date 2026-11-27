@@ -23,6 +23,7 @@ import {Profile_EditProfileScreen} from '@atb/stacks-hierarchy/Root_TabNavigator
 import {Profile_FareContractsScreen} from './Profile_FareContractsScreen';
 import {Profile_NotificationsScreen} from './Profile_NotificationsScreen';
 import {screenOptions} from '@atb/stacks-hierarchy/navigation-utils';
+import {paddedScreenLayout} from '@atb/components/screen-layout';
 import {Profile_TravelAidScreen} from './Profile_TravelAidScreen';
 import {Profile_TravelAidInformationScreen} from './Profile_TravelAidInformationScreen.tsx';
 import {Profile_BonusScreen} from './Profile_BonusScreen.tsx';
@@ -40,6 +41,7 @@ export const TabNav_ProfileStack = () => {
   return (
     <Stack.Navigator
       initialRouteName="Profile_RootScreen"
+      screenLayout={paddedScreenLayout}
       screenOptions={screenOptions(TransitionPresets.SlideFromRightIOS, {
         headerShown: false,
       })}

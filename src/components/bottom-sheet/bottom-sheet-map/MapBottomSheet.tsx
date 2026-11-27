@@ -204,6 +204,7 @@ export const MapBottomSheet = ({
         enablePanDownToClose={enablePanDownToClose}
         keyboardBehavior={keyboardBehavior}
         keyboardBlurBehavior="restore"
+        style={styles.body}
         backgroundStyle={styles.sheet}
         onAnimate={(_fromIndex, toIndex, _fromPosition, toPosition) => {
           if (toIndex >= 0) {

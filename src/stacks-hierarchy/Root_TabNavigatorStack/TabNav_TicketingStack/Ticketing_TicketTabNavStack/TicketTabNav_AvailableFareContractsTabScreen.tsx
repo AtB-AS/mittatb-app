@@ -277,7 +277,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     backgroundColor: theme.color.background.neutral[1].background,
   },
   content: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     rowGap: theme.spacing.large,
   },
 }));

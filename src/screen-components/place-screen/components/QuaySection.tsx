@@ -195,7 +195,6 @@ function getDeparturesForQuay(
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   section: {
-    marginHorizontal: theme.spacing.medium,
     marginVertical: theme.spacing.medium,
   },
   stopPlaceHeader: {

@@ -121,7 +121,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     },
     container: {
       marginBottom: theme.spacing.medium,
-      marginHorizontal: theme.spacing.medium,
       gap: theme.spacing.medium,
     },
     contentWrapper: {

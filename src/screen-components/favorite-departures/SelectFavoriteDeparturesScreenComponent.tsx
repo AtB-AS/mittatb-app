@@ -98,6 +98,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   quayData: {flex: 1},
   messageBox: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
 }));

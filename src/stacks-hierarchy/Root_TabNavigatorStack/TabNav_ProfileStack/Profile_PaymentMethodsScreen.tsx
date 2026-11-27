@@ -395,7 +395,7 @@ const NoCardsInfo = () => {
 
 const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
   content: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     rowGap: theme.spacing.medium,
   },
   savedCardsSection: {

@@ -280,13 +280,11 @@ const useSheetStyle = StyleSheet.createThemeHook((theme) => {
       marginBottom: theme.spacing.medium,
     },
     vehicleDataContainer: {
-      marginHorizontal: theme.spacing.medium,
       marginBottom: theme.spacing.medium,
       gap: theme.spacing.small,
     },
     footer: {
       marginBottom: theme.spacing.medium,
-      marginHorizontal: theme.spacing.medium,
     },
     vehicleType: {
       flex: 1,

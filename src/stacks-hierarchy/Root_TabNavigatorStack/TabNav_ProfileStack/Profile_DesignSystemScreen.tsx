@@ -1267,7 +1267,7 @@ export const Profile_DesignSystemScreen = ({
           {textSwatches}
         </View>
 
-        <View style={{margin: theme.spacing.medium}}>
+        <View style={{marginVertical: theme.spacing.medium}}>
           <ThemeText>Segmented controls:</ThemeText>
           <RadioSegments
             activeIndex={segmentedSelection}
@@ -1329,14 +1329,13 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   section: {
     marginTop: theme.spacing.large,
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
   },
   radioSegments: {
     marginTop: theme.spacing.small,
   },
   swatchGroup: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   filterChipContainer: {
     gap: theme.spacing.small,

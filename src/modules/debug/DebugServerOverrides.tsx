@@ -383,7 +383,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     gap: theme.spacing.medium,
   },
   overrideInput: {
-    paddingHorizontal: theme.spacing.medium,
     gap: theme.spacing.small,
   },
   oftenUsedOptions: {
