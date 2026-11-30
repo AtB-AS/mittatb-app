@@ -77,7 +77,6 @@ export const BottomSheetModal = ({
   const safeAreaPadding = useSafeAreaPadding();
   const [footerHeight, setFooterHeight] = useState(0);
   const {theme} = useThemeContext();
-  // The content applies spacing medium itself
   const paddingLeft = safeAreaPadding.left - theme.spacing.medium;
   const paddingRight = safeAreaPadding.right - theme.spacing.medium;
   const focusRef = React.useRef<View>(null);
@@ -229,7 +228,6 @@ const useBottomSheetContent = (
   const {theme} = useThemeContext();
   const {bottom: safeAreaBottom} = useSafeAreaInsets();
   const safeAreaPadding = useSafeAreaPadding();
-  // The content applies spacing medium itself
   const paddingLeft = safeAreaPadding.left - theme.spacing.medium;
   const paddingRight = safeAreaPadding.right - theme.spacing.medium;
 

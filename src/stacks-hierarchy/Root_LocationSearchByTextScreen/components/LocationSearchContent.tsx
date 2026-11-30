@@ -258,8 +258,6 @@ const useThemeStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     backgroundColor: getThemeColor(theme).background,
     paddingBottom: theme.spacing.medium,
   },
-  // The header content is padded individually, so the favorite chips can
-  // scroll all the way to the screen edges
   searchInput: {
     marginLeft: left,
     marginRight: right,

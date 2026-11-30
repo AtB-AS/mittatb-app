@@ -193,7 +193,6 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   stopPlaceAndQuaySelection: {
     marginBottom: theme.spacing.medium,
   },
-  // Padding inside the scroll views, so they still span the full width
   stopPlaceAndQuaySelectionContent: {
     paddingLeft: left,
     paddingRight: right,

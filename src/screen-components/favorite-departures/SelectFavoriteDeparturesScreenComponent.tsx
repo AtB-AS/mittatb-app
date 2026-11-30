@@ -100,7 +100,6 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     paddingBottom: theme.spacing.medium,
   },
   quayData: {flex: 1},
-  // Padding inside the list, so it still spans the full width
   quayDataContent: {
     paddingLeft: left - theme.spacing.medium,
     paddingRight: right - theme.spacing.medium,

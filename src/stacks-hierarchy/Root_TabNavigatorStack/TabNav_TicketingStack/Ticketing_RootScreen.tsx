@@ -56,7 +56,6 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     alignItems: 'center',
     rowGap: theme.spacing.small,
     paddingBottom: theme.spacing.medium,
-    // The heading applies spacing medium itself
     paddingLeft: left - theme.spacing.medium,
     paddingRight: right,
   },

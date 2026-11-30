@@ -187,8 +187,8 @@ export const Map = (props: MapProps) => {
   const [bonusButtonHeight, setBonusButtonHeight] = useState(44);
   const {top: safeAreaTop} = useSafeAreaInsets();
   const {top: paddingTop} = useSafeAreaPadding();
-  // The compass is positioned relative to the safe area, while the bonus
-  // button is positioned with the safe area padding
+  // The compass offset is relative to the safe area, so the safe area inset
+  // is subtracted to avoid applying it twice
   const compassOffsetTop = isBonusBalanceButtonVisible
     ? paddingTop - safeAreaTop + bonusButtonHeight + theme.spacing.small
     : 0;
