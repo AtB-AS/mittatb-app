@@ -145,11 +145,11 @@ importers:
         specifier: 3.4.8
         version: 3.4.8
       '@entur-private/abt-token-server-javascript-interface':
-        specifier: 4.0.1
-        version: 4.0.1
+        specifier: 4.0.2
+        version: 4.0.2
       '@entur-private/react-native-abt':
-        specifier: 4.0.1
-        version: 4.0.1(2214da44bdc79ade59eca47d8e165e8f)
+        specifier: 4.0.2
+        version: 4.0.2(2214da44bdc79ade59eca47d8e165e8f)
       '@gorhom/bottom-sheet':
         specifier: ^5.2.14
         version: 5.2.14(87ebf1b684d401f2b679e354e64f4044)
@@ -1540,17 +1540,17 @@ packages:
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
-  '@entur-private/abt-log-javascript-lib@4.0.1':
-    resolution: {integrity: sha512-1Q0iGTFAajYOJRotHtBY+eCnhYwt9y059PTD7x6jMRzoXspJmTN68J6Eq1CkZCo3A2fBZzSjs8zo53ITPnXs3w==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/abt-log-javascript-lib/-/@entur-private/abt-log-javascript-lib-4.0.1.tgz}
+  '@entur-private/abt-log-javascript-lib@4.0.2':
+    resolution: {integrity: sha512-B5SQFmk72Sn+vI35daDAdwF28PxQli7qvZTJ1SBhrBEErUE/9WpvlIBLGTSaCcgL3fZV4djWOpHhitaXk1d0+g==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/abt-log-javascript-lib/-/@entur-private/abt-log-javascript-lib-4.0.2.tgz}
 
   '@entur-private/abt-mobile-barcode-javascript-lib@3.4.8':
     resolution: {integrity: sha512-756MHylr0RQLUrTDulsyVyYofH3IFcOr6ursG8vT91tOxeTxWia8ekm2Oy0HYdXBOJR8ceNUacAbB/NP/iTMtg==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/abt-mobile-barcode-javascript-lib/-/@entur-private/abt-mobile-barcode-javascript-lib-3.4.8.tgz}
 
-  '@entur-private/abt-token-server-javascript-interface@4.0.1':
-    resolution: {integrity: sha512-Ks5nErDxRprDndFYuavwAjoI66y31UNJf0Wf802I+7c6KTxEOFlLxQxLwVSdRfNOkfHEg6mAy8bQiVnuUC0Fkg==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/abt-token-server-javascript-interface/-/@entur-private/abt-token-server-javascript-interface-4.0.1.tgz}
+  '@entur-private/abt-token-server-javascript-interface@4.0.2':
+    resolution: {integrity: sha512-9KKayc1F+8KgQTovCrstMMELDyGLqe7uvwSqAzpDjcbiqoyOa9GGqc5ptX29h2xTx3q7F7aRmCQnH+pODmFneQ==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/abt-token-server-javascript-interface/-/@entur-private/abt-token-server-javascript-interface-4.0.2.tgz}
 
-  '@entur-private/react-native-abt@4.0.1':
-    resolution: {integrity: sha512-/DwYPMo1pi9KOIVNaIVr/sHmp9b/tKi+8Y88OhmvKWnVlsKcGmHn/H67xiH0I3FK0JvG30+kOsbMWW9hDG+f1w==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/react-native-abt/-/@entur-private/react-native-abt-4.0.1.tgz}
+  '@entur-private/react-native-abt@4.0.2':
+    resolution: {integrity: sha512-PGQgtFt8D+sVzweuQhm2eprytF7ikN4+uY7mnGIhbGbWeQJkMMwzJkrBJPEskK6phcCpcEUPlKJDacj4NVkCCQ==, tarball: https://entur2.jfrog.io/entur2/api/npm/partner-npm-local/@entur-private/react-native-abt/-/@entur-private/react-native-abt-4.0.2.tgz}
     peerDependencies:
       react: '>=19.2.0'
       react-native: '>=0.83.4'
@@ -8983,16 +8983,16 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@entur-private/abt-log-javascript-lib@4.0.1': {}
+  '@entur-private/abt-log-javascript-lib@4.0.2': {}
 
   '@entur-private/abt-mobile-barcode-javascript-lib@3.4.8': {}
 
-  '@entur-private/abt-token-server-javascript-interface@4.0.1': {}
+  '@entur-private/abt-token-server-javascript-interface@4.0.2': {}
 
-  '@entur-private/react-native-abt@4.0.1(2214da44bdc79ade59eca47d8e165e8f)':
+  '@entur-private/react-native-abt@4.0.2(2214da44bdc79ade59eca47d8e165e8f)':
     dependencies:
-      '@entur-private/abt-log-javascript-lib': 4.0.1
-      '@entur-private/abt-token-server-javascript-interface': 4.0.1
+      '@entur-private/abt-log-javascript-lib': 4.0.2
+      '@entur-private/abt-token-server-javascript-interface': 4.0.2
       react: 19.2.3
       react-native: 0.86.3(patch_hash=b5d06b4d5ea8148ee766d5471b992abf32de5f765c940636e4baacd463a4cd24)(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@5.9.3))(@react-native/jest-preset@0.86.3(@babel/core@7.29.0(supports-color@8.1.1))(react@19.2.3)(supports-color@8.1.1))(@react-native/metro-config@0.86.3(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.7)(react@19.2.3)(supports-color@8.1.1)
       react-native-get-random-values: 2.0.0(react-native@0.86.3(patch_hash=b5d06b4d5ea8148ee766d5471b992abf32de5f765c940636e4baacd463a4cd24)(@babel/core@7.29.0(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@5.9.3))(@react-native/jest-preset@0.86.3(@babel/core@7.29.0(supports-color@8.1.1))(react@19.2.3)(supports-color@8.1.1))(@react-native/metro-config@0.86.3(@babel/core@7.29.0(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.7)(react@19.2.3)(supports-color@8.1.1))
