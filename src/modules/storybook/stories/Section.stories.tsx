@@ -19,7 +19,6 @@ import {
   TextInputSectionItem,
   CheckboxSectionItem,
   ToggleSectionItem,
-  InternalLabeledSectionItem,
   RadioGroupSection,
   ContainerSizingType,
   SelectionInlineSectionItem,
@@ -143,9 +142,6 @@ export const AllSectionItemsList: Meta<SectionMetaProps> = {
                 <GenericSectionItem>
                   <ThemeText>GenericSectionItem</ThemeText>
                 </GenericSectionItem>
-                <InternalLabeledSectionItem label="InternalLabeledSectionItem">
-                  <ThemeText>Content</ThemeText>
-                </InternalLabeledSectionItem>
                 <LinkSectionItem
                   text="LinkSectionItem"
                   leftIcon={{svg: Warning, color: 'info'}}
