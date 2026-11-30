@@ -19,7 +19,7 @@ type Props = SectionItemProps<{
   onNavigateToMap?: (initialFilters: MapFilterType) => void;
 }>;
 
-export const MobilitySingleBenefitInfoSectionItem = ({
+export const MobilityBenefitSectionItem = ({
   benefit,
   onNavigateToMap,
   ...props
@@ -52,9 +52,9 @@ export const MobilitySingleBenefitInfoSectionItem = ({
         <View
           style={[styles.row, styles.flex]}
           accessible={true}
-          accessibilityLabel={[title, benefit.operatorName, description].join(
-            screenReaderPause,
-          )}
+          accessibilityLabel={[title, benefit.operatorName, description]
+            .filter(Boolean)
+            .join(screenReaderPause)}
         >
           <BrandingImage logoUrl={logoUrl} logoSize={LOGO_SIZE} />
           <View style={styles.flex}>

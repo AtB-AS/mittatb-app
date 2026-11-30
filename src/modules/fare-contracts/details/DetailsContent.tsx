@@ -41,7 +41,7 @@ import {MapFilterType} from '@atb/modules/map';
 import {useAuthContext} from '@atb/modules/auth';
 import {CarnetFooter} from '../carnet/CarnetFooter';
 import {
-  MobilitySingleBenefitInfoSectionItem,
+  MobilityBenefitSectionItem,
   useGetOperatorsQuery,
 } from '@atb/modules/mobility';
 import {useOperatorBenefitsForFareProduct} from '@atb/modules/mobility';
@@ -256,7 +256,7 @@ export const DetailsContent: React.FC<Props> = ({
 
       {shouldShowBundlingInfo &&
         benefits.map((b) => (
-          <MobilitySingleBenefitInfoSectionItem
+          <MobilityBenefitSectionItem
             benefit={b}
             key={b.operatorId}
             onNavigateToMap={onNavigateToMap}

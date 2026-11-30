@@ -4,7 +4,7 @@ import {
   LinkSectionItem,
   Section,
 } from '@atb/components/sections';
-import {MobilitySingleBenefitInfoSectionItem} from '@atb/modules/mobility';
+import {MobilityBenefitSectionItem} from '@atb/modules/mobility';
 import {FareContractTexts, useTranslation} from '@atb/translations';
 import {useAuthContext} from '@atb/modules/auth';
 import {useMobileTokenContext} from '@atb/modules/mobile-token';
@@ -162,7 +162,7 @@ export const FareContractView: React.FC<Props> = ({
 
       {shouldShowBundlingInfo &&
         benefits.map((b) => (
-          <MobilitySingleBenefitInfoSectionItem
+          <MobilityBenefitSectionItem
             benefit={b}
             key={b.operatorId}
             onNavigateToMap={onNavigateToMap}

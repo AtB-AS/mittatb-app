@@ -5,7 +5,7 @@ export {BrandingImage} from './components/BrandingImage';
 export {CarSharingStationBottomSheet} from './components/CarSharingStationBottomSheet';
 export {MapFilter} from './components/filter/MapFilter';
 export {MapFilterSheet} from './components/filter/MapFilterSheet';
-export {MobilitySingleBenefitInfoSectionItem} from './components/MobilitySingleBenefitInfoSectionItem';
+export {MobilityBenefitSectionItem} from './components/MobilityBenefitSectionItem';
 export {LocationScreenComponent} from './components/onboarding/LocationScreenComponent';
 export {AgeVerificationScreenComponent} from './components/onboarding/AgeVerificationScreenComponent';
 export {PaymentScreenComponent} from './components/onboarding/PaymentScreenComponent';
