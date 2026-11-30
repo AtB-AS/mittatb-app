@@ -35,6 +35,7 @@ import {storage} from '@atb/modules/storage';
 import {removeTokenAndLogout} from './remove-token-and-logout';
 import {setAttestationRequirementReporter} from './attestation-requirement';
 import {useTokenLifecycle} from './use-token-lifecycle';
+import {useAutomaticTokenReset} from './use-automatic-token-reset';
 import {
   getFallbackStatus,
   getMobileTokenStatus,
@@ -193,18 +194,7 @@ export const MobileTokenContextProvider = ({children}: Props) => {
   const isMissingFromTokenList =
     remoteTokensStatus === 'success' && !thisDeviceRemoteToken;
 
-  /**
-   * Replace the token when it is missing from the list, like the v3 app's
-   * reset: `login` creates a fresh token. Once per token id, as a failed login
-   * leaves the token as it was. Not while logging out: the removed token would
-   * look missing, and `login` would create a new token for the old user.
-   */
-  useEffect(() => {
-    if (!enabled || !isMissingFromTokenList) return;
-    AbtMobileClient.login(CONTEXT_ID).catch((err) =>
-      logToBugsnag('Error replacing missing token', errorToMetadata(err)),
-    );
-  }, [enabled, isMissingFromTokenList, tokenId]);
+  useAutomaticTokenReset({enabled, isMissingFromTokenList, tokenId});
 
   const tokenStatus = getMobileTokenStatus({
     lifecycleStatus,
