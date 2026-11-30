@@ -24,7 +24,10 @@ import {FromToSelection} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen
 import {GlobalMessage} from '@atb/modules/global-messages';
 import {GlobalMessageContextEnum} from '@atb/modules/global-messages';
 import {useFocusRefs} from '@atb/utils/use-focus-refs';
-import {FullScreenView} from '@atb/components/screen-view';
+import {
+  FullScreenView,
+  useFullWidthScrollStyles,
+} from '@atb/components/screen-view';
 import {Snackbar, useSnackbar} from '@atb/components/snackbar';
 import {ThemeIcon} from '@atb/components/theme-icon';
 import {FareProductHeader} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/components/FareProductHeader';
@@ -58,6 +61,7 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
 }) => {
   const focusRef = useFocusOnLoad(navigation);
   const styles = useStyles();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {t, language} = useTranslation();
   const {themeName} = useThemeContext();
 
@@ -265,7 +269,10 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
           />
         )}
       >
-        <ScrollView testID="purchaseOverviewScrollView">
+        <ScrollView
+          style={fullWidthScrollStyles.scrollView}
+          testID="purchaseOverviewScrollView"
+        >
           <View style={styles.contentContainer}>
             {params.mode === 'TravelSearch' && (
               <MessageInfoBox
@@ -444,7 +451,7 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => {
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => {
   return {
     header: {
       marginHorizontal: theme.spacing.medium,
@@ -452,6 +459,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     contentContainer: {
       rowGap: theme.spacing.medium,
       margin: theme.spacing.medium,
+      marginLeft: left,
+      marginRight: right,
     },
     isFreeMessage: {
       marginTop: theme.spacing.medium,

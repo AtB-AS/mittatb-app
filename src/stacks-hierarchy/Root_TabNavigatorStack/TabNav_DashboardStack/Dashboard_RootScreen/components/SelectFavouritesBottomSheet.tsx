@@ -20,7 +20,6 @@ import {
   BottomSheetModal,
   BottomSheetModalMethods,
 } from '@atb/components/bottom-sheet';
-import {FullScreenFooter} from '@atb/components/screen-footer';
 import {Button} from '@atb/components/button';
 import SvgChevronRight from '@atb/assets/svg/mono-icons/navigation/ChevronRight';
 import {giveFocus} from '@atb/utils/use-focus-on-load';
@@ -108,24 +107,22 @@ const SelectFavouritesBottomSheetComponent = ({
 
   const footer = useCallback(
     () => (
-      <FullScreenFooter>
-        <Button
-          surfaceColor="accent"
-          expanded={true}
-          text={t(SelectFavouriteDeparturesText.edit_button.text)}
-          accessibilityHint={t(
-            SelectFavouriteDeparturesText.edit_button.a11yhint,
-          )}
-          onPress={() => {
-            shouldRestoreFocusRef.current = false;
-            onEditFavouriteDeparture();
-            bottomSheetModalRef.current?.dismiss();
-          }}
-          rightIcon={{svg: SvgChevronRight}}
-          testID="editButton"
-          mode="secondary"
-        />
-      </FullScreenFooter>
+      <Button
+        surfaceColor="accent"
+        expanded={true}
+        text={t(SelectFavouriteDeparturesText.edit_button.text)}
+        accessibilityHint={t(
+          SelectFavouriteDeparturesText.edit_button.a11yhint,
+        )}
+        onPress={() => {
+          shouldRestoreFocusRef.current = false;
+          onEditFavouriteDeparture();
+          bottomSheetModalRef.current?.dismiss();
+        }}
+        rightIcon={{svg: SvgChevronRight}}
+        testID="editButton"
+        mode="secondary"
+      />
     ),
     [bottomSheetModalRef, onEditFavouriteDeparture, t],
   );

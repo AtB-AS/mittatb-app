@@ -31,7 +31,10 @@ import {CompactFareContracts} from '@atb/modules/fare-contracts';
 import {DeparturesWidget} from './components/DeparturesWidget';
 import {Announcements} from './components/Announcements';
 import SharedTexts from '@atb/translations/shared';
-import {FullScreenView} from '@atb/components/screen-view';
+import {
+  FullScreenView,
+  useFullWidthScrollStyles,
+} from '@atb/components/screen-view';
 import {ScreenHeading} from '@atb/components/heading';
 import {BonusDashboard} from './components/BonusDashboard';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
@@ -50,6 +53,7 @@ type RootProps = DashboardScreenProps<'Dashboard_RootScreen'>;
 
 export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
   const style = useStyle();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {t} = useTranslation();
   const {enable_ticketing} = useRemoteConfigContext();
   const [updatingLocation, setUpdatingLocation] = useState<boolean>(false);
@@ -229,6 +233,7 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
       )}
     >
       <ScrollView
+        style={fullWidthScrollStyles.scrollView}
         contentContainerStyle={style.scrollView}
         testID="dashboardScrollView"
       >
@@ -275,7 +280,11 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
 
           <FavoriteChips
             key="favoriteChips"
-            style={style.favoriteChips}
+            style={[
+              style.favoriteChips,
+              fullWidthScrollStyles.scrollViewContent,
+            ]}
+            scrollViewStyle={fullWidthScrollStyles.scrollView}
             chipTypes={['favorites', 'edit-favorites']}
             onSelectLocation={fillNextAvailableLocation}
             chipActionHint={
@@ -429,9 +438,11 @@ function translateLocation(location: Location | undefined): string {
   return `${location.id}--${location.name}--${location.locality}`;
 }
 
-const useStyle = StyleSheet.createThemeHook((theme) => ({
+const useStyle = StyleSheet.createThemeHook((theme, {left, right}) => ({
   scrollView: {
     paddingBottom: theme.spacing.medium,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
     backgroundColor: 'transparent',
   },
   backdrop: {

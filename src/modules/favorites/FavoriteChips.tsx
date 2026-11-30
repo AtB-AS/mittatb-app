@@ -22,6 +22,7 @@ type Props = {
   onSelectLocation: (location: Location) => void;
   onMapSelection?: () => void;
   style?: StyleProp<ViewStyle>;
+  scrollViewStyle?: StyleProp<ViewStyle>;
   chipTypes?: ChipTypeGroup[];
   chipActionHint?: string;
   onEditFavoritePlaces?: () => void;
@@ -30,6 +31,7 @@ type Props = {
 export const FavoriteChips: React.FC<Props> = ({
   onSelectLocation,
   style,
+  scrollViewStyle,
   onMapSelection = () => {},
   chipTypes = ['favorites', 'location', 'map'],
   chipActionHint,
@@ -48,6 +50,7 @@ export const FavoriteChips: React.FC<Props> = ({
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        style={scrollViewStyle}
         contentContainerStyle={[style, styles.staticChipsContainer]}
       >
         {activeType('location') && (

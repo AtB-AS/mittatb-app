@@ -74,11 +74,8 @@ export const BottomSheetModal = ({
   const styles = useBottomSheetStyles();
   const {height: screenHeight} = useWindowDimensions();
   const {top: safeAreaTop} = useSafeAreaInsets();
-  const safeAreaPadding = useSafeAreaPadding();
   const [footerHeight, setFooterHeight] = useState(0);
   const {theme} = useThemeContext();
-  const paddingLeft = safeAreaPadding.left - theme.spacing.medium;
-  const paddingRight = safeAreaPadding.right - theme.spacing.medium;
   const focusRef = React.useRef<View>(null);
   const {setIsOpen, isOpen} = useBottomSheetContext();
   const {isScreenReaderEnabled} = useAccessibilityContext();
@@ -121,11 +118,12 @@ export const BottomSheetModal = ({
           style={{
             backgroundColor: theme.color.background.neutral[1].background,
             paddingTop: theme.spacing.large,
-            paddingLeft,
-            paddingRight,
           }}
         >
-          <View onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}>
+          <View
+            style={styles.footer}
+            onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
+          >
             {Footer && <Footer />}
           </View>
         </GorhomBottomSheetFooter>
@@ -134,8 +132,7 @@ export const BottomSheetModal = ({
       Footer,
       theme.color.background.neutral,
       theme.spacing.large,
-      paddingLeft,
-      paddingRight,
+      styles.footer,
     ],
   );
 

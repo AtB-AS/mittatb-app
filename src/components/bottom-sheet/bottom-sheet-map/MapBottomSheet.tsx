@@ -230,7 +230,7 @@ export const MapBottomSheet = ({
             {children}
           </BottomSheetScrollView>
         ) : (
-          <View style={styles.fixedSizeContent}>{children}</View>
+          children
         )}
       </BottomSheetGor>
     </>

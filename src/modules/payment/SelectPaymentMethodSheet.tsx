@@ -6,7 +6,6 @@ import {useTranslation} from '@atb/translations';
 import {Confirm} from '@atb/assets/svg/mono-icons/actions';
 import {ThemeText} from '@atb/components/text';
 import SelectPaymentMethodTexts from '@atb/translations/screens/subscreens/SelectPaymentMethodTexts';
-import {FullScreenFooter} from '@atb/components/screen-footer';
 import {useFirestoreConfigurationContext} from '@atb/modules/configuration';
 import {useAuthContext} from '@atb/modules/auth';
 import {PaymentType} from '@atb/modules/ticketing';
@@ -85,20 +84,18 @@ export const SelectPaymentMethodSheet: React.FC<Props> = ({
   const toggleShouldSave = () => setShouldSave((shouldSave) => !shouldSave);
 
   const Footer = () => (
-    <FullScreenFooter>
-      <Button
-        surfaceColor="accent"
-        expanded={true}
-        text={t(SelectPaymentMethodTexts.confirm_button.text)}
-        accessibilityHint={t(SelectPaymentMethodTexts.confirm_button.a11yhint)}
-        onPress={() => {
-          if (selectedMethod) onSelect(selectedMethod, shouldSave);
-        }}
-        disabled={!selectedMethod}
-        rightIcon={{svg: Confirm}}
-        testID="confirmButton"
-      />
-    </FullScreenFooter>
+    <Button
+      surfaceColor="accent"
+      expanded={true}
+      text={t(SelectPaymentMethodTexts.confirm_button.text)}
+      accessibilityHint={t(SelectPaymentMethodTexts.confirm_button.a11yhint)}
+      onPress={() => {
+        if (selectedMethod) onSelect(selectedMethod, shouldSave);
+      }}
+      disabled={!selectedMethod}
+      rightIcon={{svg: Confirm}}
+      testID="confirmButton"
+    />
   );
 
   return (

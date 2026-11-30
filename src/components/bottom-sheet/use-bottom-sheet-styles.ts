@@ -5,7 +5,7 @@ import {Platform} from 'react-native';
 const isOldAndroid = Platform.OS === 'android' && Platform.Version <= 28;
 
 export const useBottomSheetStyles = StyleSheet.createThemeHook(
-  (theme, {left, right}) => {
+  (theme, {bottom, left, right}) => {
     return {
       contentContainer: {
         backgroundColor: theme.color.background.neutral[1].background,
@@ -14,10 +14,10 @@ export const useBottomSheetStyles = StyleSheet.createThemeHook(
         paddingLeft: left - theme.spacing.medium,
         paddingRight: right - theme.spacing.medium,
       },
-      fixedSizeContent: {
-        flex: 1,
-        paddingLeft: left - theme.spacing.medium,
-        paddingRight: right - theme.spacing.medium,
+      footer: {
+        paddingBottom: bottom,
+        paddingLeft: left,
+        paddingRight: right,
       },
       sheet: {
         backgroundColor: theme.color.background.neutral[1].background,
