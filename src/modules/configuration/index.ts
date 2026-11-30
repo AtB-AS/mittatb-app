@@ -11,7 +11,6 @@ export type {
   LabelType,
   LanguageAndTextType,
   MobilityOperatorType,
-  OperatorBenefitType,
   PointToPointValidity,
   ProductTypeTransportModes,
   ConsentLineType,
