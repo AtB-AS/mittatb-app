@@ -297,23 +297,42 @@ export const EditActionSectionItemStory: Meta<SectionMetaProps> = {
   ],
 };
 
-export const RadioSection: Meta<SectionMetaProps> = {
+type RadioGroupItem = {
+  id: string;
+  text: string;
+  subtext?: string;
+  editable?: boolean;
+};
+
+const radioGroupItems: RadioGroupItem[] = [
+  {id: '1', text: 'Option 1'},
+  {id: '2', text: 'Option 2', subtext: 'Subtext'},
+  {id: '3', text: 'Option 3 with right action', editable: true},
+];
+
+export const RadioGroupSectionStory: Meta<SectionMetaProps> = {
   args: {style: {margin: 12}},
   decorators: [
     (Story, {args}) => (
-      <Story
-        args={{
-          ...args,
-          children: (
-            <RadioGroupSection
-              items={['Radio group option 1', 'Radio group option 2']}
-              keyExtractor={(s) => s}
-              itemToText={(t) => t}
-              selected="Radio group option 1"
-            />
-          ),
-        }}
-      />
+      <ScrollView>
+        <Story
+          args={{
+            ...args,
+            children: (
+              <RadioGroupSection
+                items={radioGroupItems}
+                selected={radioGroupItems[0]}
+                keyExtractor={(item) => item.id}
+                itemToText={(item) => item.text}
+                itemToSubtext={(item) => item.subtext}
+                itemToRightAction={(item) =>
+                  item.editable ? {icon: Edit, onPress: () => {}} : undefined
+                }
+              />
+            ),
+          }}
+        />
+      </ScrollView>
     ),
     ThemedStoryDecorator,
   ],
