@@ -9,7 +9,7 @@ jest.mock('@atb/modules/storage', () => ({
 }));
 
 jest.mock('../mobileTokenClient', () => ({
-  AbtMobileClient: {start: jest.fn(), login: jest.fn()},
+  AbtMobileClient: {start: jest.fn(), login: jest.fn(), logout: jest.fn()},
   CONTEXT_ID: 'main',
 }));
 
@@ -22,12 +22,14 @@ const getStorage = storage.get as jest.Mock;
 const setStorage = storage.set as jest.Mock;
 const start = AbtMobileClient.start as jest.Mock;
 const login = AbtMobileClient.login as jest.Mock;
+const logout = AbtMobileClient.logout as jest.Mock;
 
 describe('startToken', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     start.mockResolvedValue(undefined);
     login.mockResolvedValue(undefined);
+    logout.mockResolvedValue(undefined);
   });
 
   it('starts the stored token for the same user', async () => {
@@ -36,6 +38,7 @@ describe('startToken', () => {
     expect(await startToken('user-a')).toBe(true);
     expect(start).toHaveBeenCalledWith('main');
     expect(login).not.toHaveBeenCalled();
+    expect(logout).not.toHaveBeenCalled();
   });
 
   it('logs in for another user', async () => {
@@ -44,6 +47,18 @@ describe('startToken', () => {
     expect(await startToken('user-b')).toBe(true);
     expect(login).toHaveBeenCalledWith('main');
     expect(start).not.toHaveBeenCalled();
+  });
+
+  it('clears the previous user token before logging in', async () => {
+    // A failed login keeps the current token, which must not be shown to
+    // another user
+    getStorage.mockResolvedValue('user-a');
+    await startToken('user-b');
+
+    expect(logout).toHaveBeenCalledWith('main');
+    expect(logout.mock.invocationCallOrder[0]).toBeLessThan(
+      login.mock.invocationCallOrder[0],
+    );
   });
 
   it('saves the user after logging in', async () => {
