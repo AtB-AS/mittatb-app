@@ -382,11 +382,6 @@ const FareContractTexts = {
       'Means of transport',
       'Transportmiddel',
     ),
-    includedBenefits: _(
-      'Inkludert i billetten',
-      'Included in the ticket',
-      'Inkludert i billetten',
-    ),
   },
   warning: {
     errorWithToken: _(

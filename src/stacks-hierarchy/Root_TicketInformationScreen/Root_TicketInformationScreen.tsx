@@ -17,7 +17,7 @@ import {
 } from '@atb/modules/configuration';
 import {TipsAndInformation} from './tips-and-information/TipsAndInformation';
 import {useOperatorBenefitsForFareProduct} from '@atb/modules/mobility';
-import {MobilitySingleBenefitInfoSectionItem} from '@atb/modules/mobility';
+import {MobilityBenefitSectionItem} from '@atb/modules/mobility';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
 import {useGetFareProductsQuery} from '@atb/modules/ticketing';
 import {FlexTicketDiscountInfo} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/components/FlexTicketDiscountInfo';
@@ -102,7 +102,7 @@ export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
                 </View>
               </GenericSectionItem>
               {benefits?.map((b) => (
-                <MobilitySingleBenefitInfoSectionItem benefit={b} key={b.id} />
+                <MobilityBenefitSectionItem benefit={b} key={b.operatorId} />
               ))}
             </Section>
           </>
