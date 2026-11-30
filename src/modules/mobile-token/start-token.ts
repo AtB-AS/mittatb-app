@@ -17,6 +17,10 @@ export const startToken = async (userId: string): Promise<boolean> => {
       await AbtMobileClient.start(CONTEXT_ID);
     } else {
       Bugsnag.leaveBreadcrumb(`Logging in mobile token for user ${userId}`);
+      // A failed `login` keeps the current token, so clear the previous user's
+      // token first. The new user then gets no token rather than someone
+      // else's.
+      await AbtMobileClient.logout(CONTEXT_ID);
       await AbtMobileClient.login(CONTEXT_ID);
       await storage.set('@ATB_last_mobile_token_user', userId);
     }
