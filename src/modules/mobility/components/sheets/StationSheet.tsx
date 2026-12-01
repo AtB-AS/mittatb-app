@@ -22,6 +22,7 @@ import {
 import React from 'react';
 import {View} from 'react-native';
 import {useStation} from '../../use-station';
+import {getTextForLanguage} from '@atb/translations/utils';
 import {useDoOnceOnItemReceived} from '../../use-do-once-on-item-received';
 import {ShmoHelpParams} from '@atb/stacks-hierarchy';
 import {useOperators} from '../../use-operators';
@@ -170,7 +171,19 @@ export const StationSheet = ({
                 const makeModel = [e.vehicleType.make, e.vehicleType.model]
                   .filter(Boolean)
                   .join(' ');
+                // Only operators that name a specific model (cars, e.g. "Suzuki S-Cross 2024") give
+                // useful vehicle type names. Bike/scooter names are generic and poorly localized
+                // ("Traditional bike" tagged as nb), so our own label is used for those.
+                // TODO: Revisit when operators provide better vehicle type names.
+                const shouldUseOperatorVehicleTypeName = !!makeModel;
+                const operatorVehicleTypeName = shouldUseOperatorVehicleTypeName
+                  ? getTextForLanguage(
+                      e.vehicleType.name?.translation,
+                      language,
+                    )
+                  : undefined;
                 const vehicleTypeName =
+                  operatorVehicleTypeName ||
                   makeModel ||
                   t(
                     MobilityTexts.vehicleName(
@@ -243,31 +256,37 @@ export const StationSheet = ({
               })}
             </Section>
           )}
-          {hasBicycles && station.numDocksAvailable != null && (
-            <Section>
-              <GenericSectionItem style={styles.freeParkingSection}>
-                <ThemeIcon svg={ThemedParkingIcon} size="large" />
-                <ThemeText>
-                  {t(
-                    MobilityTexts.freeParkingSpaces(station.numDocksAvailable),
-                  )}
-                </ThemeText>
-              </GenericSectionItem>
-            </Section>
-          )}
+          {hasBicycles && (
+            <>
+              {station.numDocksAvailable != null && (
+                <Section>
+                  <GenericSectionItem style={styles.freeParkingSection}>
+                    <ThemeIcon svg={ThemedParkingIcon} size="large" />
+                    <ThemeText>
+                      {t(
+                        MobilityTexts.freeParkingSpaces(
+                          station.numDocksAvailable,
+                        ),
+                      )}
+                    </ThemeText>
+                  </GenericSectionItem>
+                </Section>
+              )}
 
-          <Section style={styles.supportSection}>
-            <SupportButton
-              navigateToSupport={() => {
-                navigateSupportCallback({
-                  operatorId: station.system.operator.id,
-                  stationId: station.id,
-                  formFactor: firstVehicleType?.formFactor,
-                  systemId: station.system.id,
-                });
-              }}
-            />
-          </Section>
+              <Section style={styles.supportSection}>
+                <SupportButton
+                  navigateToSupport={() => {
+                    navigateSupportCallback({
+                      operatorId: station.system.operator.id,
+                      stationId: station.id,
+                      formFactor: firstVehicleType?.formFactor,
+                      systemId: station.system.id,
+                    });
+                  }}
+                />
+              </Section>
+            </>
+          )}
         </View>
       )}
     </MapBottomSheet>
