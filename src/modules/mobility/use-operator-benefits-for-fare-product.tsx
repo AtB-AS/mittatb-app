@@ -17,12 +17,15 @@ export type FareProductBenefitType = {
 
 export const useOperatorBenefitsForFareProduct = (
   productId: PreassignedFareProduct['id'] | undefined,
+  userProfileId: string | undefined,
 ): {
   status: UseQueryResult['status'];
   benefits?: FareProductBenefitType[];
 } => {
-  const {data: fareProductBenefits, status} =
-    useFareProductBenefitsQuery(productId);
+  const {data: fareProductBenefits, status} = useFareProductBenefitsQuery(
+    productId,
+    userProfileId,
+  );
   const {byId} = useOperators();
 
   const benefits: FareProductBenefitType[] | undefined =

@@ -23,8 +23,21 @@ import {useGetFareProductsQuery} from '@atb/modules/ticketing';
 import {FlexTicketDiscountInfo} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/components/FlexTicketDiscountInfo';
 import React from 'react';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
+import type {UserProfileWithCountAndOffer} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/use-offer-state';
 
 type Props = RootStackScreenProps<'Root_TicketInformationScreen'>;
+
+/**
+ * The user profile id when all selected travellers have the same profile (e.g.
+ * one child), so benefits not available for that profile can be left out.
+ * Otherwise undefined, which shows all benefits for the product.
+ */
+const getSingleSelectedUserProfileId = (
+  userProfiles: UserProfileWithCountAndOffer[] | undefined,
+): string | undefined => {
+  const selected = userProfiles?.filter((u) => u.count > 0) ?? [];
+  return selected.length === 1 ? selected[0].id : undefined;
+};
 
 export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
   const {preassignedFareProductId, userProfilesWithCountAndOffer} =
@@ -40,6 +53,7 @@ export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
   const {isTipsAndInformationEnabled} = useFeatureTogglesContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProductId,
+    getSingleSelectedUserProfileId(userProfilesWithCountAndOffer),
   );
 
   const preassignedFareProduct = preassignedFareProducts.find(

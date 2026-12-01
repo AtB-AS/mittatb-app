@@ -81,6 +81,7 @@ export const FareContractView: React.FC<Props> = ({
   );
   const {benefits} = useOperatorBenefitsForFareProduct(
     firstTravelRight.fareProductRef,
+    firstTravelRight.userProfileRef,
   );
   const bookingSegments = useFareContractBookingSegments(
     firstTravelRight?.datedServiceJourneys?.[0],

@@ -120,6 +120,7 @@ export const DetailsContent: React.FC<Props> = ({
   const {isInspectable, mobileTokenStatus} = useMobileTokenContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProduct?.id,
+    firstTravelRight.userProfileRef,
   );
   const {data: operatorsData} = useGetOperatorsQuery();
   const operatorName = getOperatorNameById(

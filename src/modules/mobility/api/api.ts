@@ -14,10 +14,12 @@ export type VoucherBenefitType = z.infer<typeof VoucherBenefit>;
 
 export const getFareProductBenefits = (
   productId: PreassignedFareProduct['id'],
+  userProfileId?: string,
 ): Promise<VoucherBenefitType[]> => {
   return client
     .get(`/benefit/v1/voucher/${productId}`, {
       authWithIdToken: true,
+      params: {userProfileId}
     })
     .then((response) => VoucherBenefit.array().parse(response.data ?? []));
 };
