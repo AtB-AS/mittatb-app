@@ -5,7 +5,11 @@ import {
   MobilityTexts,
   ShmoWarnings,
 } from '@atb/translations/screens/subscreens/MobilityTexts';
-import {formatReopensAt, isBicycleFormFactor} from '../../utils';
+import {
+  formatReopensAt,
+  getVehicleTypeName,
+  isBicycleFormFactor,
+} from '../../utils';
 import {useMapVehicle} from '../../use-map-vehicle';
 import {Linking, View} from 'react-native';
 import {MessageInfoBox} from '@atb/components/message-info-box';
@@ -38,7 +42,7 @@ import {
   PreReqType,
   Vehicle,
 } from '@atb/api/types/mobility';
-import {PriceDetailsCard} from '../PriceDetailsCard';
+import {PriceAndBenefitCard} from '../PriceAndBenefitCard';
 import {Loading} from '@atb/components/loading';
 import {SupportButton} from '../SupportButton';
 import {AppSwitchActionButton} from '@atb/modules/mobility';
@@ -109,6 +113,10 @@ export const VehicleSheet = ({
     propulsionType === PropulsionType.Electric ||
     propulsionType === PropulsionType.ElectricAssist;
   const isCar = formFactor === FormFactor.Car;
+
+  const vehicleTypeName = vehicle
+    ? getVehicleTypeName(vehicle.vehicleType, language, t)
+    : undefined;
 
   const operator = useOperators().byId(operatorId);
   const operatorLogoUrl = operator?.brandAssets?.brandImageUrl;
@@ -231,11 +239,7 @@ export const VehicleSheet = ({
       closeOnBackdropPress={false}
       allowBackgroundTouch={true}
       enableDynamicSizing={true}
-      heading={
-        vehicle
-          ? t(MobilityTexts.vehicleName(formFactor, false, propulsionType))
-          : undefined
-      }
+      heading={vehicleTypeName}
       subText={vehicle ? operatorName : undefined}
       bottomSheetHeaderType={BottomSheetHeaderType.Close}
       logoIcon={
@@ -302,13 +306,14 @@ export const VehicleSheet = ({
               />
             )}
 
-            <PriceDetailsCard
+            <PriceAndBenefitCard
               pricingPlan={vehicle.pricingPlan}
               benefit={getDisplayedBenefit({
                 payWithBonusPoints,
                 vehicle,
                 bonusOffer,
               })}
+              showPricing={!isCar}
               onNavigatePricingDetails={navigateToPricingDetails}
             />
           </View>
@@ -373,8 +378,16 @@ export const VehicleSheet = ({
                 {rentalAppUri && (
                   <AppSwitchActionButton
                     label={
-                      getTextForLanguage(actionButton.label, language) ??
-                      t(MobilityTexts.operatorAppSwitchButton(operatorName))
+                      payWithBonusPoints
+                        ? t(
+                            MobilityTexts.operatorAppSwitchWithBonusPointsButton(
+                              operatorName,
+                            ),
+                          )
+                        : (getTextForLanguage(actionButton.label, language) ??
+                          t(
+                            MobilityTexts.operatorAppSwitchButton(operatorName),
+                          ))
                     }
                     onPress={onAppSwitchPress}
                     isLoading={isAppSwitchPending}
@@ -431,7 +444,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
       gap: theme.spacing.large,
     },
     vehicleContent: {
-      gap: theme.spacing.small,
+      gap: theme.spacing.large,
     },
     loading: {
       marginBottom: theme.spacing.medium,

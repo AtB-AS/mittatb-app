@@ -386,6 +386,12 @@ export const MobilityTexts = {
   unknownOperator: _('Ukjent operatør', 'Unknown operator', 'Ukjent operatør'),
   operatorAppSwitchButton: (operator: string) =>
     _(`Åpne ${operator}`, `Open ${operator}`, `Åpne ${operator}`),
+  operatorAppSwitchWithBonusPointsButton: (operator: string) =>
+    _(
+      `Bruk poeng på ${operator}`,
+      `Use points with ${operator}`,
+      `Bruk poeng på ${operator}`,
+    ),
   appMissingAlert: {
     title: (operator: string) =>
       _(`Last ned ${operator}`, `Download ${operator}`, `Last ned ${operator}`),
