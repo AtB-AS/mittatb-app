@@ -171,15 +171,19 @@ export const StationSheet = ({
                 const makeModel = [e.vehicleType.make, e.vehicleType.model]
                   .filter(Boolean)
                   .join(' ');
-
-                const modelName = makeModel
+                // Only operators that name a specific model (cars, e.g. "Suzuki S-Cross 2024") give
+                // useful vehicle type names. Bike/scooter names are generic and poorly localized
+                // ("Traditional bike" tagged as nb), so our own label is used for those.
+                // TODO: Revisit when operators provide better vehicle type names.
+                const shouldUseOperatorVehicleTypeName = !!makeModel;
+                const operatorVehicleTypeName = shouldUseOperatorVehicleTypeName
                   ? getTextForLanguage(
                       e.vehicleType.name?.translation,
                       language,
                     )
                   : undefined;
                 const vehicleTypeName =
-                  modelName ||
+                  operatorVehicleTypeName ||
                   makeModel ||
                   t(
                     MobilityTexts.vehicleName(
