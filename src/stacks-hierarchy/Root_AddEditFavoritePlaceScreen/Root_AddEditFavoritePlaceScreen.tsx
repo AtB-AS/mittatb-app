@@ -13,7 +13,11 @@ import {
   usePendingLocationSearchStore,
 } from '@atb/stacks-hierarchy/Root_LocationSearchByTextScreen';
 import {StyleSheet, Theme} from '@atb/theme';
-import {AddEditFavoriteTexts, useTranslation} from '@atb/translations';
+import {
+  AddEditFavoriteTexts,
+  LocationSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Keyboard, ScrollView, View} from 'react-native';
 import {EmojiSheet} from './EmojiSheet';
@@ -169,6 +173,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
               clearPendingResult();
               navigation.navigate('Root_LocationSearchByTextScreen', {
                 resultKey: RESULT_KEY,
+                title: t(LocationSearchTexts.header.title.place),
                 label: t(AddEditFavoriteTexts.fields.location.label),
                 favoriteChipTypes: ['location', 'map'],
                 initialLocation: location,

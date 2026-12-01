@@ -1,7 +1,11 @@
 import React, {useCallback, useEffect} from 'react';
 import {DashboardScreenProps} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_DashboardStack/navigation-types';
 import {StopPlace} from '@atb/api/types/departures';
-import {FavoriteDeparturesTexts, useTranslation} from '@atb/translations';
+import {
+  FavoriteDeparturesTexts,
+  LocationSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import {NearbyStopPlacesScreenComponent} from '@atb/screen-components/nearby-stop-places';
 import {
   usePendingLocationSearchStore,
@@ -46,6 +50,7 @@ export const Dashboard_NearbyStopPlacesScreen = ({
         clearPendingResult();
         navigation.navigate('Root_LocationSearchByTextScreen', {
           resultKey: RESULT_KEY,
+          title: t(LocationSearchTexts.header.title.stopPlace),
           label: t(SharedTexts.from),
           initialLocation: location,
           onlyStopPlacesCheckboxInitialState: true,
