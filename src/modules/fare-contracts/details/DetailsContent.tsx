@@ -17,6 +17,7 @@ import {
   hasShmoOperatorId,
   mapToUserProfilesWithCount,
 } from '../utils';
+import {getSingleUserProfileRef} from '../get-single-user-profile-ref';
 import {useMobileTokenContext} from '@atb/modules/mobile-token';
 import {OrderDetailsSectionItem} from '../sections/OrderDetailsSectionItem';
 import {
@@ -120,7 +121,7 @@ export const DetailsContent: React.FC<Props> = ({
   const {isInspectable, mobileTokenStatus} = useMobileTokenContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProduct?.id,
-    firstTravelRight.userProfileRef,
+    getSingleUserProfileRef(fc.travelRights),
   );
   const {data: operatorsData} = useGetOperatorsQuery();
   const operatorName = getOperatorNameById(

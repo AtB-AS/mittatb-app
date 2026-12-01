@@ -58,6 +58,7 @@ type Root_RefundConfirmationScreenParams = {
 type TicketInformationScreenParams = {
   preassignedFareProductId: string | undefined;
   userProfilesWithCountAndOffer?: UserProfileWithCountAndOffer[];
+  userProfileId?: string;
 };
 
 export type Root_LoginOptionsScreenParams = {

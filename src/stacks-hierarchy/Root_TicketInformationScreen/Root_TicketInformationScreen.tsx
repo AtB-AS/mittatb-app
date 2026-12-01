@@ -40,8 +40,11 @@ const getSingleSelectedUserProfileId = (
 };
 
 export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
-  const {preassignedFareProductId, userProfilesWithCountAndOffer} =
-    route.params;
+  const {
+    preassignedFareProductId,
+    userProfilesWithCountAndOffer,
+    userProfileId,
+  } = route.params;
 
   const {t, language} = useTranslation();
   const styles = useStyle();
@@ -53,7 +56,8 @@ export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
   const {isTipsAndInformationEnabled} = useFeatureTogglesContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProductId,
-    getSingleSelectedUserProfileId(userProfilesWithCountAndOffer),
+    userProfileId ??
+      getSingleSelectedUserProfileId(userProfilesWithCountAndOffer),
   );
 
   const preassignedFareProduct = preassignedFareProducts.find(
