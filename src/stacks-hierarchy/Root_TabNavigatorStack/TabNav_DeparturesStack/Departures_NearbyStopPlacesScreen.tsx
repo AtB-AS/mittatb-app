@@ -60,7 +60,7 @@ export const Departures_NearbyStopPlacesScreen = ({
         clearPendingResult();
         navigation.navigate('Root_LocationSearchByTextScreen', {
           resultKey: RESULT_KEY,
-          title: t(LocationSearchTexts.header.title.stopPlace),
+          title: t(LocationSearchTexts.header.title.stopOrPlace),
           label: t(SharedTexts.from),
           initialLocation: location,
           onlyStopPlacesCheckboxInitialState: true,

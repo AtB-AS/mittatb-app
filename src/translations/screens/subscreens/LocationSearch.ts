@@ -10,7 +10,11 @@ const LocationSearchTexts = {
   },
   header: {
     title: {
-      stopPlace: _('Søk holdeplass', 'Search stop place', 'Søk haldeplass'),
+      stopOrPlace: _(
+        'Søk holdeplass eller sted',
+        'Search stop or place',
+        'Søk haldeplass eller stad',
+      ),
       from: _('Søk avreisested', 'Search departure point', 'Søk avreisestad'),
       to: _('Søk ankomststed', 'Search destination', 'Søk framkomststad'),
       place: _('Søk sted', 'Search place', 'Søk stad'),
