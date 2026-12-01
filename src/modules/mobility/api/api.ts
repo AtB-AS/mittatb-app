@@ -19,7 +19,7 @@ export const getFareProductBenefits = (
   return client
     .get(`/benefit/v1/voucher/${productId}`, {
       authWithIdToken: true,
-      params: {userProfileId}
+      params: {userProfileId},
     })
     .then((response) => VoucherBenefit.array().parse(response.data ?? []));
 };
