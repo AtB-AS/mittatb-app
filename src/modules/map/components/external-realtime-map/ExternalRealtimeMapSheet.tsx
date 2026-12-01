@@ -66,7 +66,6 @@ const useStyle = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
       backgroundColor: theme.color.background.neutral[1].background,
-      marginHorizontal: theme.spacing.medium,
       marginBottom: theme.spacing.medium,
     },
     contentContainer: {

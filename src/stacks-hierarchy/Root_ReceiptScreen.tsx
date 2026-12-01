@@ -174,7 +174,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     flex: 1,
   },
   content: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
   },
   section: {
     marginTop: theme.spacing.large,

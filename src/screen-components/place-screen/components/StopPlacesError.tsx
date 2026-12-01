@@ -12,12 +12,7 @@ export function StopPlacesError({showTimeNavigation, forceRefresh}: Props) {
   const styles = useStyles();
   const {t} = useTranslation();
   return (
-    <View
-      style={[
-        styles.messageBox,
-        !showTimeNavigation ? styles.marginBottom : undefined,
-      ]}
-    >
+    <View style={!showTimeNavigation ? styles.marginBottom : undefined}>
       <MessageInfoBox
         type="error"
         message={t(DeparturesTexts.message.resultFailed)}
@@ -31,9 +26,6 @@ export function StopPlacesError({showTimeNavigation, forceRefresh}: Props) {
 }
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
-  messageBox: {
-    marginHorizontal: theme.spacing.medium,
-  },
   marginBottom: {
     marginBottom: theme.spacing.medium,
   },

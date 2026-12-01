@@ -459,19 +459,21 @@ const LiveVehicleMarker = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  mapView: {
-    flex: 1,
-  },
-  map: {
-    flex: 1,
-  },
-  topControls: {
-    right: theme.spacing.medium,
-    alignItems: 'flex-start',
-    gap: theme.spacing.medium,
-  },
-}));
+const useStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {right}) => ({
+    mapView: {
+      flex: 1,
+    },
+    map: {
+      flex: 1,
+    },
+    topControls: {
+      right,
+      alignItems: 'flex-start',
+      gap: theme.spacing.medium,
+    },
+  }),
+);
 
 function getMarkerId(vehicle: MapVehicleWithPosition, index: number) {
   return vehicle.vehicleWithPosition.serviceJourney?.id ?? String(index);

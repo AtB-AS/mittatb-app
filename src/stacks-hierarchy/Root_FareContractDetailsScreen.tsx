@@ -168,6 +168,6 @@ export function Root_FareContractDetailsScreen({navigation, route}: Props) {
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     flex: 1,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
 }));

@@ -189,7 +189,6 @@ export const Root_ShmoPricingDetailsScreen = ({navigation, route}: Props) => {
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
-    paddingHorizontal: theme.spacing.medium,
     paddingBottom: theme.spacing.medium,
     gap: theme.spacing.medium,
   },

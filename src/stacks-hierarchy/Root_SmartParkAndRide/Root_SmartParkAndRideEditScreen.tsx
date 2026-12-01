@@ -197,7 +197,7 @@ export const Root_SmartParkAndRideEditScreen = ({
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     flex: 1,
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     gap: theme.spacing.medium,
   },
   footer: {

@@ -135,7 +135,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
       rowGap: theme.spacing.small,
-      margin: theme.spacing.large,
+      marginVertical: theme.spacing.large,
+      marginHorizontal: theme.spacing.small,
     },
     content: {
       flexDirection: 'column',
@@ -153,7 +154,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     footer: {
       display: 'flex',
       gap: theme.spacing.medium,
-      padding: theme.spacing.large,
+      paddingVertical: theme.spacing.large,
+      paddingHorizontal: theme.spacing.small,
       paddingTop: theme.spacing.medium,
     },
     flex: {

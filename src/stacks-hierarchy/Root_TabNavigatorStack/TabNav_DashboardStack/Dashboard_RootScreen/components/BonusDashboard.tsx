@@ -47,7 +47,6 @@ export const BonusDashboard = ({onPress}: {onPress: () => void}) => {
 const useStyle = StyleSheet.createThemeHook((theme) => ({
   contentSection: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
   },
   heading: {
     marginBottom: theme.spacing.small,

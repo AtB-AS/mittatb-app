@@ -216,23 +216,26 @@ const FareZonesSelectorMap = ({
 
 export {FareZonesSelectorMap};
 
-const useMapStyles = StyleSheet.createThemeHook((theme) => ({
-  saveButton: {
-    marginHorizontal: theme.spacing.medium,
-  },
-  bottomControls: {
-    position: 'absolute',
-    width: '100%',
-    justifyContent: 'flex-end',
-  },
-  mapControls: {
-    position: 'absolute',
-    bottom: theme.spacing.medium,
-    right: theme.spacing.medium,
-  },
-  waitingForInitialCoords: {
-    flex: 1,
-    justifyContent: 'center',
-    backgroundColor: theme.color.background.neutral[1].background,
-  },
-}));
+const useMapStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {left, right}) => ({
+    saveButton: {
+      marginLeft: left,
+      marginRight: right,
+    },
+    bottomControls: {
+      position: 'absolute',
+      width: '100%',
+      justifyContent: 'flex-end',
+    },
+    mapControls: {
+      position: 'absolute',
+      bottom: theme.spacing.medium,
+      right,
+    },
+    waitingForInitialCoords: {
+      flex: 1,
+      justifyContent: 'center',
+      backgroundColor: theme.color.background.neutral[1].background,
+    },
+  }),
+);

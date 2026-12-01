@@ -166,7 +166,6 @@ const getDetailsTextForEmptyResult = (
 const useThemeStyles = StyleSheet.createThemeHook((theme, _, {fontScale}) => ({
   container: {
     gap: theme.spacing.small,
-    marginHorizontal: theme.spacing.medium,
     paddingBottom: theme.spacing.medium,
   },
   errorContainer: {
@@ -174,7 +173,6 @@ const useThemeStyles = StyleSheet.createThemeHook((theme, _, {fontScale}) => ({
   },
   infoBoxText: theme.typography.body__m,
   messageBoxContainer: {
-    marginHorizontal: theme.spacing.medium,
     marginTop: theme.spacing.medium,
   },
   emptyStateContainer: {

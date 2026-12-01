@@ -184,7 +184,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     },
     footer: {
       marginBottom: theme.spacing.medium,
-      marginHorizontal: theme.spacing.medium,
       gap: theme.spacing.medium,
     },
   };

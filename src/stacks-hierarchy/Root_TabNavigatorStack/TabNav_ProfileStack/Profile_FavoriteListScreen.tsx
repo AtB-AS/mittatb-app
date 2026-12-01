@@ -96,7 +96,7 @@ export const Profile_FavoriteListScreen = ({navigation}: Props) => {
 };
 const useProfileStyle = StyleSheet.createThemeHook((theme: Theme) => ({
   container: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     rowGap: theme.spacing.medium,
   },
 }));

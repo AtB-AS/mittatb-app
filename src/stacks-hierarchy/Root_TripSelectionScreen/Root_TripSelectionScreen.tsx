@@ -113,10 +113,9 @@ export const Root_TripSelectionScreen: React.FC<Props> = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   header: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   content: {
     paddingTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
   },
 }));

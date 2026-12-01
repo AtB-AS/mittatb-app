@@ -88,7 +88,6 @@ export const AnnouncementSheet = ({
 const useStyle = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
-      paddingHorizontal: theme.spacing.medium,
       minHeight: 350,
       gap: theme.spacing.medium,
     },

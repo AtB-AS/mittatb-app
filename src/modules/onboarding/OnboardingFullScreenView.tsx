@@ -110,7 +110,7 @@ const GenericError = () => {
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   mainContent: {
     flexGrow: 1,
-    marginHorizontal: theme.spacing.xLarge,
+    marginHorizontal: theme.spacing.medium,
     justifyContent: 'center',
   },
   footerScrollView: {

@@ -237,10 +237,9 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   accountWrongMessage: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
   },
   transferCode: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
   },
   transferCodeSection: {
     marginVertical: theme.spacing.small,

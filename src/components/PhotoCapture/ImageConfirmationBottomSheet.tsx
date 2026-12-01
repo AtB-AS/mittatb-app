@@ -63,7 +63,7 @@ export const ImageConfirmationBottomSheet = ({
         giveFocus(onCloseFocusRef);
       }}
     >
-      <View style={styles.container}>
+      <View>
         {!!file && (
           <View onLayout={(e) => setAvailableWidth(e.nativeEvent.layout.width)}>
             {availableWidth > 0 && (
@@ -111,9 +111,6 @@ export const ImageConfirmationBottomSheet = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
-    container: {
-      marginHorizontal: theme.spacing.medium,
-    },
     frame: {
       alignSelf: 'center',
       padding: theme.spacing.small,

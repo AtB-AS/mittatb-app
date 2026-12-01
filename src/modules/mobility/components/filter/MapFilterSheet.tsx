@@ -83,7 +83,6 @@ const useStyle = StyleSheet.createThemeHook((theme) => {
       marginBottom: theme.spacing.medium,
     },
     container: {
-      marginHorizontal: theme.spacing.medium,
       marginBottom: theme.spacing.medium,
     },
   };

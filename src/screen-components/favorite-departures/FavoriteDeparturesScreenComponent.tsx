@@ -88,7 +88,7 @@ export const FavoriteDeparturesScreenComponent = ({
 };
 const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
   container: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     rowGap: theme.spacing.medium,
   },
 }));

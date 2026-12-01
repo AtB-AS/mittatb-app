@@ -240,7 +240,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     flex: 1,
     gap: theme.spacing.medium,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     marginTop: 0,
   },
   message: {

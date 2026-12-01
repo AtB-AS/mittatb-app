@@ -75,7 +75,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   );
 
   return (
-    <View style={[styles.container, {borderBottomColor}]}>
+    <View style={styles.container}>
       <View
         accessibilityLabel={titleA11yLabel}
         accessible={!!title && !!textOpacity}
@@ -120,30 +120,43 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
           style={styles.globalMessageBox}
         />
       )}
+      <View
+        pointerEvents="none"
+        style={[styles.border, {backgroundColor: borderBottomColor}]}
+      />
     </View>
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  container: {
-    paddingHorizontal: theme.spacing.medium,
-    paddingTop: theme.spacing.medium,
-    borderBottomWidth: theme.border.width.slim,
-    borderBottomColor: 'transparent',
-  },
-  headerTitle: {alignItems: 'center'},
-  buttons: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    position: 'absolute',
-    left: theme.spacing.medium,
-    width: '100%',
-  },
-  globalMessageBox: {
-    marginBottom: theme.spacing.medium,
-  },
-}));
+const useStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {left, right}) => ({
+    container: {
+      paddingTop: theme.spacing.medium,
+      // Make space for the absolute positioned border
+      paddingBottom: theme.border.width.slim,
+    },
+    headerTitle: {alignItems: 'center'},
+    buttons: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      position: 'absolute',
+      left: 0,
+      right: 0,
+    },
+    // Let the border span the full width, outside the horizontal margins
+    border: {
+      position: 'absolute',
+      bottom: 0,
+      left: -left,
+      right: -right,
+      height: theme.border.width.slim,
+    },
+    globalMessageBox: {
+      marginBottom: theme.spacing.medium,
+    },
+  }),
+);
 
 type HeaderLayouts = {
   container?: LayoutRectangle;

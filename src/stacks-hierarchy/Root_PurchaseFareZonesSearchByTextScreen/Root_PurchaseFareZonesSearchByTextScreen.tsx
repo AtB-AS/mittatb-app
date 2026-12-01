@@ -36,6 +36,7 @@ import {RequestError, toAxiosErrorKind} from '@atb/api/utils';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Loading} from '@atb/components/loading';
 import {useScrollBorder} from '@atb/utils/use-scroll-border';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = RootStackScreenProps<'Root_PurchaseFareZonesSearchByTextScreen'>;
 
@@ -47,6 +48,7 @@ export const Root_PurchaseFareZonesSearchByTextScreen: React.FC<Props> = ({
 }) => {
   const {t} = useTranslation();
   const styles = useThemeStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const selectionBuilder = usePurchaseSelectionBuilder();
   const {bottom} = useSafeAreaInsets();
   const {onScroll, borderStyle} = useScrollBorder();
@@ -168,7 +170,14 @@ export const Root_PurchaseFareZonesSearchByTextScreen: React.FC<Props> = ({
         leftButton={{type: 'back'}}
       />
 
-      <View style={[styles.withPadding, borderStyle]}>
+      <View
+        style={[
+          styles.searchInput,
+          fullWidthStyles.container,
+          fullWidthStyles.content,
+          borderStyle,
+        ]}
+      >
         <TextInputSectionItem
           ref={inputRef}
           radius="top-bottom"
@@ -248,8 +257,11 @@ const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
   withPadding: {
     padding: theme.spacing.medium,
   },
+  searchInput: {
+    paddingVertical: theme.spacing.medium,
+  },
   contentBlock: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   scroll: {
     flex: 1,

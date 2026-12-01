@@ -391,7 +391,6 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
             </ThemeText>
           )}
           <GlobalMessage
-            style={styles.globalMessage}
             globalMessageContext={GlobalMessageContextEnum.appTripResults}
             ruleVariables={{
               transportModes: uniqueLegValues(tripPatterns, (leg) => leg.mode),
@@ -641,12 +640,12 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   searchTimeSection: {flex: 2},
   filterSection: {flex: 1},
   searchHeader: {
-    marginHorizontal: theme.spacing.medium,
     marginTop: theme.spacing.medium,
     backgroundColor: getHeaderBackgroundColor(theme).background,
   },
   missingLocationText: {
-    padding: theme.spacing.xLarge,
+    paddingVertical: theme.spacing.xLarge,
+    paddingHorizontal: theme.spacing.medium,
     textAlign: 'center',
   },
   emptyResultsSpacer: {
@@ -655,8 +654,5 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   contentContainer: {
     gap: theme.spacing.medium,
     marginTop: theme.spacing.medium,
-  },
-  globalMessage: {
-    marginHorizontal: theme.spacing.medium,
   },
 }));

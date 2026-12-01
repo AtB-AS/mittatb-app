@@ -22,6 +22,7 @@ import {FullScreenView} from '@atb/components/screen-view';
 import {ScreenHeading} from '@atb/components/heading';
 import {useNearestStopPlaceNodesQuery} from './use-nearest-stop-place-nodes-query';
 import {useManualRefreshControlProps} from '@atb/utils/use-manual-refresh-props';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 export type NearbyStopPlacesScreenParams = {
   location: Location | undefined;
@@ -54,6 +55,7 @@ export const NearbyStopPlacesScreenComponent = ({
   const currentLocation = useStableLocation(75);
 
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
 
   const {t} = useTranslation();
 
@@ -155,21 +157,26 @@ export const NearbyStopPlacesScreenComponent = ({
             isLoading={isLoading}
           />
         ) : (
-          <EmptyState
-            title={t(NearbyTexts.stateAnnouncements.noAccessToLocationTitle)}
-            details={t(NearbyTexts.stateAnnouncements.noAccessToLocation)}
-            illustrationComponent={
-              <ThemedOnBehalfOf
-                height={90}
-                style={styles.emptyStopPlacesIllustration}
-              />
-            }
-            buttonProps={{
-              onPress: () => requestLocationPermission(false),
-              text: t(NearbyTexts.stateAnnouncements.sharePositionButton.title),
-            }}
-            testID="noAccessToLocation"
-          />
+          // EmptyState has its own horizontal margins
+          <View style={fullWidthStyles.container}>
+            <EmptyState
+              title={t(NearbyTexts.stateAnnouncements.noAccessToLocationTitle)}
+              details={t(NearbyTexts.stateAnnouncements.noAccessToLocation)}
+              illustrationComponent={
+                <ThemedOnBehalfOf
+                  height={90}
+                  style={styles.emptyStopPlacesIllustration}
+                />
+              }
+              buttonProps={{
+                onPress: () => requestLocationPermission(false),
+                text: t(
+                  NearbyTexts.stateAnnouncements.sharePositionButton.title,
+                ),
+              }}
+              testID="noAccessToLocation"
+            />
+          </View>
         )}
       </ScrollView>
     </FullScreenView>
@@ -195,6 +202,7 @@ const Header = React.memo(function Header({
 }: HeaderProps) {
   const {t} = useTranslation();
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {location: geolocation, requestLocationPermission} =
     useGeolocationContext();
   const analytics = useAnalyticsContext();
@@ -212,7 +220,7 @@ const Header = React.memo(function Header({
 
   return (
     <View style={styles.header}>
-      <Section style={styles.locationInputSection}>
+      <Section>
         <LocationInputSectionItem
           label={t(SharedTexts.from)}
           updatingLocation={updatingLocation}
@@ -231,14 +239,16 @@ const Header = React.memo(function Header({
         />
       </Section>
       {showFavoriteChips && (
-        <FavoriteChips
-          onSelectLocation={(location) => {
-            setLocation(location);
-          }}
-          chipTypes={['favorites', 'edit-favorites']}
-          style={styles.favoriteChips}
-          onEditFavoritePlaces={onEditFavoritePlaces}
-        />
+        <View style={fullWidthStyles.container}>
+          <FavoriteChips
+            onSelectLocation={(location) => {
+              setLocation(location);
+            }}
+            chipTypes={['favorites', 'edit-favorites']}
+            style={[styles.favoriteChips, fullWidthStyles.content]}
+            onEditFavoritePlaces={onEditFavoritePlaces}
+          />
+        </View>
       )}
     </View>
   );
@@ -248,12 +258,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   header: {
     paddingTop: theme.spacing.medium,
   },
-  locationInputSection: {
-    marginHorizontal: theme.spacing.medium,
-  },
   favoriteChips: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
   },
   emptyStopPlacesIllustration: {
     marginBottom: theme.spacing.medium,

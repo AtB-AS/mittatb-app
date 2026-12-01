@@ -147,7 +147,7 @@ export const useEnroll = () => {
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   contentContainer: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     rowGap: theme.spacing.medium,
   },
   horizontalContainer: {

@@ -12,6 +12,7 @@ import {
   onboardingCarouselConfigs,
   OnboardingCarouselStackParams,
 } from '@atb/modules/onboarding';
+import {paddedScreenLayout} from '@atb/components/screen-layout';
 
 const Tab = createMaterialTopTabNavigator<OnboardingCarouselStackParams>();
 const getThemeColor = (theme: Theme) => theme.color.background.neutral[1];
@@ -36,6 +37,7 @@ export const Root_OnboardingCarouselStack = ({route}: Props) => {
       }
       tabBarPosition="bottom"
       initialRouteName={config?.onboardingScreens[0].name}
+      screenLayout={paddedScreenLayout}
       style={styles.container}
     >
       {config?.onboardingScreens.map((screen) => (

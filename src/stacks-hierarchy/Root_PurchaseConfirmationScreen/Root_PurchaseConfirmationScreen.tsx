@@ -777,12 +777,11 @@ const PaymentButton = ({
 
 const useStyles = StyleSheet.createThemeHook((theme, {top, bottom}) => ({
   container: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
     rowGap: theme.spacing.medium,
   },
   paymentInProgressScreen: {
     flex: 1,
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium + bottom,
     marginTop: top,
   },

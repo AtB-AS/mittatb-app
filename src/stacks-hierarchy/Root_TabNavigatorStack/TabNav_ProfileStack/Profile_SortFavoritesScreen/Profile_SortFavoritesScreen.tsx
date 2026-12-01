@@ -51,6 +51,6 @@ const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
     flex: 1,
   },
   error: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
 }));

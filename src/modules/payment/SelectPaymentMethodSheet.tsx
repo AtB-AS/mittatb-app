@@ -189,7 +189,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   paymentMethods: {
     flex: 1,
-    paddingHorizontal: theme.spacing.medium,
     rowGap: theme.spacing.large,
   },
   paymentMethod: {

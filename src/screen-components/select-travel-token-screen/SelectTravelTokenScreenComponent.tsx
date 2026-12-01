@@ -199,7 +199,7 @@ export const SelectTravelTokenScreenComponent = ({
 const useStyles = StyleSheet.createThemeHook((theme: Theme) => {
   return {
     container: {
-      margin: theme.spacing.medium,
+      marginVertical: theme.spacing.medium,
       gap: theme.spacing.medium,
     },
     radioArea: {

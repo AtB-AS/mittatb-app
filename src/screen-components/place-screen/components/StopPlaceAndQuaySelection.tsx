@@ -6,6 +6,7 @@ import {StyleSheet} from '@atb/theme';
 import {DeparturesTexts, useTranslation} from '@atb/translations';
 import {StopPlace, Quay} from '@atb/api/types/departures';
 import {Loading} from '@atb/components/loading';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type quayChipData = {
   item: Quay;
@@ -23,6 +24,7 @@ const StopPlaceAndQuaySelection = ({
   style?: ViewStyle;
 }) => {
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {t} = useTranslation();
 
   const isMissingQuays = place.quays === undefined;
@@ -30,11 +32,14 @@ const StopPlaceAndQuaySelection = ({
   return (
     <FlatList
       data={place.quays}
-      style={[styles.quayChipContainer, style]}
+      style={[styles.quayChipContainer, fullWidthStyles.container, style]}
       horizontal={!isMissingQuays}
       showsHorizontalScrollIndicator={false}
       keyExtractor={(item) => item.id}
-      contentContainerStyle={styles.quayChipContentContainer}
+      contentContainerStyle={[
+        styles.quayChipContentContainer,
+        fullWidthStyles.content,
+      ]}
       ListHeaderComponent={
         <>
           {isMissingQuays ? (
@@ -77,7 +82,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   quayChipContentContainer: {
     alignItems: 'center',
     gap: theme.spacing.small,
-    paddingHorizontal: theme.spacing.medium,
     // On Android, buttons were slighly cut off by the scroll view container
     // when it had no extra vertical space
     marginVertical: 1,

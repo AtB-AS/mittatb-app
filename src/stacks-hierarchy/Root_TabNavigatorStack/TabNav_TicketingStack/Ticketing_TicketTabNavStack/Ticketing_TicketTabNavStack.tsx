@@ -22,6 +22,7 @@ import Animated, {
   AnimatedStyle,
 } from 'react-native-reanimated';
 import {scheduleOnUI} from 'react-native-worklets';
+import {paddedScreenLayout} from '@atb/components/screen-layout';
 
 type TabScrollContextType = {
   scrollY: SharedValue<number>;
@@ -114,6 +115,7 @@ export const Ticketing_TicketTabNavStack = () => {
         )}
         initialRouteName={initialRoute}
         screenOptions={{animationEnabled: false}}
+        screenLayout={paddedScreenLayout}
       >
         <TopTabNav.Screen
           name="TicketTabNav_PurchaseTabScreen"
@@ -199,8 +201,12 @@ const TabBar: React.FC<
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  container: {
-    margin: theme.spacing.medium,
-  },
-}));
+const useStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {left, right}) => ({
+    container: {
+      marginVertical: theme.spacing.medium,
+      marginLeft: left,
+      marginRight: right,
+    },
+  }),
+);

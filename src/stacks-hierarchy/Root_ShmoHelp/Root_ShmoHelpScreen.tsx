@@ -178,7 +178,7 @@ export const Root_ShmoHelpScreen = ({
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     rowGap: theme.spacing.small,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     marginBottom: theme.spacing.xLarge,
   },
 }));

@@ -102,7 +102,6 @@ export const TravelSearchFiltersBottomSheet = ({
       }}
     >
       <View
-        style={styles.filtersContainer}
         testID="filterView"
         accessible={false}
         importantForAccessibility="no"
@@ -193,9 +192,6 @@ export const TravelSearchFiltersBottomSheet = ({
 };
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
-  filtersContainer: {
-    marginHorizontal: theme.spacing.medium,
-  },
   travelSearchPreference: {
     marginTop: theme.spacing.medium,
   },

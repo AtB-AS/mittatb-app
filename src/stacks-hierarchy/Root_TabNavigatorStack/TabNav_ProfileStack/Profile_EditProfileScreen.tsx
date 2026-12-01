@@ -127,7 +127,7 @@ export const Profile_EditProfileScreen = ({
         leftButton: {type: 'back'},
       }}
       headerContent={(focusRef) => (
-        <View style={styles.headerContent} ref={focusRef} accessible={true}>
+        <View ref={focusRef} accessible={true}>
           <ThemeText
             typography="heading__l"
             style={{flexShrink: 1, marginLeft: theme.spacing.medium}}
@@ -357,25 +357,22 @@ export const Profile_EditProfileScreen = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   personalDetails: {
-    marginHorizontal: theme.spacing.xLarge,
+    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
     marginTop: theme.spacing.xLarge,
   },
   noAccount: {
-    marginHorizontal: theme.spacing.medium,
     marginVertical: theme.spacing.xLarge,
   },
-  headerContent: {marginHorizontal: theme.spacing.medium},
   profileError: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
   },
   phone: {
-    marginHorizontal: theme.spacing.xLarge,
+    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
   },
   birthdateWrapper: {
-    marginHorizontal: theme.spacing.xLarge,
+    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
     marginTop: theme.spacing.medium,
     gap: theme.spacing.small,
@@ -384,25 +381,23 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     letterSpacing: 0.8,
   },
   submitSection: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   submitContent: {
     marginBottom: theme.spacing.medium,
   },
   section: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
   },
   sectionBottomPadding: {
     marginBottom: theme.spacing.large,
   },
   profileContainer: {
-    marginHorizontal: theme.spacing.xLarge,
+    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
   },
   profileItem: {marginBottom: theme.spacing.large},
   deleteProfile: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.xLarge,
   },
   vippsLink: {

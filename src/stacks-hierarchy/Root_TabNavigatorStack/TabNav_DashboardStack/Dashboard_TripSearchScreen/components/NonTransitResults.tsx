@@ -16,6 +16,7 @@ import {TripPatternFragment} from '@atb/api/types/generated/fragments/trips';
 import {Mode} from '@atb/api/types/generated/journey_planner_v3_types';
 import {useNonTransitTripsQuery} from '../use-non-transit-trips-query';
 import {TripsProps} from '../use-trips';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type OnPressedOptions = {
   analyticsMetadata?: {[key: string]: any};
@@ -29,11 +30,12 @@ type Props = {
 export const NonTransitResults = ({tripsProps, onDetailsPressed}: Props) => {
   const {t, language} = useTranslation();
   const style = useStyle();
+  const fullWidthStyles = useFullWidthStyles();
   const {data: tripPatterns, isLoading} = useNonTransitTripsQuery(tripsProps);
 
   if (isLoading) {
     return (
-      <Skeleton style={[style.container, style.skeletonContainer]}>
+      <Skeleton style={style.skeletonContainer}>
         <SkeletonBlock style={style.skeletonPill} />
         <SkeletonBlock style={style.skeletonPill} />
       </Skeleton>
@@ -45,7 +47,8 @@ export const NonTransitResults = ({tripsProps, onDetailsPressed}: Props) => {
   return (
     <ScrollView
       horizontal={true}
-      contentContainerStyle={style.container}
+      style={fullWidthStyles.container}
+      contentContainerStyle={fullWidthStyles.content}
       showsHorizontalScrollIndicator={false}
     >
       {tripPatterns.map((tripPattern) => {
@@ -100,9 +103,6 @@ const getMode = (
 };
 
 const useStyle = StyleSheet.createThemeHook((theme, _, {fontScale}) => ({
-  container: {
-    paddingHorizontal: theme.spacing.medium,
-  },
   tripMode: {
     marginRight: theme.spacing.small,
   },

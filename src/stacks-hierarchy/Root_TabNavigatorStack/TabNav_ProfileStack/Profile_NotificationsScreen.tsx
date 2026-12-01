@@ -277,7 +277,7 @@ export const Profile_NotificationsScreen = ({
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   content: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
     rowGap: theme.spacing.small,
   },
 }));

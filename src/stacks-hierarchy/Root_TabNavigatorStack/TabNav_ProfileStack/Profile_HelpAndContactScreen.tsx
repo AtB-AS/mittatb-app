@@ -156,7 +156,7 @@ const openLink = async (url: string) => {
 const useStyle = StyleSheet.createThemeHook((theme: Theme) => ({
   contentContainer: {
     rowGap: theme.spacing.small,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   buttonContainer: {
     marginTop: theme.spacing.medium,

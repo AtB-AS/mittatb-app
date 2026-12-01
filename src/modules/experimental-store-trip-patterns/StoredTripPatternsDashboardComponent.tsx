@@ -176,7 +176,6 @@ const RemoveStoredTripPatternAlertTexts = {
 
 const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
-    marginHorizontal: theme.spacing.medium,
     gap: theme.spacing.small,
   },
   errorContainer: {

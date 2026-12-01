@@ -123,7 +123,6 @@ export const DatePickerSheet = <T extends string>({
 const useStyles = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
-      paddingHorizontal: theme.spacing.medium,
       alignItems: 'center',
     },
     button: {marginVertical: theme.spacing.medium},

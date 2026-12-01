@@ -146,11 +146,9 @@ export const ParkAndRideBottomSheet = ({
 const useSheetStyle = StyleSheet.createThemeHook((theme) => {
   return {
     container: {
-      paddingHorizontal: theme.spacing.medium,
       marginBottom: theme.spacing.medium,
     },
     buttonsContainer: {
-      paddingHorizontal: theme.spacing.medium,
       marginBottom: theme.spacing.large,
       flexDirection: 'row',
       gap: 8,

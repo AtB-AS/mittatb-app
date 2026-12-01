@@ -137,14 +137,14 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     marginRight: theme.spacing.xSmall,
   },
   heading: {
-    margin: theme.spacing.medium,
-    marginLeft: theme.spacing.xLarge,
+    marginVertical: theme.spacing.medium,
+    marginLeft: theme.spacing.medium,
     marginTop: theme.spacing.large,
   },
   fareProductsContainer: {
     flex: 1,
     flexDirection: 'row',
-    paddingLeft: theme.spacing.medium,
+    columnGap: theme.spacing.medium,
     alignItems: 'stretch',
   },
   fareProductsContainer__row: {

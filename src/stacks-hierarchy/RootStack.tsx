@@ -80,6 +80,10 @@ import {Root_ShmoHelpScreen} from './Root_ShmoHelp/Root_ShmoHelpScreen';
 import {Root_ShmoPricingDetailsScreen} from './Root_ShmoPricingDetailsScreen';
 import {useGlobalEventStreamListeners} from '@atb/modules/event-stream';
 import {useDeepLinks} from '@atb/modules/deep-links';
+import {
+  fullWidthScreenLayout,
+  paddedScreenLayout,
+} from '@atb/components/screen-layout';
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -153,6 +157,7 @@ export const RootStack = () => {
         >
           <AnalyticsContextProvider>
             <Stack.Navigator
+              screenLayout={paddedScreenLayout}
               screenOptions={screenOptions(
                 TransitionPresets.ModalSlideFromBottomIOS,
                 {
@@ -164,6 +169,8 @@ export const RootStack = () => {
               <Stack.Screen
                 name="Root_TabNavigatorStack"
                 component={Root_TabNavigatorStack}
+                // Hosts the tab navigator, whose stacks pad their own screens
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_ConsiderTravelTokenChangeScreen"
@@ -181,10 +188,14 @@ export const RootStack = () => {
                 name="Root_LocationSearchByMapScreen"
                 component={Root_LocationSearchByMapScreen}
                 options={screenOptions(TransitionPresets.SlideFromRightIOS)}
+                // Map rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_ScanQrCodeScreen"
                 component={Root_ScanQrCodeScreen}
+                // Camera rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_PurchaseOverviewScreen"
@@ -199,6 +210,8 @@ export const RootStack = () => {
                 name="Root_PurchaseFareZonesSearchByMapScreen"
                 component={Root_PurchaseFareZonesSearchByMapScreen}
                 options={screenOptions(TransitionPresets.SlideFromRightIOS)}
+                // Map rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_PurchaseFareZonesSearchByTextScreen"
@@ -302,10 +315,14 @@ export const RootStack = () => {
               <Stack.Screen
                 name="Root_ParkingViolationsPhotoScreen"
                 component={Root_ParkingViolationsPhotoScreen}
+                // Camera rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_ParkingViolationsQrScreen"
                 component={Root_ParkingViolationsQrScreen}
+                // Camera rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_ParkingViolationsConfirmationScreen"
@@ -331,10 +348,14 @@ export const RootStack = () => {
               <Stack.Screen
                 name="Root_ParkingPhotoScreen"
                 component={Root_ParkingPhotoScreen}
+                // Camera rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_SupportPhotoScreen"
                 component={Root_SupportPhotoScreen}
+                // Camera rendered edge to edge
+                layout={fullWidthScreenLayout}
               />
               <Stack.Screen
                 name="Root_SmartParkAndRideAddScreen"
@@ -347,6 +368,8 @@ export const RootStack = () => {
               <Stack.Screen
                 name="Root_OnboardingCarouselStack"
                 component={Root_OnboardingCarouselStack}
+                // Hosts a nested material top tab navigator
+                layout={fullWidthScreenLayout}
               />
             </Stack.Navigator>
           </AnalyticsContextProvider>

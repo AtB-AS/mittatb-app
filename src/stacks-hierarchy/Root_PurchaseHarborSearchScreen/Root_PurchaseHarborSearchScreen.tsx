@@ -18,6 +18,7 @@ import {useHarbors} from '@atb/modules/harbors';
 import {usePurchaseSelectionBuilder} from '@atb/modules/purchase-selection';
 import {Loading} from '@atb/components/loading';
 import {useScrollBorder} from '@atb/utils/use-scroll-border';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = RootStackScreenProps<'Root_PurchaseHarborSearchScreen'>;
 
@@ -50,6 +51,7 @@ export const Root_PurchaseHarborSearchScreen = ({
   };
 
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   // capturing focus on mount and on press
   const isFocused = useIsFocused();
 
@@ -74,7 +76,14 @@ export const Root_PurchaseHarborSearchScreen = ({
         }
         leftButton={{type: 'back'}}
       />
-      <View style={[styles.withPadding, borderStyle]}>
+      <View
+        style={[
+          styles.searchInput,
+          fullWidthStyles.container,
+          fullWidthStyles.content,
+          borderStyle,
+        ]}
+      >
         <TextInputSectionItem
           ref={inputRef}
           radius="top-bottom"
@@ -97,7 +106,6 @@ export const Root_PurchaseHarborSearchScreen = ({
         style={styles.scroll}
         onScroll={onScroll}
         scrollEventThrottle={16}
-        contentContainerStyle={styles.contentBlock}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={() => Keyboard.dismiss()}
       >
@@ -136,11 +144,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
       flex: 1,
       paddingBottom: bottom,
     },
-    withPadding: {
-      padding: theme.spacing.medium,
-    },
-    contentBlock: {
-      marginHorizontal: theme.spacing.medium,
+    searchInput: {
+      paddingVertical: theme.spacing.medium,
     },
     scroll: {
       flex: 1,

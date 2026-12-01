@@ -16,6 +16,7 @@ import {
 } from '@atb/modules/fare-contracts';
 import {isProductSellableInApp} from '@atb/utils/is-product-sellable-in-app';
 import {Loading} from '@atb/components/loading';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 type Props = {
   recentFareContracts: RecentFareContractType[];
@@ -33,6 +34,7 @@ export const RecentFareContracts = ({
   onSelect,
 }: Props) => {
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {theme} = useThemeContext();
   const {t} = useTranslation();
   const {fareProductTypeConfigs} = useFirestoreConfigurationContext();
@@ -81,8 +83,11 @@ export const RecentFareContracts = ({
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={styles.scrollViewContent}
-            style={styles.horizontalScrollView}
+            contentContainerStyle={[
+              styles.scrollViewContent,
+              fullWidthStyles.content,
+            ]}
+            style={[styles.horizontalScrollView, fullWidthStyles.container]}
             testID="recentTicketsScrollView"
           >
             {memoizedRecentFareContracts.map((rfc) => {
@@ -109,11 +114,10 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   scrollViewContent: {
     flexDirection: 'row',
-    paddingHorizontal: theme.spacing.medium,
     columnGap: theme.spacing.medium,
   },
   header: {
     marginTop: theme.spacing.xLarge,
-    marginLeft: theme.spacing.xLarge,
+    marginLeft: theme.spacing.medium,
   },
 }));

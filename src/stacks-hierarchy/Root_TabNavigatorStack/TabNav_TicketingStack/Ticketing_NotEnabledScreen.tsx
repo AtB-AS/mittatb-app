@@ -7,6 +7,7 @@ import React from 'react';
 import {useWindowDimensions, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {useScreenBackgroundColor} from '@atb/components/screen-layout';
 
 export const Ticketing_NotEnabledScreen = () => {
   const styles = useStyles();
@@ -15,6 +16,7 @@ export const Ticketing_NotEnabledScreen = () => {
   const {theme} = useThemeContext();
 
   const bgColor = theme.color.background.accent[0];
+  useScreenBackgroundColor(bgColor.background);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -42,38 +44,42 @@ export const Ticketing_NotEnabledScreen = () => {
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  container: {
-    flex: 1,
-    backgroundColor: theme.color.background.accent[0].background,
-  },
-  scrollContainer: {
-    flexGrow: 1,
-  },
-  contentContainer: {
-    paddingVertical: theme.spacing.xLarge,
-    flex: 1,
-    height: '100%',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  textContent: {
-    paddingHorizontal: theme.spacing.large,
-    marginBottom: theme.spacing.xLarge,
-    boxShadow: 'inset 0',
-  },
-  buttonContainer: {
-    paddingHorizontal: theme.spacing.large,
-    width: '100%',
-    marginBottom: theme.spacing.medium,
-  },
-  text: {
-    marginBottom: theme.spacing.large,
-  },
-  bannerContainer: {
-    position: 'absolute',
-    bottom: theme.spacing.large,
-  },
-  underline: {textDecorationLine: 'underline'},
-  button: {marginBottom: theme.spacing.small},
-}));
+const useStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {left}) => ({
+    container: {
+      flex: 1,
+      backgroundColor: theme.color.background.accent[0].background,
+    },
+    scrollContainer: {
+      flexGrow: 1,
+    },
+    contentContainer: {
+      paddingVertical: theme.spacing.xLarge,
+      flex: 1,
+      height: '100%',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    textContent: {
+      paddingHorizontal: theme.spacing.small,
+      marginBottom: theme.spacing.xLarge,
+      boxShadow: 'inset 0',
+    },
+    buttonContainer: {
+      paddingHorizontal: theme.spacing.large,
+      width: '100%',
+      marginBottom: theme.spacing.medium,
+    },
+    text: {
+      marginBottom: theme.spacing.large,
+    },
+    bannerContainer: {
+      position: 'absolute',
+      bottom: theme.spacing.large,
+      // Span the full screen width, outside the horizontal margins
+      left: -left,
+    },
+    underline: {textDecorationLine: 'underline'},
+    button: {marginBottom: theme.spacing.small},
+  }),
+);

@@ -26,6 +26,7 @@ import {
   TextInputSectionItem,
 } from '@atb/components/sections';
 import {FullScreenFooter} from '@atb/components/screen-footer';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 import {BottomSheetModalMethods} from '@atb/components/bottom-sheet';
 
 export type Props = RootStackScreenProps<'Root_AddEditFavoritePlaceScreen'>;
@@ -36,6 +37,7 @@ const getThemeColor = (theme: Theme) => theme.color.background.neutral[1];
 
 export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
   const styles = useStyles();
+  const fullWidthStyles = useFullWidthStyles();
   const {onScroll, isScrolled} = useScrollBorder();
   const {
     addFavoriteLocation: addFavorite,
@@ -217,6 +219,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
             text={t(AddEditFavoriteTexts.emojiSheet.rightButton)}
             type="small"
             mode="tertiary"
+            style={fullWidthStyles.container}
             onPress={() => {
               setEmoji(undefined);
             }}
@@ -274,7 +277,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
     </View>
   );
 };
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, _insets, {width}) => ({
   container: {
     flex: 1,
     backgroundColor: getThemeColor(theme).background,
@@ -284,10 +287,10 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     rowGap: theme.spacing.medium,
   },
   emojiContainer: {
-    width: '50%',
+    // Half the screen width, not including the screen padding
+    width: width / 2,
   },
   section: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
   },
   innerContainer: {
@@ -295,7 +298,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     paddingTop: theme.spacing.medium,
   },
   errorMessageBox: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
   },
 }));

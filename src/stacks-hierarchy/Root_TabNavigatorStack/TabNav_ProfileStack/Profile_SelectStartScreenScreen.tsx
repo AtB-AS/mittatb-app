@@ -72,7 +72,6 @@ export const Profile_SelectStartScreenScreen = ({navigation}: Props) => {
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   section: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
     marginTop: theme.spacing.large,
   },

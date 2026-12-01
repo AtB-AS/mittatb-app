@@ -59,7 +59,7 @@ export const SituationBottomSheet = ({
       bottomSheetHeaderType={BottomSheetHeaderType.Close}
       closeCallback={() => giveFocus(onCloseFocusRef)}
     >
-      <Section style={styles.section}>
+      <Section>
         <GenericSectionItem type="spacious">
           <View
             accessibilityLabel={[
@@ -218,7 +218,6 @@ const InfoLink = ({infoLink}: {infoLink: InfoLinkFragment}) => {
 };
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
-  section: {paddingHorizontal: theme.spacing.medium},
   textContainer: {flex: 1},
   summaryContainer: {flexDirection: 'row'},
   summaryIcon: {marginRight: theme.spacing.small},

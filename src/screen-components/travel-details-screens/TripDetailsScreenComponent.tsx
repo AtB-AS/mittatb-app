@@ -3,6 +3,7 @@ import {Leg, Place, TripPattern} from '@atb/api/types/trips';
 import {Ticket} from '@atb/assets/svg/mono-icons/ticketing';
 import {Button} from '@atb/components/button';
 import {FullScreenView} from '@atb/components/screen-view';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 import {hasLegsWeCantSellTicketsFor} from '@atb/modules/operator-config';
 import {
   FareProductTypeConfig,
@@ -82,6 +83,7 @@ export const TripDetailsScreenComponent = ({
 }: Props) => {
   const {t, language} = useTranslation();
   const styles = useStyle();
+  const fullWidthStyles = useFullWidthStyles();
   const {theme} = useThemeContext();
 
   const {data, error, isFetching, refetch} = useRefreshTripQuery(
@@ -122,11 +124,7 @@ export const TripDetailsScreenComponent = ({
         headerContent={(focusRef) => (
           <CompositeAccessibilityProvider order={['header']}>
             {(accessibilityProps) => (
-              <View
-                ref={focusRef}
-                style={styles.headerContent}
-                {...accessibilityProps}
-              >
+              <View ref={focusRef} {...accessibilityProps}>
                 <TravelCardHeader
                   tripPattern={updatedTripPattern}
                   size="large"
@@ -156,7 +154,13 @@ export const TripDetailsScreenComponent = ({
         )}
       </FullScreenView>
       {purchaseSelection && (
-        <View style={styles.borderTop}>
+        <View
+          style={[
+            styles.borderTop,
+            fullWidthStyles.container,
+            fullWidthStyles.content,
+          ]}
+        >
           <Button
             surfaceColor="accent"
             expanded={true}
@@ -459,14 +463,10 @@ const useStyle = StyleSheet.createThemeHook((theme) => ({
     flex: 1,
     backgroundColor: theme.color.background.neutral[1].background,
   },
-  headerContent: {
-    marginHorizontal: theme.spacing.medium,
-  },
   paddedContainer: {
-    padding: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
   },
   purchaseButtonAccessible: {
-    marginHorizontal: theme.spacing.medium,
     marginVertical: theme.spacing.xSmall,
   },
   borderTop: {

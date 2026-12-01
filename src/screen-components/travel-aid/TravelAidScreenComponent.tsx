@@ -40,6 +40,7 @@ import {LiveRegionWrapper} from '@atb/components/screen-reader-announcement';
 import {useKeepAwake} from '@sayem314/react-native-keep-awake';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {Loading} from '@atb/components/loading';
+import {useScreenBackgroundColor} from '@atb/components/screen-layout';
 
 export type TravelAidScreenParams = {
   serviceJourneyDeparture: ServiceJourneyDeparture;
@@ -93,6 +94,7 @@ export const TravelAidScreenComponent = ({
     sendStopSignalStatus === 'success'
       ? theme.color.background.accent['2']
       : theme.color.background.neutral['1'];
+  useScreenBackgroundColor(bgContrastColor.background);
 
   return (
     <SafeAreaView
@@ -109,6 +111,7 @@ export const TravelAidScreenComponent = ({
         leftIcon={{svg: Close}}
         mode="tertiary"
         testID="closeJourneyAidButton"
+        style={styles.closeButton}
       />
       <ScrollView contentContainerStyle={styles.scrollView}>
         {status === 'pending' && <Loading size="large" ref={focusRef} />}
@@ -370,25 +373,29 @@ const getStopHeader = (
   }
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  container: {flex: 1},
-  scrollView: {
-    paddingHorizontal: theme.spacing.medium,
-    gap: theme.spacing.medium,
-  },
-  sectionContainer: {
-    flex: 1,
-    gap: theme.spacing.large,
-  },
-  subContainer: {
-    gap: theme.spacing.small,
-  },
-  stopHeaderContainer: {
-    gap: theme.spacing.large,
-  },
-  realTime: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing.xSmall,
-  },
-}));
+const useStyles = StyleSheet.createThemeHook(
+  (theme, _insets, _dimensions, {left}) => ({
+    container: {flex: 1},
+    // Align the button content with the screen content, by letting the
+    // button padding take the place of the horizontal margin
+    closeButton: {marginLeft: -left},
+    scrollView: {
+      gap: theme.spacing.medium,
+    },
+    sectionContainer: {
+      flex: 1,
+      gap: theme.spacing.large,
+    },
+    subContainer: {
+      gap: theme.spacing.small,
+    },
+    stopHeaderContainer: {
+      gap: theme.spacing.large,
+    },
+    realTime: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.xSmall,
+    },
+  }),
+);

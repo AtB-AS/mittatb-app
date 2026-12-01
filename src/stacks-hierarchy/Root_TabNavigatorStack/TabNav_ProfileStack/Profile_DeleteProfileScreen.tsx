@@ -1,7 +1,7 @@
 import {deleteProfile} from '@atb/api/profile';
 import {Delete} from '@atb/assets/svg/mono-icons/actions';
 import {useAuthContext} from '@atb/modules/auth';
-import {StyleSheet, useThemeContext} from '@atb/theme';
+import {StyleSheet} from '@atb/theme';
 import {useFareContracts} from '@atb/modules/ticketing';
 import {useTranslation} from '@atb/translations';
 import DeleteProfileTexts from '@atb/translations/screens/subscreens/DeleteProfile';
@@ -87,8 +87,6 @@ export const Profile_DeleteProfileScreen = ({navigation}: Props) => {
     );
   };
 
-  const {theme} = useThemeContext();
-
   const focusRef = useFocusOnLoad(navigation);
 
   return (
@@ -99,11 +97,7 @@ export const Profile_DeleteProfileScreen = ({navigation}: Props) => {
         leftButton: {type: 'back'},
       }}
       headerContent={(focusRef) => (
-        <View
-          style={{marginHorizontal: theme.spacing.medium}}
-          accessible={true}
-          ref={focusRef}
-        >
+        <View accessible={true} ref={focusRef}>
           <ThemeText typography="heading__l" style={{flexShrink: 1}}>
             {t(DeleteProfileTexts.header.title)}
           </ThemeText>
@@ -172,10 +166,9 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     flex: 1,
   },
   contentMargin: {
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   section: {
-    marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
   },
 }));

@@ -42,6 +42,7 @@ import {TripPattern} from '@atb/api/types/trips';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {Swap} from '@atb/assets/svg/mono-icons/actions';
 import {WithOverlayButton} from '@atb/components/overlay-button';
+import {useFullWidthStyles} from '@atb/components/screen-layout';
 
 const RESULT_KEY_FROM = 'Dashboard_RootScreen--fromLocation';
 const RESULT_KEY_TO = 'Dashboard_RootScreen--toLocation';
@@ -50,6 +51,7 @@ type RootProps = DashboardScreenProps<'Dashboard_RootScreen'>;
 
 export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
   const style = useStyle();
+  const fullWidthStyles = useFullWidthStyles();
   const {t} = useTranslation();
   const {enable_ticketing} = useRemoteConfigContext();
   const [updatingLocation, setUpdatingLocation] = useState<boolean>(false);
@@ -238,7 +240,6 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
             onPress={swap}
             overlayPosition="right"
             isLoading={updatingLocation && !to}
-            overlayStyleOverride={style.swapButton}
             accessibilityLabel={
               t(TripSearchTexts.location.swapButton.a11yLabel) +
               screenReaderPause
@@ -273,18 +274,20 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
             </Section>
           </WithOverlayButton>
 
-          <FavoriteChips
-            key="favoriteChips"
-            style={style.favoriteChips}
-            chipTypes={['favorites', 'edit-favorites']}
-            onSelectLocation={fillNextAvailableLocation}
-            chipActionHint={
-              t(TripSearchTexts.favorites.favoriteChip.a11yHint) +
-              t(!!from ? dictionary.toPlace : dictionary.fromPlace) +
-              screenReaderPause
-            }
-            onEditFavoritePlaces={navigateToFavoriteListScreen}
-          />
+          <View style={fullWidthStyles.container}>
+            <FavoriteChips
+              key="favoriteChips"
+              style={[style.favoriteChips, fullWidthStyles.content]}
+              chipTypes={['favorites', 'edit-favorites']}
+              onSelectLocation={fillNextAvailableLocation}
+              chipActionHint={
+                t(TripSearchTexts.favorites.favoriteChip.a11yHint) +
+                t(!!from ? dictionary.toPlace : dictionary.fromPlace) +
+                screenReaderPause
+              }
+              onEditFavoritePlaces={navigateToFavoriteListScreen}
+            />
+          </View>
         </View>
 
         <StoredTripPatternsDashboardComponent
@@ -292,10 +295,7 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
           isFocused={isFocused}
         />
 
-        <Announcements
-          style={[style.contentSection, style.contentSection__horizontalScroll]}
-          isFocused={isFocused}
-        />
+        <Announcements style={style.contentSection} isFocused={isFocused} />
 
         {enable_ticketing && (
           <CompactFareContracts
@@ -445,17 +445,12 @@ const useStyle = StyleSheet.createThemeHook((theme) => ({
   },
   contentSection: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
-  },
-  contentSection__horizontalScroll: {
-    marginHorizontal: 0,
   },
   contentSection__first: {
     marginTop: 0,
   },
   favoriteChips: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
   },
   searchHeader: {
     marginTop: 0,
@@ -466,8 +461,5 @@ const useStyle = StyleSheet.createThemeHook((theme) => ({
   },
   heading: {
     marginBottom: theme.spacing.small,
-  },
-  swapButton: {
-    marginRight: theme.spacing.medium,
   },
 }));

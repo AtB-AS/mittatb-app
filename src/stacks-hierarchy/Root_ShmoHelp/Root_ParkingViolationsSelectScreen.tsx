@@ -128,7 +128,6 @@ const IssueMessageBox = () => {
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     flex: 1,
-    paddingHorizontal: theme.spacing.medium,
   },
   violation: {
     marginBottom: theme.spacing.medium,
@@ -137,7 +136,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     flexShrink: 1,
   },
   issueMessageBoxContainer: {
-    paddingHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.medium,
   },
 }));

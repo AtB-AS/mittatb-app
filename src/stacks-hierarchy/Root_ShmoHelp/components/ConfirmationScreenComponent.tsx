@@ -75,7 +75,6 @@ export const ConfirmationScreenComponent = ({
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     flex: 1,
-    paddingHorizontal: theme.spacing.medium,
   },
   contentWrapper: {
     flex: 1,

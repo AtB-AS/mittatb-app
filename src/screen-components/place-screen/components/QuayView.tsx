@@ -109,7 +109,7 @@ export function QuayView({
       ListHeaderComponent={
         <>
           {departuresIsError && (
-            <View style={styles.messageBox}>
+            <View>
               <MessageInfoBox
                 type="error"
                 message={t(DeparturesTexts.message.resultFailed)}
@@ -160,10 +160,6 @@ export function QuayView({
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   header: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
-  },
-  messageBox: {
-    marginHorizontal: theme.spacing.medium,
   },
   marginBottom: {
     marginBottom: 100,

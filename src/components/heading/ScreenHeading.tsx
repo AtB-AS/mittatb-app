@@ -16,9 +16,7 @@ export const ScreenHeading = forwardRef<any, ScreenHeadingProps>(
     return (
       <View
         style={{
-          marginHorizontal: isLarge
-            ? theme.spacing.medium
-            : theme.spacing.xLarge,
+          marginHorizontal: isLarge ? 0 : theme.spacing.medium,
           paddingLeft: isLarge ? theme.spacing.medium : 0,
           marginVertical: 0,
         }}

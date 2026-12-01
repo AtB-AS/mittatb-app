@@ -284,7 +284,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   contentContainer: {
     rowGap: theme.spacing.small,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
   description: {
     padding: theme.spacing.medium,

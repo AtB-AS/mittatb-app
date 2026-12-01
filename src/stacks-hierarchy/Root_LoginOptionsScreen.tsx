@@ -248,7 +248,7 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
     scrollView: {
       flexGrow: 1,
       justifyContent: 'center',
-      paddingHorizontal: theme.spacing.xLarge,
+      paddingHorizontal: theme.spacing.medium,
       paddingBottom: bottom,
     },
     title: {

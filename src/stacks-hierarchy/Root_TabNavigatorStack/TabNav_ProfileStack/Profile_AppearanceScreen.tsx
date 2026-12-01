@@ -84,6 +84,6 @@ export const Profile_AppearanceScreen = ({navigation}: Props) => {
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     gap: theme.spacing.small,
-    margin: theme.spacing.medium,
+    marginVertical: theme.spacing.medium,
   },
 }));
