@@ -313,7 +313,10 @@ export const VehicleSheet = ({
                 vehicle,
                 bonusOffer,
               })}
-              showPricing={!isCar}
+              // A car booked in the operator's own app shows its price there.
+              showPricing={
+                !(isCar && actionButton?.type === ActionButtonType.APP_SWITCH)
+              }
               onNavigatePricingDetails={navigateToPricingDetails}
             />
           </View>
