@@ -18,7 +18,7 @@ const DashboardTexts = {
       ),
     },
     announcement: {
-      closeA11yHint: _('Lukk melding', 'Close announcement', 'Lukk melding'),
+      closeA11yLabel: _('Lukk melding', 'Close announcement', 'Lukk melding'),
     },
     buttonAction: {
       a11yHint: {
