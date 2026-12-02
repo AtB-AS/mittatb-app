@@ -7,7 +7,7 @@ import {Button} from '@atb/components/button';
 
 export const LocationArrow: React.FC<
   {onPress(): void} & AccessibilityProps
-> = ({onPress}) => {
+> = ({onPress}, ...props) => {
   const styles = useStyles();
 
   return (
@@ -19,6 +19,7 @@ export const LocationArrow: React.FC<
       leftIcon={{svg: Location}}
       style={styles.flyToButton}
       hasShadow={true}
+      {...props}
     />
   );
 };
