@@ -7,7 +7,8 @@ import {ScreenHeaderTexts, useTranslation} from '@atb/translations';
 
 export const BackArrow: React.FC<{onBack(): void} & AccessibilityProps> = ({
   onBack,
-}, ...props) => {
+  ...props
+},) => {
   const {t} = useTranslation();
 
   return (

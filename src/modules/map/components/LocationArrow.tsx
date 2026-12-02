@@ -7,7 +7,7 @@ import {Button} from '@atb/components/button';
 
 export const LocationArrow: React.FC<
   {onPress(): void} & AccessibilityProps
-> = ({onPress}, ...props) => {
+> = ({onPress, ...props}) => {
   const styles = useStyles();
 
   return (
