@@ -37,6 +37,7 @@ export type Root_PurchaseFareZonesSearchByMapScreenParams = {
 
 export type Root_LocationSearchByMapScreenParams = {
   resultKey: string;
+  title: string;
   initialLocation?: Location;
 };
 

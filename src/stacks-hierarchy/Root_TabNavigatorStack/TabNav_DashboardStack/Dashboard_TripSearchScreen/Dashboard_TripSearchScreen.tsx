@@ -16,7 +16,12 @@ import {Results} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_Dashb
 
 import {TripsProps, useTrips} from './use-trips';
 import {StyleSheet, Theme} from '@atb/theme';
-import {Language, TripSearchTexts, useTranslation} from '@atb/translations';
+import {
+  Language,
+  LocationSearchTexts,
+  TripSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import {isInThePast} from '@atb/utils/date';
 import {
   coordinatesAreEqual,
@@ -191,6 +196,10 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
     clearPendingResult();
     navigation.navigate('Root_LocationSearchByTextScreen', {
       resultKey,
+      title:
+        resultKey === RESULT_KEY_FROM
+          ? t(LocationSearchTexts.header.title.from)
+          : t(LocationSearchTexts.header.title.to),
       label:
         resultKey === RESULT_KEY_FROM ? t(SharedTexts.from) : t(SharedTexts.to),
       initialLocation,

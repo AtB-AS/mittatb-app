@@ -417,15 +417,15 @@ const FareContractTexts = {
     more: _('Flere', 'More', 'Fleire'),
     a11yLabel: (transportModes: string) =>
       _(
-        `Billetten gjelder ${transportModes}`,
-        `Ticket is valid on ${transportModes}`,
-        `Billetten gjeld ${transportModes}`,
+        `Billetter for ${transportModes}`,
+        `Tickets for ${transportModes}`,
+        `Billettar for ${transportModes}`,
       ),
     a11yLabelWithCustomText: (transportModes: string, customText: string) =>
       _(
-        `Billetten gjelder ${transportModes}, produktgruppen heter ${customText}`,
-        `Ticket is valid on ${transportModes}, product group is called ${customText}`,
-        `Billetten gjeld ${transportModes}, produktgruppa heiter ${customText}`,
+        `${customText}, billetter for ${transportModes}`,
+        `${customText}, tickets for ${transportModes}`,
+        `${customText}, billettar for ${transportModes}`,
       ),
     concatListWord: _('og', 'and', 'og'),
   },

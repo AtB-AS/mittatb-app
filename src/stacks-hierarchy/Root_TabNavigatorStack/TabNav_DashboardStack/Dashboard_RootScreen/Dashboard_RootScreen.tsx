@@ -16,6 +16,7 @@ import {SearchForLocations} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/T
 import {StyleSheet} from '@atb/theme';
 import {
   DashboardTexts,
+  LocationSearchTexts,
   TripSearchTexts,
   dictionary,
   useTranslation,
@@ -131,6 +132,10 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
     clearPendingResult();
     navigation.navigate('Root_LocationSearchByTextScreen', {
       resultKey,
+      title:
+        resultKey === RESULT_KEY_FROM
+          ? t(LocationSearchTexts.header.title.from)
+          : t(LocationSearchTexts.header.title.to),
       label:
         resultKey === RESULT_KEY_FROM ? t(SharedTexts.from) : t(SharedTexts.to),
       initialLocation,
