@@ -31,6 +31,7 @@ type Props = SectionItemProps<{
     icon: (props: SvgProps) => React.JSX.Element;
     onPress: () => void;
     isLoading?: boolean;
+    accessibilityLabel: string;
   };
   accessibilityLabel?: AccessibilityProps['accessibilityLabel'];
   accessibilityHint?: AccessibilityProps['accessibilityHint'];
@@ -115,6 +116,7 @@ export function RadioSectionItem({
             style={styles.rightAction}
             accessible={true}
             accessibilityRole="button"
+            accessibilityLabel={rightAction.accessibilityLabel}
             variant="borderless"
           >
             {rightAction.isLoading ? (
