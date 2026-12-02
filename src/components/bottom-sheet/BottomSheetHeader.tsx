@@ -10,6 +10,10 @@ import {
   useBottomSheetHeaderType,
 } from './use-bottom-sheet-header-type';
 import {insets} from '@atb/utils/insets';
+import {useFontScale} from '@atb/utils/use-font-scale';
+
+// Above this font scale the close button only shows its icon, leaving more width for the heading
+const ICON_ONLY_CLOSE_BUTTON_FONT_SCALE = 1.5;
 
 type BottomSheetHeaderProps = {
   heading?: string;
@@ -37,6 +41,9 @@ export const BottomSheetHeader = ({
   const styles = useStyles();
   const headerData = useBottomSheetHeaderType(bottomSheetHeaderType);
   const {theme} = useThemeContext();
+  const fontScale = useFontScale();
+  const showCloseButtonText =
+    !!headerData?.text && fontScale <= ICON_ONLY_CLOSE_BUTTON_FONT_SCALE;
 
   return (
     <View accessibilityRole="header" testID={`${testID}BottomSheetHeader`}>
@@ -68,10 +75,11 @@ export const BottomSheetHeader = ({
                 style={styles.dismissButton}
                 testID="closeBottomSheet"
                 accessibilityRole="button"
+                accessibilityLabel={headerData?.text || undefined}
                 onPress={onClose}
                 hitSlop={insets.all(theme.spacing.small)}
               >
-                {headerData?.text && (
+                {showCloseButtonText && (
                   <ThemeText typography="body__s__strong">
                     {headerData.text}
                   </ThemeText>
