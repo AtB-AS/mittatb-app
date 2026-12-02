@@ -58,6 +58,58 @@ const FeideConnectionTexts = {
       'Kontakt kundeservice',
     ),
   },
+  schoolTransport: {
+    available: {
+      title: _(
+        'Du har rett på skoleskyss',
+        'You have school transport rights',
+        'Du har rett på skuleskyss',
+      ),
+      message: _(
+        'Du har rett på skoleskyss. Vil du flytte den til denne kontoen?',
+        'You have school transport rights. Move them to this account?',
+        'Du har rett på skuleskyss. Vil du flytte den til denne kontoen?',
+      ),
+      claimButton: _(
+        'Flytt til denne kontoen',
+        'Move to this account',
+        'Flytt til denne kontoen',
+      ),
+    },
+    done: {
+      title: _(
+        'Skoleskyssbilletten er klar',
+        'Your school ticket is ready',
+        'Skuleskyssbilletten er klar',
+      ),
+      message: _(
+        'Skoleskyssbilletten din ligger på denne kontoen.',
+        'Your school ticket is on this account.',
+        'Skuleskyssbilletten din ligg på denne kontoen.',
+      ),
+    },
+    inProgress: _(
+      'Vi flytter skoleskyssbilletten din til denne kontoen. Dette kan ta litt tid.',
+      'We are moving your school ticket to this account. This may take a little while.',
+      'Vi flyttar skuleskyssbilletten din til denne kontoen. Dette kan ta litt tid.',
+    ),
+    conflict: _(
+      'Vi klarte ikke å flytte skoleskyssbilletten automatisk. Ta kontakt med kundeservice for hjelp.',
+      "We couldn't move your school ticket automatically. Contact customer support for help.",
+      'Vi klarte ikkje å flytte skuleskyssbilletten automatisk. Ta kontakt med kundeservice for hjelp.',
+    ),
+    failed: _(
+      'Noe gikk galt da vi skulle flytte skoleskyssbilletten din. Prøv igjen.',
+      'Something went wrong while moving your school ticket. Please try again.',
+      'Noko gjekk gale då vi skulle flytte skuleskyssbilletten din. Prøv igjen.',
+    ),
+    retryButton: _('Prøv igjen', 'Try again', 'Prøv igjen'),
+    loadError: _(
+      'Klarte ikke å hente informasjon om skoleskyss.',
+      "Couldn't load school transport information.",
+      'Klarte ikkje å hente informasjon om skuleskyss.',
+    ),
+  },
 };
 
 export default FeideConnectionTexts;
