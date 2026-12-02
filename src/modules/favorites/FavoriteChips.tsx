@@ -83,7 +83,10 @@ export const FavoriteChips: React.FC<Props> = ({
               expanded={false}
               key={fav.id}
               text={fav.name ?? ''}
-              accessibilityLabel={'Favoritt: ' + fav.name + screenReaderPause}
+              accessibilityLabel={
+                t(FavoriteTexts.chips.favoriteA11yLabel(fav.name ?? '')) +
+                screenReaderPause
+              }
               accessibilityRole="button"
               accessibilityHint={chipActionHint ?? ''}
               leftIcon={{

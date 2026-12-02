@@ -9,6 +9,7 @@ import {ThemeIcon} from '@atb/components/theme-icon';
 import {getVenueIconTypes} from './utils';
 import {View} from 'react-native';
 import {StyleSheet} from '@atb/theme';
+import {LocationSearchTexts, useTranslation} from '@atb/translations';
 import {TransportationIconBox} from '../icon-box';
 import {
   TransportMode,
@@ -24,6 +25,10 @@ export const LocationIcon = ({
   multiple?: boolean;
 }) => {
   const styles = useStyles();
+  const {t} = useTranslation();
+  const unknownA11yLabel = t(
+    LocationSearchTexts.locationResults.category.unknown,
+  );
 
   if (location.resultType === 'geolocation') {
     return <ThemeIcon svg={LocationMonoIcon} />;
@@ -45,12 +50,12 @@ export const LocationIcon = ({
         <View style={styles.multipleIconsContainer}>
           {venueIconTypes.map((it) => (
             <React.Fragment key={it}>
-              {mapTypeToIconComponent(it)}
+              {mapTypeToIconComponent(it, unknownA11yLabel)}
             </React.Fragment>
           ))}
         </View>
       ) : (
-        mapTypeToIconComponent(venueIconTypes[0])
+        mapTypeToIconComponent(venueIconTypes[0], unknownA11yLabel)
       );
 
     default:
@@ -60,6 +65,7 @@ export const LocationIcon = ({
 
 const mapTypeToIconComponent = (
   iconType: ReturnType<typeof getVenueIconTypes>[number],
+  unknownA11yLabel: string,
 ) => {
   switch (iconType) {
     case 'bus':
@@ -92,7 +98,7 @@ const mapTypeToIconComponent = (
       );
     case 'unknown':
     default:
-      return <ThemeIcon svg={Pin} accessibilityLabel="Lokasjon" />;
+      return <ThemeIcon svg={Pin} accessibilityLabel={unknownA11yLabel} />;
   }
 };
 
