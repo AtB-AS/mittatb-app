@@ -4,7 +4,7 @@ import {translation as _} from '../../commons';
 const BonusProgramTexts = {
   points: _('poeng', 'points', 'poeng'),
   costA11yLabel: (amount: number) =>
-    _(`Bruk ${amount} poeng`, `Bruk ${amount} points`, `Bruk ${amount} poeng`),
+    _(`Bruk ${amount} poeng`, `Use ${amount} points`, `Bruk ${amount} poeng`),
   spend: _('Bruk', 'Use', 'Bruk'),
   amountPoints: (amount: number) =>
     _(`${amount} poeng`, `${amount} points`, `${amount} poeng`),
