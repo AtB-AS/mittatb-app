@@ -48,16 +48,16 @@ export const MobilityBenefitSectionItem = ({
 
   return (
     <View style={[topContainer, styles.container]}>
-      <View style={styles.row}>
+      <View style={[styles.row, styles.wrap]}>
         <View
-          style={[styles.row, styles.flex]}
+          style={[styles.row, styles.titleBlock]}
           accessible={true}
           accessibilityLabel={[title, benefit.operatorName, description]
             .filter(Boolean)
             .join(screenReaderPause)}
         >
           <BrandingImage logoUrl={logoUrl} logoSize={LOGO_SIZE} />
-          <View style={styles.flex}>
+          <View>
             {!!title && (
               <ThemeText typography="body__m__strong">{title}</ThemeText>
             )}
@@ -101,5 +101,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     alignItems: 'center',
     gap: theme.spacing.small,
   },
-  flex: {flex: 1},
+  // Lets the map button move below the title when they don't fit side by side with large text sizes.
+  wrap: {flexWrap: 'wrap', rowGap: theme.spacing.small},
+  titleBlock: {flexGrow: 1, maxWidth: '100%'},
 }));
