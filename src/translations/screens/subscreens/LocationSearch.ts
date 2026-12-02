@@ -9,7 +9,16 @@ const LocationSearchTexts = {
     ),
   },
   header: {
-    title: _('Søk', 'Search', 'Søk'),
+    title: {
+      stopOrPlace: _(
+        'Søk holdeplass eller sted',
+        'Search stop or place',
+        'Søk haldeplass eller stad',
+      ),
+      from: _('Søk avreisested', 'Search departure point', 'Søk avreisestad'),
+      to: _('Søk ankomststed', 'Search destination', 'Søk framkomststad'),
+      place: _('Søk sted', 'Search place', 'Søk stad'),
+    },
   },
   results: {
     previousResults: {
@@ -82,9 +91,6 @@ const LocationSearchTexts = {
     ),
   },
   mapSelection: {
-    header: {
-      title: _('Søk', 'Search', 'Søk'),
-    },
     messages: {
       loading: {
         title: _('Laster…', 'Loading…', 'Lastar…'),

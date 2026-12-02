@@ -137,7 +137,6 @@ export const PayWithBonusPointsCheckbox = ({
       </Section>
       {isError && (
         <MessageInfoBox
-          style={styles.infoMessage}
           type="error"
           message={t(BonusProgramTexts.bonusProfile.noBonusBalance)}
         />
@@ -145,7 +144,6 @@ export const PayWithBonusPointsCheckbox = ({
       {isChecked &&
         bonusProduct.productType === BonusProductTypeEnum.VOUCHER && (
           <MessageInfoText
-            style={styles.infoMessage}
             type="warning"
             message={t(
               BonusProgramTexts.log_in_operator_app_warning(operatorName ?? ''),
@@ -171,7 +169,4 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     gap: theme.spacing.xSmall,
   },
   textContainer: {gap: theme.spacing.small, flex: 1},
-  infoMessage: {
-    marginTop: theme.spacing.medium,
-  },
 }));

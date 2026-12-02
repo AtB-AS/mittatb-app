@@ -3,7 +3,11 @@ import {
   usePendingLocationSearchStore,
   toSingleLocation,
 } from '@atb/stacks-hierarchy/Root_LocationSearchByTextScreen';
-import {DeparturesTexts, useTranslation} from '@atb/translations';
+import {
+  DeparturesTexts,
+  LocationSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import React, {useCallback, useEffect} from 'react';
 import {DeparturesStackProps} from './navigation-types';
 import {NearbyStopPlacesScreenComponent} from '@atb/screen-components/nearby-stop-places';
@@ -53,6 +57,7 @@ export const Departures_NearbyStopPlacesScreen = ({
         clearPendingResult();
         navigation.navigate('Root_LocationSearchByTextScreen', {
           resultKey: RESULT_KEY,
+          title: t(LocationSearchTexts.header.title.stopOrPlace),
           label: t(SharedTexts.from),
           initialLocation: location,
           onlyStopPlacesCheckboxInitialState: true,

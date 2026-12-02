@@ -11,6 +11,7 @@ import {useQueryClient} from '@tanstack/react-query';
 import {
   formatReopensAt,
   getTransportModeAndSubMode,
+  getVehicleTypeName,
   isBicycleFormFactor,
 } from '../../utils';
 import {dictionary, useTranslation} from '@atb/translations';
@@ -167,18 +168,11 @@ export const StationSheet = ({
           {!!vehicleTypesAvailable?.length && (
             <Section>
               {vehicleTypesAvailable.map((e, index) => {
-                const makeModel = [e.vehicleType.make, e.vehicleType.model]
-                  .filter(Boolean)
-                  .join(' ');
-                const vehicleTypeName =
-                  makeModel ||
-                  t(
-                    MobilityTexts.vehicleName(
-                      e.vehicleType.formFactor,
-                      false,
-                      e.vehicleType.propulsionType,
-                    ),
-                  );
+                const vehicleTypeName = getVehicleTypeName(
+                  e.vehicleType,
+                  language,
+                  t,
+                );
                 const availabilityText = t(
                   MobilityTexts.availability(e.count.toString()),
                 );
@@ -243,31 +237,37 @@ export const StationSheet = ({
               })}
             </Section>
           )}
-          {hasBicycles && station.numDocksAvailable != null && (
-            <Section>
-              <GenericSectionItem style={styles.freeParkingSection}>
-                <ThemeIcon svg={ThemedParkingIcon} size="large" />
-                <ThemeText>
-                  {t(
-                    MobilityTexts.freeParkingSpaces(station.numDocksAvailable),
-                  )}
-                </ThemeText>
-              </GenericSectionItem>
-            </Section>
-          )}
+          {hasBicycles && (
+            <>
+              {station.numDocksAvailable != null && (
+                <Section>
+                  <GenericSectionItem style={styles.freeParkingSection}>
+                    <ThemeIcon svg={ThemedParkingIcon} size="large" />
+                    <ThemeText>
+                      {t(
+                        MobilityTexts.freeParkingSpaces(
+                          station.numDocksAvailable,
+                        ),
+                      )}
+                    </ThemeText>
+                  </GenericSectionItem>
+                </Section>
+              )}
 
-          <Section style={styles.supportSection}>
-            <SupportButton
-              navigateToSupport={() => {
-                navigateSupportCallback({
-                  operatorId: station.system.operator.id,
-                  stationId: station.id,
-                  formFactor: firstVehicleType?.formFactor,
-                  systemId: station.system.id,
-                });
-              }}
-            />
-          </Section>
+              <Section style={styles.supportSection}>
+                <SupportButton
+                  navigateToSupport={() => {
+                    navigateSupportCallback({
+                      operatorId: station.system.operator.id,
+                      stationId: station.id,
+                      formFactor: firstVehicleType?.formFactor,
+                      systemId: station.system.id,
+                    });
+                  }}
+                />
+              </Section>
+            </>
+          )}
         </View>
       )}
     </MapBottomSheet>
