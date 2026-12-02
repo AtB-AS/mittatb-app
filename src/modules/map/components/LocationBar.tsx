@@ -182,11 +182,13 @@ function getLocationText(
   };
 }
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
     backgroundColor: getThemeColor(theme).background,
   },
   innerContainer: {

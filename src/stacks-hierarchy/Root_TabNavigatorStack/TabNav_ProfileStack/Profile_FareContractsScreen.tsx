@@ -220,7 +220,6 @@ export const Profile_FareContractsScreen = ({navigation}: Props) => {
         showBorder={isScrolled}
       />
       <ScrollView
-        style={styles.content}
         contentContainerStyle={styles.contentContainer}
         onScroll={onScroll}
         scrollEventThrottle={16}
@@ -277,15 +276,15 @@ export const Profile_FareContractsScreen = ({navigation}: Props) => {
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme: Theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme: Theme, {left, right}) => ({
   container: {
     backgroundColor: theme.color.background.neutral[1].background,
     flex: 1,
   },
-  content: {
-    padding: theme.spacing.medium,
-  },
   contentContainer: {
+    padding: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
     rowGap: theme.spacing.large,
   },
 }));

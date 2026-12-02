@@ -153,6 +153,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
 
       <ScrollView
         style={styles.innerContainer}
+        contentContainerStyle={styles.scrollContent}
         onScroll={onScroll}
         scrollEventThrottle={16}
       >
@@ -279,7 +280,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
     </View>
   );
 };
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     flex: 1,
     backgroundColor: getThemeColor(theme).background,
@@ -298,6 +299,10 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   innerContainer: {
     flex: 1,
     paddingTop: theme.spacing.medium,
+  },
+  scrollContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   errorMessageBox: {
     marginHorizontal: theme.spacing.medium,

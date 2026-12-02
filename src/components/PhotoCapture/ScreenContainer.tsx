@@ -100,7 +100,7 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
     },
     actionButtons: {
       marginHorizontal: theme.spacing.medium,
-      marginBottom: Math.max(bottom, theme.spacing.medium),
+      marginBottom: bottom,
     },
   };
 });

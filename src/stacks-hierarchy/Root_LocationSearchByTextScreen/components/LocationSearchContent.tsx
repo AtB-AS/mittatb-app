@@ -140,7 +140,7 @@ export function LocationSearchContent({
     <>
       <View style={[styles.header, borderStyle]}>
         <ScreenReaderAnnouncement message={errorMessage} />
-        <Section style={styles.contentBlock}>
+        <Section style={styles.searchInput}>
           <TextInputSectionItem
             radius="top-bottom"
             label={label}
@@ -191,13 +191,17 @@ export function LocationSearchContent({
         )}
       </View>
       {errorMessage && (
-        <View style={styles.withMargin}>
+        <View style={styles.errorMessage}>
           <MessageInfoBox type="warning" message={errorMessage} />
         </View>
       )}
       <ScrollView
         style={{...styles.fullFlex}}
-        contentContainerStyle={[styles.contentBlock, {paddingBottom: bottom}]}
+        contentContainerStyle={[
+          styles.contentBlock,
+          styles.scrollContent,
+          {paddingBottom: bottom},
+        ]}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={() => Keyboard.dismiss()}
         onScroll={onScroll}
@@ -249,21 +253,36 @@ export function LocationSearchContent({
   );
 }
 
-const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
+const useThemeStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   header: {
     backgroundColor: getThemeColor(theme).background,
     paddingBottom: theme.spacing.medium,
+  },
+  searchInput: {
+    marginLeft: left,
+    marginRight: right,
+  },
+  errorMessage: {
+    margin: theme.spacing.medium,
+    marginLeft: left,
+    marginRight: right,
+  },
+  scrollContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   withMargin: {
     margin: theme.spacing.medium,
   },
   chipBox: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
   },
   onlyStopPlacesCheckbox: {
     marginTop: theme.spacing.medium,
-    paddingHorizontal: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
   },
   contentBlock: {
     marginHorizontal: theme.spacing.medium,

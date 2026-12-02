@@ -129,13 +129,15 @@ export const Root_LoginAvailableFareContractWarningScreen = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     backgroundColor: getThemeColor(theme).background,
     flex: 1,
   },
   mainView: {
     padding: theme.spacing.large,
+    paddingLeft: left + theme.spacing.small,
+    paddingRight: right + theme.spacing.small,
   },
   title: {
     textAlign: 'center',

@@ -130,7 +130,7 @@ export const Root_PurchaseHarborSearchScreen = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
+const useStyles = StyleSheet.createThemeHook((theme, {bottom, left, right}) => {
   return {
     container: {
       flex: 1,
@@ -138,9 +138,12 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
     },
     withPadding: {
       padding: theme.spacing.medium,
+      paddingLeft: left,
+      paddingRight: right,
     },
     contentBlock: {
-      marginHorizontal: theme.spacing.medium,
+      marginLeft: left,
+      marginRight: right,
     },
     scroll: {
       flex: 1,

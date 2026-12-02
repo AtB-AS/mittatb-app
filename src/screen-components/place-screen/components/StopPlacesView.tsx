@@ -7,7 +7,9 @@ import {
   RefreshControl,
   SectionList,
   SectionListData,
+  StyleProp,
   View,
+  ViewStyle,
 } from 'react-native';
 import {QuaySection} from './QuaySection';
 import {FavoriteToggle} from './FavoriteToggle';
@@ -45,6 +47,7 @@ type Props = {
   testID?: string;
   mode: StopPlacesMode;
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 } & (
   | {
       mode: 'Map';
@@ -72,6 +75,7 @@ export const StopPlacesView = (props: Props) => {
     testID,
     mode,
     onScroll,
+    contentContainerStyle,
   } = props;
 
   const styles = useStyles();
@@ -141,6 +145,7 @@ export const StopPlacesView = (props: Props) => {
     <SectionList
       onScroll={onScroll}
       scrollEventThrottle={16}
+      contentContainerStyle={contentContainerStyle}
       ListHeaderComponent={
         <>
           {departuresIsError && (

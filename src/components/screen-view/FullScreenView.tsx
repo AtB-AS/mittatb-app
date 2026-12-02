@@ -48,7 +48,7 @@ type Props = {
 
 export function FullScreenView(props: Props) {
   const styles = useStyles();
-  const {top, bottom} = useSafeAreaInsets();
+  const {bottom} = useSafeAreaInsets();
   const {theme} = useThemeContext();
   const backgroundColor = (
     props.contentColor ?? theme.color.background.neutral[1]
@@ -89,7 +89,7 @@ export function FullScreenView(props: Props) {
         ) : undefined
       }
       onScroll={(event) => handleScroll(event.nativeEvent.contentOffset.y)}
-      contentContainerStyle={{flexGrow: 1, paddingBottom: bottomInset}}
+      contentContainerStyle={[styles.content, {paddingBottom: bottomInset}]}
       style={{
         backgroundColor: props.headerContent
           ? backgroundColor
@@ -110,10 +110,7 @@ export function FullScreenView(props: Props) {
   return (
     <>
       <View
-        style={{
-          backgroundColor,
-          paddingTop: top,
-        }}
+        style={{backgroundColor}}
         testID={props.testID ? `${props.testID}` : ''}
       >
         <ScreenHeader
@@ -143,7 +140,12 @@ export function FullScreenView(props: Props) {
   );
 }
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
+  content: {
+    flexGrow: 1,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
   headerContent: {
     paddingBottom: theme.spacing.medium,
   },

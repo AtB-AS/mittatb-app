@@ -146,6 +146,7 @@ export const PlaceScreenComponent = ({
           selectedQuay={selectedQuay}
           onPress={(quayId) => onPressQuay?.(quayId)}
           style={styles.stopPlaceAndQuaySelection}
+          contentContainerStyle={styles.stopPlaceAndQuaySelectionContent}
         />
       </View>
 
@@ -162,6 +163,7 @@ export const PlaceScreenComponent = ({
             testID="departuresContentView"
             stopPlace={place}
             onScroll={onScroll}
+            contentContainerStyle={styles.quayDataContent}
           />
         ) : (
           <StopPlacesView
@@ -175,6 +177,7 @@ export const PlaceScreenComponent = ({
             setShowOnlyFavorites={setShowOnlyFavorites}
             testID="departuresContentView"
             onScroll={onScroll}
+            contentContainerStyle={styles.quayDataContent}
           />
         )}
       </View>
@@ -182,7 +185,7 @@ export const PlaceScreenComponent = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     backgroundColor: getThemeColor(theme).background,
     flex: 1,
@@ -190,7 +193,15 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   stopPlaceAndQuaySelection: {
     marginBottom: theme.spacing.medium,
   },
+  stopPlaceAndQuaySelectionContent: {
+    paddingLeft: left,
+    paddingRight: right,
+  },
   quayData: {flex: 1},
+  quayDataContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
   messageBox: {
     margin: theme.spacing.medium,
   },

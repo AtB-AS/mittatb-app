@@ -13,7 +13,7 @@ import {
   NUMBER_OF_DEPARTURES_PER_QUAY_TO_SHOW,
 } from '../utils';
 
-import {SectionListData} from 'react-native';
+import {SectionListData, StyleProp, ViewStyle} from 'react-native';
 import {DeparturesProps, useDepartures} from '../hooks/use-departures';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 
@@ -30,6 +30,7 @@ type Props = {
   testID?: string;
   setTravelTarget?: (target: string) => void;
   distance?: number | undefined;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 };
 
 export const StopPlacesSheetView = (props: Props) => {
@@ -42,6 +43,7 @@ export const StopPlacesSheetView = (props: Props) => {
     testID,
     setTravelTarget,
     distance,
+    contentContainerStyle,
   } = props;
 
   const stopPlaceAndQuays: StopPlaceAndQuay[] = useMemo(
@@ -83,6 +85,7 @@ export const StopPlacesSheetView = (props: Props) => {
   return (
     <BottomSheetSectionList
       nestedScrollEnabled
+      contentContainerStyle={contentContainerStyle}
       ListHeaderComponent={
         <>
           {departuresIsError && (

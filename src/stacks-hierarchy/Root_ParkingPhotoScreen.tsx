@@ -143,7 +143,7 @@ const useStyles = StyleSheet.createThemeHook((theme, {bottom}) => {
     loading: {
       flex: 1,
       justifyContent: 'center',
-      marginBottom: Math.max(bottom, theme.spacing.medium),
+      marginBottom: bottom,
     },
   };
 });

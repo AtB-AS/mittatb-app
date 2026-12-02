@@ -17,7 +17,7 @@ export const Ticketing_NotEnabledScreen = () => {
   const bgColor = theme.color.background.accent[0];
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       <ScreenHeader title={t(TicketingSplashTexts.header.title)} />
       <View style={styles.bannerContainer}>
         <TicketSplash width={windowWidth} height={windowWidth / 2} />
@@ -42,7 +42,7 @@ export const Ticketing_NotEnabledScreen = () => {
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     flex: 1,
     backgroundColor: theme.color.background.accent[0].background,
@@ -58,7 +58,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     alignItems: 'center',
   },
   textContent: {
-    paddingHorizontal: theme.spacing.large,
+    paddingLeft: left + theme.spacing.small,
+    paddingRight: right + theme.spacing.small,
     marginBottom: theme.spacing.xLarge,
     boxShadow: 'inset 0',
   },
