@@ -49,6 +49,7 @@ export {
   getFreeMinutes,
   getFreeUnlock,
   getTransportModeAndSubMode,
+  getVehicleTypeName,
   isActiveBikeTripBooking,
   isActiveTripBooking,
   isBicycle,

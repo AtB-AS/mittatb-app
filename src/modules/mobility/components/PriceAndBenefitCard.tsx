@@ -29,12 +29,14 @@ import type {NavigateToPricingDetails} from '../types';
 type Props = {
   pricingPlan: ShmoPricingPlan;
   benefit?: BenefitType;
+  showPricing: boolean;
   onNavigatePricingDetails?: NavigateToPricingDetails;
 };
 
-export const PriceDetailsCard = ({
+export const PriceAndBenefitCard = ({
   pricingPlan,
   benefit,
+  showPricing,
   onNavigatePricingDetails,
 }: Props) => {
   const {t, language} = useTranslation();
@@ -78,26 +80,30 @@ export const PriceDetailsCard = ({
   const benefitDescription = getTextForLanguage(benefit?.description, language);
   const hasBenefitInfo = !!benefitTitle || !!benefitDescription;
 
+  if (!showPricing && !hasBenefitInfo) return null;
+
   return (
     <Section>
       <GenericSectionItem style={styles.sectionWrapper}>
         <View style={styles.sectionContent}>
-          <View style={styles.content}>
-            <VehicleCardStat
-              icon={Unlock}
-              stat={unlockStat}
-              description={t(MobilityTexts.pricingDetails.unlockDescription)}
-              hasPriceAdjustment={!!freeUnlock}
-            />
-            {minutePriceStat && (
+          {showPricing && (
+            <View style={styles.content}>
               <VehicleCardStat
-                icon={PricePerTime}
-                stat={minutePriceStat}
-                description={minutePriceDescription}
-                hasPriceAdjustment={!!freeMinutes}
+                icon={Unlock}
+                stat={unlockStat}
+                description={t(MobilityTexts.pricingDetails.unlockDescription)}
+                hasPriceAdjustment={!!freeUnlock}
               />
-            )}
-          </View>
+              {minutePriceStat && (
+                <VehicleCardStat
+                  icon={PricePerTime}
+                  stat={minutePriceStat}
+                  description={minutePriceDescription}
+                  hasPriceAdjustment={!!freeMinutes}
+                />
+              )}
+            </View>
+          )}
 
           {hasBenefitInfo && (
             <View style={styles.benefitContainer}>
@@ -122,7 +128,7 @@ export const PriceDetailsCard = ({
         </View>
       </GenericSectionItem>
 
-      {onNavigatePricingDetails && (
+      {showPricing && onNavigatePricingDetails && (
         <LinkSectionItem
           rightIcon={{svg: SvgChevronRight}}
           text={t(MobilityTexts.pricingDetails.priceInfo)}

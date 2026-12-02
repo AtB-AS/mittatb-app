@@ -15,7 +15,12 @@ import {
   PropulsionType,
 } from '@atb/api/types/generated/mobility-types_v2';
 import {AnyMode, AnySubMode} from '@atb/components/icon-box';
-import {dictionary, Language, TranslateFunction} from '@atb/translations';
+import {
+  dictionary,
+  getTextForLanguage,
+  Language,
+  TranslateFunction,
+} from '@atb/translations';
 import {MobilityTexts} from '@atb/translations/screens/subscreens/MobilityTexts';
 import {ShmoHelpTexts} from '@atb/translations/screens/ShmoHelp';
 import {capitalizeFirstLetter} from '@atb/utils/text';
@@ -512,6 +517,42 @@ export const findOperatorBrandImageUrl = (
 ) =>
   mobilityOperators?.find((op) => op.id === operatorId)?.brandAssets
     ?.brandImageUrl;
+
+/**
+ * Only operators that name a specific model (cars, e.g. "Suzuki S-Cross 2024") give useful
+ * vehicle type names. Bike/scooter names are generic and poorly localized ("Traditional bike"
+ * tagged as nb), so our own label is used for those.
+ * TODO: Revisit when operators provide better vehicle type names.
+ */
+export const getVehicleTypeName = (
+  vehicleType: {
+    formFactor: FormFactor;
+    propulsionType?: PropulsionType;
+    make?: string | null;
+    model?: string | null;
+    name?: {translation?: {language: string; value: string}[]} | null;
+  },
+  language: Language,
+  t: TranslateFunction,
+): string => {
+  const makeModel = [vehicleType.make, vehicleType.model]
+    .filter(Boolean)
+    .join(' ');
+  const operatorVehicleTypeName = makeModel
+    ? getTextForLanguage(vehicleType.name?.translation, language)
+    : undefined;
+  return (
+    operatorVehicleTypeName ||
+    makeModel ||
+    t(
+      MobilityTexts.vehicleName(
+        vehicleType.formFactor,
+        false,
+        vehicleType.propulsionType,
+      ),
+    )
+  );
+};
 
 export const getTransportModeAndSubMode = (
   formFactor: FormFactor | undefined | null,

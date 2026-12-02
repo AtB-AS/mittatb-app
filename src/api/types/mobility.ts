@@ -226,6 +226,8 @@ const VehicleTypeSchema = z.object({
   maxRangeMeters: z.number().nullable().optional(),
   formFactor: z.enum(FormFactor),
   propulsionType: z.enum(PropulsionType),
+  make: z.string().nullable().optional(),
+  model: z.string().nullable().optional(),
   name: LocalizedStringSchema,
   vehicleImage: z.string().nullable().optional(),
 });
