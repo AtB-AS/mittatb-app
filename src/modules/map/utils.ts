@@ -170,10 +170,10 @@ export const getFeatureFromScan = ({
         vehicleType?.propulsionType ?? PropulsionType.Human,
       is_virtual_station: false, // lacking this info atm, assume false for now
       num_vehicles_available: Math.max(
-        station.capacity - (station?.numDocksAvailable ?? 0),
+        (station?.capacity ?? 0) - (station?.numDocksAvailable ?? 0),
         0,
       ), // should get this without calculation too
-      capacity: station.capacity,
+      capacity: station?.capacity,
     } satisfies StationFeatureProperties;
   }
   const feature: Feature<Point, GeoJsonProperties> = {

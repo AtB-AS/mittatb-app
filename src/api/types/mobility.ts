@@ -214,6 +214,7 @@ const SystemSchema = z.object({
       android: RentalAppPlatformSchema.optional(),
       ios: RentalAppPlatformSchema.optional(),
     })
+    .nullable()
     .optional(),
   openingHours: z.string().nullable().optional(),
 });
@@ -361,7 +362,7 @@ export const StationSchema = z.object({
   id: z.string(),
   lat: z.number(),
   lon: z.number(),
-  capacity: z.number(),
+  capacity: z.number().nullable().optional(),
   numDocksAvailable: z.number().optional(),
   name: LocalizedStringSchema,
   system: SystemSchema,
@@ -668,7 +669,7 @@ export const StationFeaturePropertiesSchema = z.object({
   vehicle_type_form_factor: FormFactorSchema,
   vehicle_type_propulsion_type: MapItemPropulsionTypeSchema,
   num_vehicles_available: z.number(),
-  capacity: z.number(),
+  capacity: z.number().nullable().optional(),
   num_docks_available: z.number().optional(),
   name: z.string().optional(),
   count: z.literal(1),
