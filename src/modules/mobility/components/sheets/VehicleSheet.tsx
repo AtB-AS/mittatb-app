@@ -212,6 +212,7 @@ export const VehicleSheet = ({
     await Linking.openURL(appSwitchUrl).catch(() =>
       showAppMissingAlert(operatorName, appStoreUri ?? undefined),
     );
+    if (payWithBonusPoints) setPayWithBonusPoints(false);
   }, [
     operatorId,
     payWithBonusPoints,
