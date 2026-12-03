@@ -85,6 +85,19 @@ export function RadioSectionItem({
       accessibilityState={{selected: !!selected}}
       accessibilityLabel={a11yLabel}
       accessibilityHint={accessibilityHint}
+      accessibilityActions={
+        rightAction
+          ? [{name: 'rightAction', label: rightAction.accessibilityLabel}]
+          : undefined
+      }
+      onAccessibilityAction={(e) => {
+        if (
+          e.nativeEvent.actionName === 'rightAction' &&
+          !rightAction?.isLoading
+        ) {
+          rightAction?.onPress();
+        }
+      }}
     >
       <View style={style.spaceBetween}>
         <View style={styles.radioIcon}>
