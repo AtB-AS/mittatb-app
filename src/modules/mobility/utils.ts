@@ -538,9 +538,10 @@ export const getVehicleTypeName = (
   const makeModel = [vehicleType.make, vehicleType.model]
     .filter(Boolean)
     .join(' ');
-  const operatorVehicleTypeName = makeModel
-    ? getTextForLanguage(vehicleType.name?.translation, language)
-    : undefined;
+  const operatorVehicleTypeName =
+    vehicleType.formFactor === FormFactor.Car
+      ? getTextForLanguage(vehicleType.name?.translation, language)
+      : undefined;
   return (
     operatorVehicleTypeName ||
     makeModel ||
