@@ -178,10 +178,14 @@ export const useMapSymbolStyles = ({
           '',
         ]
       : [
-          'case',
-          ['==', iconCode, 'sharedcar'],
-          ['concat', mapItemIconNonClusterState, '_', transportOperator],
+          'concat',
           mapItemIconNonClusterState,
+          [
+            'case',
+            ['==', iconCode, 'sharedcar'],
+            ['concat', '_', transportOperator],
+            '',
+          ],
         ];
 
   // should make this easier to understand, perhaps rename images to achieve it
