@@ -63,5 +63,8 @@ export const useServerTimeQuery = () => {
     refetchOnReconnect: true,
     refetchOnWindowFocus: 'always',
     enabled: isServerTimeEnabled,
+    // Always return new data, so the effects depending on it rerun on every
+    // refetch, even if the offset is unchanged.
+    structuralSharing: false,
   });
 };
