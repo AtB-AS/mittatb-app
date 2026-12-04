@@ -494,13 +494,13 @@ export const DepartureDetailsScreenComponent = ({
           />
 
           <EstimatedCallRows
-          calls={estimatedCallsWithMetadata}
-          mode={serviceJourney?.transportMode}
-          subMode={serviceJourney?.transportSubmode}
-          toStopPosition={activeItem.toStopPosition}
-          alreadyShownSituationNumbers={alreadyShownSituationNumbers}
-          onPressQuay={onPressQuay}
-          testID="departureDetails"
+            calls={estimatedCallsWithMetadata}
+            mode={serviceJourney?.transportMode}
+            subMode={serviceJourney?.transportSubmode}
+            toStopPosition={activeItem.toStopPosition}
+            alreadyShownSituationNumbers={alreadyShownSituationNumbers}
+            onPressQuay={onPressQuay}
+            testID="departureDetails"
           />
         </View>
       </FullScreenView>
@@ -561,15 +561,15 @@ function EstimatedCallRows({
   const collapseButton = showCollapsable ? (
     <Button
       testID="intermediateStops"
-        surfaceColor='accent'
-        type='small'
-        expanded={false}
-        mode='secondary'
-        onPress={() => collapsePress(!collapsed)}
-        text={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
-        rightIcon={{ svg: collapsed ? ExpandMore : ExpandLess }}
-        accessibilityState={{expanded: collapsed}}
-      />
+      surfaceColor="accent"
+      type="small"
+      expanded={false}
+      mode="secondary"
+      onPress={() => collapsePress(!collapsed)}
+      text={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
+      rightIcon={{svg: collapsed ? ExpandMore : ExpandLess}}
+      accessibilityState={{expanded: collapsed}}
+    />
   ) : null;
 
   return (
@@ -776,11 +776,8 @@ function EstimatedCallRow({
             <BookingOptions bookingArrangements={call.bookingArrangements} />
           </TripRow>
         )}
-      <TripRow
-        dimensionOverrides={NEW_TRIP_DIMENSIONS}
-        accessible={false}
-      >
-       {collapseButton}
+      <TripRow dimensionOverrides={NEW_TRIP_DIMENSIONS} accessible={false}>
+        {collapseButton}
       </TripRow>
     </View>
   );
