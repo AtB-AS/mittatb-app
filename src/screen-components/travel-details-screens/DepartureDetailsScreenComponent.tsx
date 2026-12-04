@@ -500,13 +500,13 @@ export const DepartureDetailsScreenComponent = ({
           />
 
           <EstimatedCallRows
-            calls={estimatedCallsWithMetadata}
-            mode={serviceJourney?.transportMode}
-            subMode={serviceJourney?.transportSubmode}
-            toStopPosition={activeItem.toStopPosition}
-            alreadyShownSituationNumbers={alreadyShownSituationNumbers}
-            onPressQuay={onPressQuay}
-            testID="departureDetails"
+          calls={estimatedCallsWithMetadata}
+          mode={serviceJourney?.transportMode}
+          subMode={serviceJourney?.transportSubmode}
+          toStopPosition={activeItem.toStopPosition}
+          alreadyShownSituationNumbers={alreadyShownSituationNumbers}
+          onPressQuay={onPressQuay}
+          testID="departureDetails"
           />
         </View>
       </FullScreenView>
@@ -1047,7 +1047,9 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
     minHeight: 60,
   },
   estimatedCallRows: {
-    backgroundColor: theme.color.background.neutral[1].background,
+    backgroundColor: theme.color.surface.neutral.strong.background,
+    borderRadius: theme.border.radius.regular,
+    paddingBottom: theme.spacing.large,
     marginBottom: theme.spacing.xLarge,
   },
   spinner: {
