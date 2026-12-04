@@ -25,10 +25,6 @@ export const LocationIcon = ({
   multiple?: boolean;
 }) => {
   const styles = useStyles();
-  const {t} = useTranslation();
-  const unknownA11yLabel = t(
-    LocationSearchTexts.locationResults.category.unknown,
-  );
 
   if (location.resultType === 'geolocation') {
     return <ThemeIcon svg={LocationMonoIcon} />;
@@ -50,12 +46,12 @@ export const LocationIcon = ({
         <View style={styles.multipleIconsContainer}>
           {venueIconTypes.map((it) => (
             <React.Fragment key={it}>
-              {mapTypeToIconComponent(it, unknownA11yLabel)}
+              {mapTypeToIconComponent(it)}
             </React.Fragment>
           ))}
         </View>
       ) : (
-        mapTypeToIconComponent(venueIconTypes[0], unknownA11yLabel)
+        mapTypeToIconComponent(venueIconTypes[0])
       );
 
     default:
@@ -65,7 +61,6 @@ export const LocationIcon = ({
 
 const mapTypeToIconComponent = (
   iconType: ReturnType<typeof getVenueIconTypes>[number],
-  unknownA11yLabel: string,
 ) => {
   switch (iconType) {
     case 'bus':
@@ -98,8 +93,20 @@ const mapTypeToIconComponent = (
       );
     case 'unknown':
     default:
-      return <ThemeIcon svg={Pin} accessibilityLabel={unknownA11yLabel} />;
+      return <PinLocationIcon />;
   }
+};
+
+const PinLocationIcon = () => {
+  const {t} = useTranslation();
+  return (
+    <ThemeIcon
+      svg={Pin}
+      accessibilityLabel={t(
+        LocationSearchTexts.locationResults.category.unknown,
+      )}
+    />
+  );
 };
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
