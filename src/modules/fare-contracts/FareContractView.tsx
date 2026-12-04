@@ -1,4 +1,5 @@
 import {getFareContractInfo, hasShmoBookingId} from './utils';
+import {getSingleUserProfileRef} from './get-single-user-profile-ref';
 import {
   GenericSectionItem,
   LinkSectionItem,
@@ -81,6 +82,7 @@ export const FareContractView: React.FC<Props> = ({
   );
   const {benefits} = useOperatorBenefitsForFareProduct(
     firstTravelRight.fareProductRef,
+    getSingleUserProfileRef(fareContract.travelRights),
   );
   const bookingSegments = useFareContractBookingSegments(
     firstTravelRight?.datedServiceJourneys?.[0],
