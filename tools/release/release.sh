@@ -205,13 +205,13 @@ if [ "$IS_NEW_RELEASE_CYCLE" = true ]; then
     echo "Warning: ./scripts/register-local-app-version.sh not found. Skipping Entur registration."
   fi
 
-  git commit -am "chore: Bump to version $NEXT_MASTER_VERSION and register at Entur"
+  git commit -am "chore: Bump to version $NEXT_MASTER_VERSION"
   git push -u origin "$BUMP_BRANCH"
   echo "Pushed version bump commit to '$BUMP_BRANCH'."
 
   # Create PR for version bump
   echo "Creating pull request to merge version bump into master..."
-  PR_URL=$(gh pr create --draft --base master --head "$BUMP_BRANCH" --title "chore: Bump to version $NEXT_MASTER_VERSION" --body "Automated version bump and Entur registration.")
+  PR_URL=$(gh pr create --draft --base master --head "$BUMP_BRANCH" --title "chore: Bump to version $NEXT_MASTER_VERSION" --body "Automated version bump.")
   echo "Pull request created, ready for review: $PR_URL"
 fi
 
