@@ -568,7 +568,7 @@ function EstimatedCallRows({
       onPress={() => collapsePress(!collapsed)}
       text={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
       rightIcon={{svg: collapsed ? ExpandMore : ExpandLess}}
-      accessibilityState={{expanded: collapsed}}
+      accessibilityState={{expanded: !collapsed}}
     />
   ) : null;
 
@@ -776,9 +776,11 @@ function EstimatedCallRow({
             <BookingOptions bookingArrangements={call.bookingArrangements} />
           </TripRow>
         )}
-      <TripRow dimensionOverrides={NEW_TRIP_DIMENSIONS} accessible={false}>
-        {collapseButton}
-      </TripRow>
+      {collapseButton && (
+        <TripRow accessible={false}>
+          {collapseButton}
+        </TripRow>
+      )}
     </View>
   );
 
