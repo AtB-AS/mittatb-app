@@ -42,6 +42,7 @@ import {useTransportColor} from '@atb/utils/use-transport-color';
 import {View} from 'react-native';
 import {Time} from './components/Time';
 import {TripLegDecoration} from './components/TripLegDecoration';
+import {TripRow} from './components/TripRow';
 import {ServiceJourneyDeparture} from './types';
 import {useDepartureDetailsQuery} from './use-departure-details-query';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
