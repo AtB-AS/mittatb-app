@@ -1011,6 +1011,7 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
   },
   scrollView__content: {
     padding: theme.spacing.medium,
+    paddingTop: 0,
     paddingBottom: theme.spacing.large,
   },
   boardingInfo: {
