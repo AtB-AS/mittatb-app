@@ -12,7 +12,6 @@ import {MessageInfoBox} from '@atb/components/message-info-box';
 import {ScreenReaderAnnouncement} from '@atb/components/screen-reader-announcement';
 import {FullScreenView} from '@atb/components/screen-view';
 import {AccessibleText, ThemeText} from '@atb/components/text';
-import {ThemeIcon} from '@atb/components/theme-icon';
 import {CancelledDepartureMessage} from './components/CancelledDepartureMessage';
 import {SituationMessageBox} from '@atb/modules/situations';
 import {useGetServiceJourneyVehiclesQuery} from './use-get-service-journey-vehicles';
@@ -41,7 +40,7 @@ import {useTransportColor} from '@atb/utils/use-transport-color';
 import {View} from 'react-native';
 import {Time} from './components/Time';
 import {TripLegDecoration} from './components/TripLegDecoration';
-import {TripRow} from './components/TripRow';
+import {NEW_TRIP_DIMENSIONS, TripRow} from './components/TripRow';
 import {ServiceJourneyDeparture} from './types';
 import {useDepartureDetailsQuery} from './use-departure-details-query';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
@@ -56,7 +55,6 @@ import {GlobalMessageContextEnum} from '@atb/modules/global-messages';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {useFirestoreConfigurationContext} from '@atb/modules/configuration';
 import {canSellTicketsForSubMode} from '@atb/modules/operator-config';
-import {NativeTouchable} from '@atb/components/native-touchable';
 import {
   formatDestinationDisplay,
   getStopIdsFromEstimatedCalls,
@@ -565,12 +563,17 @@ function EstimatedCallRows({
     : calls;
 
   const collapseButton = showCollapsable ? (
-    <CollapseButtonRow
-      collapsed={collapsed}
-      setCollapsed={collapsePress}
-      label={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
+    <Button
       testID="intermediateStops"
-    />
+        surfaceColor='accent'
+        type='small'
+        expanded={false}
+        mode='secondary'
+        onPress={() => collapsePress(!collapsed)}
+        text={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
+        rightIcon={{ svg: collapsed ? ExpandMore : ExpandLess }}
+        accessibilityState={{expanded: collapsed}}
+      />
   ) : null;
 
   return (
@@ -777,8 +780,12 @@ function EstimatedCallRow({
             <BookingOptions bookingArrangements={call.bookingArrangements} />
           </TripRow>
         )}
-
-      {collapseButton}
+      <TripRow
+        dimensionOverrides={NEW_TRIP_DIMENSIONS}
+        accessible={false}
+      >
+       {collapseButton}
+      </TripRow>
     </View>
   );
 
@@ -788,49 +795,6 @@ function EstimatedCallRow({
 
     onPressQuay(stopPlace, quay.id);
   }
-}
-
-type CollapseButtonRowProps = {
-  label: string;
-  collapsed: boolean;
-  setCollapsed(collapsed: boolean): void;
-  testID?: string;
-};
-
-function CollapseButtonRow({
-  label,
-  collapsed,
-  setCollapsed,
-  testID,
-}: CollapseButtonRowProps) {
-  const styles = useCollapseButtonStyle();
-  const text = (
-    <ThemeText type="secondary" style={styles.text}>
-      {label}
-    </ThemeText>
-  );
-  const child = collapsed ? (
-    <>
-      {text}
-      <ThemeIcon svg={ExpandMore} />
-    </>
-  ) : (
-    <>
-      {text}
-      <ThemeIcon svg={ExpandLess} />
-    </>
-  );
-  return (
-    <NativeTouchable
-      variant="block"
-      accessibilityRole="button"
-      onPress={() => setCollapsed(!collapsed)}
-      testID={testID}
-      style={styles.container}
-    >
-      {child}
-    </NativeTouchable>
-  );
 }
 
 const FavoriteButton = ({
@@ -969,19 +933,6 @@ function addMetadataToEstimatedCalls(
     [],
   );
 }
-
-const useCollapseButtonStyle = StyleSheet.createThemeHook((theme) => ({
-  container: {
-    flexDirection: 'row',
-    paddingBottom: theme.spacing.medium,
-    marginLeft:
-      theme.tripLegDetail.labelWidth +
-      theme.tripLegDetail.decorationContainerWidth,
-  },
-  text: {
-    marginRight: theme.spacing.xSmall,
-  },
-}));
 
 const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
   container: {
