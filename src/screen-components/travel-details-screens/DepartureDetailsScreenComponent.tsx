@@ -5,7 +5,6 @@ import {
   TransportMode,
   TransportSubmode,
 } from '@atb/api/types/generated/journey_planner_v3_types';
-import {Map} from '@atb/assets/svg/mono-icons/map';
 import {ExpandLess, ExpandMore} from '@atb/assets/svg/mono-icons/navigation';
 import {Button} from '@atb/components/button';
 import {MessageInfoBox} from '@atb/components/message-info-box';
@@ -24,7 +23,10 @@ import {
   TripDetailsTexts,
   useTranslation,
 } from '@atb/translations';
-import {TravelDetailsMapScreenParams} from '@atb/screen-components/travel-details-map-screen';
+import {
+  CompactTravelDetailsMap,
+  TravelDetailsMapScreenParams,
+} from '@atb/screen-components/travel-details-map-screen';
 import {animateNextChange} from '@atb/utils/animation';
 import {
   formatToVerboseFullDate,
@@ -239,7 +241,6 @@ export const DepartureDetailsScreenComponent = ({
     estimatedCallsWithMetadata.length > 0 &&
     !isJourneyFinished;
   const shouldShowFavoriteButton = !!fromCall && !!serviceJourney?.line;
-  const shouldShowButtonsRow = shouldShowMapButton || shouldShowFavoriteButton;
 
   const a11yLabel =
     fromCall && publicCode
@@ -341,6 +342,20 @@ export const DepartureDetailsScreenComponent = ({
                 />
               )}
             </View>
+            {shouldShowMapButton && (
+              <View style={styles.compactMap}>
+                <CompactTravelDetailsMap
+                  serviceJourneyPolylines={serviceJourneyPolyline.mapLegs}
+                  isLive={!!vehiclePosition}
+                  buttonText={t(
+                    vehiclePosition
+                      ? DepartureDetailsTexts.live(t(translatedModeName))
+                      : DepartureDetailsTexts.map,
+                  )}
+                  onExpand={handleMapButtonPress}
+                />
+              </View>
+            )}
             {shouldShowTravelAid && (
               <Button
                 surfaceColor="accent"
@@ -351,31 +366,12 @@ export const DepartureDetailsScreenComponent = ({
                 testID="journeyAidButton"
               />
             )}
-            {shouldShowButtonsRow && (
+            {shouldShowFavoriteButton && (
               <View style={styles.actionButtons}>
-                {shouldShowFavoriteButton && (
-                  <FavoriteButton
-                    fromCall={fromCall}
-                    line={serviceJourney.line}
-                  />
-                )}
-                {shouldShowMapButton && (
-                  <View style={{flex: 1}}>
-                    <Button
-                      surfaceColor="accent"
-                      mode="secondary"
-                      type="small"
-                      expanded={true}
-                      leftIcon={{svg: Map}}
-                      text={t(
-                        vehiclePosition
-                          ? DepartureDetailsTexts.live(t(translatedModeName))
-                          : DepartureDetailsTexts.map,
-                      )}
-                      onPress={handleMapButtonPress}
-                    />
-                  </View>
-                )}
+                <FavoriteButton
+                  fromCall={fromCall}
+                  line={serviceJourney.line}
+                />
               </View>
             )}
             {realtimeText && !focusedEstimatedCall?.cancellation && (
@@ -986,6 +982,9 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
     marginTop: theme.spacing.medium,
   },
   travelAidButton: {
+    marginTop: theme.spacing.medium,
+  },
+  compactMap: {
     marginTop: theme.spacing.medium,
   },
   place: {
