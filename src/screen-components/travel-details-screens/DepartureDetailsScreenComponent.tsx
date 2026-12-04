@@ -776,11 +776,7 @@ function EstimatedCallRow({
             <BookingOptions bookingArrangements={call.bookingArrangements} />
           </TripRow>
         )}
-      {collapseButton && (
-        <TripRow accessible={false}>
-          {collapseButton}
-        </TripRow>
-      )}
+      {collapseButton && <TripRow accessible={false}>{collapseButton}</TripRow>}
     </View>
   );
 
