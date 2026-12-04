@@ -30,6 +30,3 @@ done
 # package.json
 echo "Updating version in package.json"
 sed -i '' "s/\"version\": \".*\"/\"version\": \"$withPatch\"/" package.json
-
-echo "Updating version in e2e/package.json"
-sed -i '' "s/\"version\": \".*\"/\"version\": \"$withPatch\"/" e2e/package.json
