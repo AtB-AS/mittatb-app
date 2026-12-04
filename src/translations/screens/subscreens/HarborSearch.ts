@@ -35,7 +35,7 @@ const HarborSearchTexts = {
         _(`Kai ${venueName}`, `Harbor ${venueName}`, `Kai ${venueName}`),
       a11yHint: _(
         'Aktivér for å velge denne kaia.',
-        'Activate to select this this harbor.',
+        'Activate to select this harbor.',
         'Aktivér for å velje denne kaia.',
       ),
     },

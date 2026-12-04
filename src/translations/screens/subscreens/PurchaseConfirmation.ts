@@ -142,7 +142,7 @@ const PurchaseConfirmationTexts = {
 
   paymentWithMultiplePaymentMethods: {
     a11yLabel: (brands: string) =>
-      _(`Betal med ${brands}`, `Pay with ${brands}`, `Betal med $${brands}`),
+      _(`Betal med ${brands}`, `Pay with ${brands}`, `Betal med ${brands}`),
     a11Hint: _(
       'Aktivér for velge disse betalingsmåtene',
       'Activate to select these payment methods',

@@ -1074,6 +1074,7 @@ export const Profile_DesignSystemScreen = ({
             rightAction={{
               onPress: presser,
               icon: Delete,
+              accessibilityLabel: 'Delete',
             }}
           />
         </Section>
