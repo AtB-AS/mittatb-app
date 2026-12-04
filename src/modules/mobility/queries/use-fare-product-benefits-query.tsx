@@ -8,9 +8,9 @@ export const useFareProductBenefitsQuery = (
   productId: PreassignedFareProduct['id'] | undefined,
   userProfileId: string | undefined,
 ) => {
-  const {userId, authStatus} = useAuthContext();
+  const {authStatus} = useAuthContext();
   return useQuery({
-    queryKey: ['fare-product-benefits', userId, productId, userProfileId],
+    queryKey: ['fare-product-benefits', productId, userProfileId],
     queryFn: () =>
       productId ? getFareProductBenefits(productId, userProfileId) : [],
     staleTime: ONE_HOUR_MS,
