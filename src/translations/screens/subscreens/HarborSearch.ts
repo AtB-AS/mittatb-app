@@ -24,6 +24,11 @@ const HarborSearchTexts = {
     resultsHeading: _('Søkeresultater', 'Search results', 'Søkeresultat'),
     nearestHeading: _('Nærmest deg', 'Nearest', 'Nærast deg'),
     departureHeading: _('Avreisekaier', 'Departure harbors', 'Avreisekaier'),
+    alphabeticalSortCheckbox: _(
+      'Sorter alfabetisk',
+      'Sort alphabetically',
+      'Sorter alfabetisk',
+    ),
     arrivalHeading: (fromHarborName: string) =>
       _(
         `Ankomststeder fra ${fromHarborName}`,

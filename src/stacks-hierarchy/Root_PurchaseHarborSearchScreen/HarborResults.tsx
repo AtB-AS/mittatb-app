@@ -1,12 +1,11 @@
 import {screenReaderPause} from '@atb/components/text';
 import {ThemeText} from '@atb/components/text';
-import {StyleSheet} from '@atb/theme';
+import {StyleSheet, useThemeContext} from '@atb/theme';
 import {useTranslation} from '@atb/translations';
 import {insets} from '@atb/utils/insets';
-import React from 'react';
+import React, {useState} from 'react';
 import {View} from 'react-native';
 import HarborSearchTexts from '@atb/translations/screens/subscreens/HarborSearch';
-import {sortBy} from 'lodash';
 import {GeoLocation} from '@atb/modules/favorites';
 import haversine from 'haversine-distance';
 import {MessageInfoBox} from '@atb/components/message-info-box';
@@ -16,6 +15,7 @@ import {StopPlaceFragment} from '@atb/api/types/generated/fragments/stop-places'
 import {NativeTouchable} from '@atb/components/native-touchable';
 import {StopPlaceFragmentWithIsFree} from '@atb/modules/harbors';
 import {TransportationIconBox} from '@atb/components/icon-box';
+import {CheckboxWithLabel} from '@atb/components/checkbox';
 import {
   TransportMode,
   TransportSubmode,
@@ -36,11 +36,18 @@ export const HarborResults: React.FC<Props> = ({
 }) => {
   const styles = useThemeStyles();
   const {t} = useTranslation();
+  const {theme} = useThemeContext();
+  const [isAlphabeticalSort, setIsAlphabeticalSort] = useState(false);
 
   const {location} = useGeolocationContext();
   const currentLocation = location || undefined;
 
-  let harborResults = sortHarbors(harbors, currentLocation);
+  // Harbors are sorted by distance from the user when location is available,
+  // unless the user chooses alphabetical sorting.
+  const canSortAlphabetically = !!currentLocation;
+  const sortLocation = isAlphabeticalSort ? undefined : currentLocation;
+
+  let harborResults = sortHarbors(harbors, sortLocation);
 
   if (searchText.length > 1 && harbors) {
     harborResults = harborResults.filter((harbor) =>
@@ -52,6 +59,16 @@ export const HarborResults: React.FC<Props> = ({
 
   return (
     <>
+      {canSortAlphabetically && !showEmptyResultText && (
+        <CheckboxWithLabel
+          label={t(HarborSearchTexts.results.alphabeticalSortCheckbox)}
+          checked={isAlphabeticalSort}
+          onPress={setIsAlphabeticalSort}
+          color={theme.color.background.neutral[1]}
+          style={styles.alphabeticalSortCheckbox}
+          testID="harborAlphabeticalSortCheckbox"
+        />
+      )}
       <View accessibilityRole="header" style={styles.subHeader}>
         {showEmptyResultText ? (
           <MessageInfoBox
@@ -60,7 +77,7 @@ export const HarborResults: React.FC<Props> = ({
           />
         ) : (
           <ThemeText typography="body__s" type="secondary">
-            {getHeading(t, searchText, fromHarborName, currentLocation)}
+            {getHeading(t, searchText, fromHarborName, sortLocation)}
           </ThemeText>
         )}
       </View>
@@ -115,7 +132,11 @@ function sortHarbors(
       })
       .sort((a, b) => (a.distance || Infinity) - (b.distance || Infinity));
   }
-  return sortBy(harbors, ['name']);
+  // Harbor names are Norwegian, so always sort them the Norwegian way (Æ, Ø, Å
+  // last), regardless of app language.
+  return [...harbors].sort((a, b) =>
+    a.name.localeCompare(b.name, 'nb', {sensitivity: 'base'}),
+  );
 }
 
 function getHeading(
@@ -148,6 +169,13 @@ function getDistance(
 const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
   subHeader: {
     padding: theme.spacing.medium,
+  },
+  alphabeticalSortCheckbox: {
+    // Spacing outside the touchable is margin and inside is symmetric padding,
+    // so the pressed highlight frames the checkbox evenly.
+    marginTop: theme.spacing.small,
+    paddingHorizontal: theme.spacing.medium,
+    paddingVertical: theme.spacing.small,
   },
   rowContainer: {
     flexDirection: 'row',
