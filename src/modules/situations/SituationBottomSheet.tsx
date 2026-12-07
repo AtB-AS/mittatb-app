@@ -16,12 +16,11 @@ import {ThemeIcon} from '@atb/components/theme-icon';
 import {Time} from '@atb/assets/svg/mono-icons/time';
 import {screenReaderPause} from '@atb/components/text';
 import {GenericSectionItem, Section} from '@atb/components/sections';
-import {NativeTouchable} from '@atb/components/native-touchable';
+import {ExternalLink} from '@atb/components/external-link';
 import {
   getAffectedStopNames,
   getMsgTypeForMostCriticalSituationOrNotice,
 } from './utils';
-import {openInAppBrowser} from '../in-app-browser';
 import {
   BottomSheetHeaderType,
   BottomSheetModal,
@@ -95,7 +94,12 @@ export const SituationBottomSheet = ({
           {infoLinks?.length ? (
             <View style={styles.infoLinksContainer}>
               {infoLinks.map((il) => (
-                <InfoLink key={il.uri} infoLink={il} />
+                <ExternalLink
+                  key={il.uri}
+                  text={il.label || t(dictionary.readMore)}
+                  url={il.uri}
+                  style={styles.infoLink}
+                />
               ))}
             </View>
           ) : null}
@@ -198,24 +202,6 @@ const useValidityPeriodText = (
  */
 const validateEndTime = (endTime?: string) =>
   endTime && daysBetween(new Date(), endTime) <= 365 ? endTime : undefined;
-
-const InfoLink = ({infoLink}: {infoLink: InfoLinkFragment}) => {
-  const {t} = useTranslation();
-  const styles = useStyles();
-
-  return (
-    <NativeTouchable
-      variant="block"
-      onPress={() => openInAppBrowser(infoLink.uri)}
-      accessibilityRole="link"
-      style={styles.infoLink}
-    >
-      <ThemeText typography="body__m__underline" type="secondary">
-        {infoLink.label || t(dictionary.readMore)}
-      </ThemeText>
-    </NativeTouchable>
-  );
-};
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   section: {paddingHorizontal: theme.spacing.medium},
