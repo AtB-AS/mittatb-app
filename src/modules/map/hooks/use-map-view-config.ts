@@ -4,6 +4,7 @@ import {useMapboxJsonStyle} from './use-mapbox-json-style';
 import {useMemo} from 'react';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
+import {useFontScale} from '@atb/utils/use-font-scale';
 
 const COMPASS_BASE_TOP = 50;
 
@@ -40,6 +41,7 @@ export const useMapViewConfig = (
   );
   const {map_max_pitch} = useRemoteConfigContext();
   const {isSurfaceViewMapEnabled} = useFeatureTogglesContext();
+  const fontScale = useFontScale();
 
   const {top: safeAreaTop} = useSafeAreaInsets();
   const androidSafeAreaTop = Platform.select({
@@ -64,7 +66,14 @@ export const useMapViewConfig = (
       ...configMap,
       surfaceView: isSurfaceViewMapEnabled,
       maxPitch: map_max_pitch,
+      symbolScaleBehavior: {fixed: fontScale},
     }),
-    [compassPosition, configMap, isSurfaceViewMapEnabled, map_max_pitch],
+    [
+      compassPosition,
+      configMap,
+      isSurfaceViewMapEnabled,
+      map_max_pitch,
+      fontScale,
+    ],
   );
 };
