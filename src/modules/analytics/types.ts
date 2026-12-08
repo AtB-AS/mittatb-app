@@ -3,6 +3,7 @@ export type AnalyticsEventContext =
   | 'Dashboard'
   | 'Departures'
   | 'Departure details'
+  | 'External link'
   | 'Favorites'
   | 'Flexible transport'
   | 'Journey aid'
