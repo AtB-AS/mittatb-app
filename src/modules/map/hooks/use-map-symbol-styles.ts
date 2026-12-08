@@ -1,10 +1,6 @@
 import {useThemeContext} from '@atb/theme';
 
-import {
-  nsrSymbolLayers,
-  PinType,
-  getIconZoomTransitionStyle,
-} from '@atb-as/mapbox-shared';
+import {nsrSymbolLayers, PinType} from '@atb-as/mapbox-shared';
 import {
   Expression,
   SymbolLayerStyleProps,
@@ -24,6 +20,14 @@ type MapSymbolStylesProps = {
   reachFullScaleAtZoomLevel: number;
   textSizeFactor?: number;
   showBikeStationParkingInfo?: boolean;
+  /** Shows every symbol minimized, not only while another feature is selected. */
+  minimized?: boolean;
+  /** Share of the full size the symbol starts at, zoomRange before reachFullScaleAtZoomLevel. */
+  startScale?: number;
+  /** Zoom levels it takes to grow from startScale to full size. */
+  zoomRange?: number;
+  /** Whether to fade in at the start of the zoom range. */
+  fadeIn?: boolean;
 };
 // Returns Mapbox Style Expressions to determine map symbol styles.
 export const useMapSymbolStyles = ({
@@ -32,6 +36,10 @@ export const useMapSymbolStyles = ({
   reachFullScaleAtZoomLevel,
   textSizeFactor = 1.0,
   showBikeStationParkingInfo = false,
+  minimized = false,
+  startScale = smallestAllowedSizeFactor,
+  zoomRange = scaleTransitionZoomRange,
+  fadeIn = true,
 }: MapSymbolStylesProps) => {
   const {themeName} = useThemeContext();
   const isDarkMode = themeName === 'dark';
@@ -47,11 +55,9 @@ export const useMapSymbolStyles = ({
   const selectedFeatureId = selectedFeaturePropertyId || ''; // because mapbox style expressions don't like undefined
   const nothingIsSelected: Expression = ['==', selectedFeatureId, ''];
   const isSelected: Expression = ['==', featureId, selectedFeatureId];
-  const isMinimized: Expression = [
-    'all',
-    ['!', isSelected],
-    ['!', nothingIsSelected],
-  ];
+  const isMinimized: Expression = minimized
+    ? ['!', isSelected]
+    : ['all', ['!', isSelected], ['!', nothingIsSelected]];
 
   const countPropName = 'count';
   const count: Expression = ['get', countPropName];
@@ -92,12 +98,28 @@ export const useMapSymbolStyles = ({
 
   const iconFullSize: Expression = ['case', reduceIconSize, 0.855, 1];
 
-  const {iconOpacity, iconSize} = getIconZoomTransitionStyle(
+  // Symbols grow from startScale to full size over zoomRange, while fading in.
+  const zoomRangeStart = reachFullScaleAtZoomLevel - zoomRange;
+  const iconSize: Expression = [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    zoomRangeStart,
+    ['*', startScale, iconFullSize],
     reachFullScaleAtZoomLevel,
     iconFullSize,
-    scaleTransitionZoomRange,
-    opacityTransitionExtraZoomRange,
-  );
+  ];
+  const iconOpacity: Expression | number = !fadeIn
+    ? 1
+    : [
+        'interpolate',
+        ['linear'],
+        ['zoom'],
+        zoomRangeStart,
+        0,
+        zoomRangeStart + opacityTransitionExtraZoomRange,
+        1,
+      ];
 
   const stopPlacesExpression: (Expression | ExpressionField)[] = nsrSymbolLayers
     .filter(
@@ -305,8 +327,8 @@ export const useMapSymbolStyles = ({
     'interpolate',
     ['linear'],
     ['zoom'],
-    reachFullScaleAtZoomLevel - scaleTransitionZoomRange,
-    getCountAdjustedTextSize(1 * smallestAllowedSizeFactor),
+    zoomRangeStart,
+    getCountAdjustedTextSize(startScale),
     reachFullScaleAtZoomLevel,
     getCountAdjustedTextSize(1),
   ];
