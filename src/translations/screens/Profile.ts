@@ -156,7 +156,7 @@ const ProfileTexts = {
           label: _('Varslinger', 'Notifications', 'Varslingar'),
           heading: _('Varslinger', 'Notifications', 'Varslingar'),
           modesHeading: _('Type varsel', 'Notification type', 'Type varsel'),
-          groupsHeading: _('Varslinger', 'Notifications', 'Varslingar'),
+          groupsHeading: _('Varsel når', 'Notify when', 'Varsel når'),
           pushToggle: {
             text: _('Pushvarsel', 'Push notifications', 'Pushvarsel'),
             subText: _(
