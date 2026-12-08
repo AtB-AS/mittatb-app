@@ -46,7 +46,6 @@ import {TripPattern} from '@atb/api/types/trips';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {Swap} from '@atb/assets/svg/mono-icons/actions';
 import {WithOverlayButton} from '@atb/components/overlay-button';
-import {SituationMessageBox} from '@atb/modules/situations';
 
 const RESULT_KEY_FROM = 'Dashboard_RootScreen--fromLocation';
 const RESULT_KEY_TO = 'Dashboard_RootScreen--toLocation';
@@ -243,32 +242,6 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
         contentContainerStyle={style.scrollView}
         testID="dashboardScrollView"
       >
-        {/* TEMP MOCK: remove before commit */}
-        <SituationMessageBox
-          situation={{
-            id: 'mock-situation',
-            reportType: 'incident' as any,
-            summary: [
-              {language: 'nob', value: 'Innstilte avganger på linje 3'},
-            ],
-            description: [
-              {
-                language: 'nob',
-                value:
-                  'På grunn av vegarbeid i Kongens gate er enkelte avganger på linje 3 innstilt.',
-              },
-            ],
-            advice: [{language: 'nob', value: 'Bruk linje 11 som alternativ.'}],
-            infoLinks: [
-              {uri: 'https://www.atb.no', label: 'Les mer på atb.no'},
-            ],
-            validityPeriod: {
-              startTime: new Date().toISOString(),
-              endTime: new Date(Date.now() + 86400000).toISOString(),
-            },
-            affects: [],
-          }}
-        />
         <View style={style.searchHeader}>
           <WithOverlayButton
             svgIcon={Swap}
