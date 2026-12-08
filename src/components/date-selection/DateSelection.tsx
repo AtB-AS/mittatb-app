@@ -22,8 +22,8 @@ type DateSelectionProps = {
   setSearchTime: (searchTime: DepartureSearchTime) => void;
   /**
    * Allow picking search times earlier on the current day in the date picker.
-   * Otherwise, search times in the past fall back to now. Day navigation
-   * always falls back to now when landing in the past.
+   * Search times before that, or any past time when not allowed, fall back
+   * to now. Day navigation always falls back to now when landing in the past.
    */
   allowEarlierToday?: boolean;
 };
@@ -42,7 +42,10 @@ export const DateSelection = ({
   const bottomSheetModalRef = useRef<BottomSheetModalMethods | null>(null);
 
   const onSetSearchTime = (time: DepartureSearchTime) => {
-    if (!allowEarlierToday && isInThePast(time.date)) {
+    const isTooEarly = allowEarlierToday
+      ? parseISO(time.date) < getStartOfTodayInCET()
+      : isInThePast(time.date);
+    if (isTooEarly) {
       setSearchTime({
         date: new Date().toISOString(),
         option: 'now',

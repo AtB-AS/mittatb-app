@@ -253,10 +253,15 @@ export function formatToClockOrRelativeMinutes(
   nowText: string,
   now: number = Date.now(),
   minuteThreshold: number = 9,
+  showClockForPast: boolean = false,
 ) {
   const parsed = parseIfNeeded(isoDate);
   const diff = secondsBetween(new Date(now), parsed);
-  const relativeTime = getClockOrRelativeMinutes(diff, minuteThreshold);
+  const relativeTime = getClockOrRelativeMinutes(
+    diff,
+    minuteThreshold,
+    showClockForPast,
+  );
 
   if (relativeTime === 'clock') {
     return formatLocaleTime(parsed, language);
@@ -272,12 +277,16 @@ export function formatToClockOrRelativeMinutes(
 /**
  * Get what formatToClockOrRelativeMinutes shows for a time the given number
  * of seconds from now: the clock, "now", or the number of relative minutes.
+ * With showClockForPast, times more than a minute in the past show the clock
+ * instead of "now", e.g. for departures that have already left.
  */
 export function getClockOrRelativeMinutes(
   seconds: number,
   minuteThreshold: number = 9,
+  showClockForPast: boolean = false,
 ): 'clock' | 'now' | number {
-  if (seconds / 60 >= minuteThreshold || seconds / 60 < -1) return 'clock';
+  if (seconds / 60 >= minuteThreshold) return 'clock';
+  if (showClockForPast && seconds / 60 < -1) return 'clock';
   if (seconds / 60 <= 1) return 'now';
   return Math.round(seconds / 60);
 }
@@ -294,11 +303,12 @@ export function formatToClockOrLongRelativeMinutes(
   language: Language,
   now: string,
   minuteThreshold: number = 9,
+  showClockForPast: boolean = false,
 ) {
   const parsed = parseIfNeeded(isoDate);
   const diff = secondsBetween(new Date(), parsed);
 
-  if (diff / 60 >= minuteThreshold || diff / 60 < -1) {
+  if (diff / 60 >= minuteThreshold || (showClockForPast && diff / 60 < -1)) {
     return formatLocaleTime(parsed, language);
   }
 

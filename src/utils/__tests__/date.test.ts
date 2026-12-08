@@ -677,8 +677,14 @@ describe('getClockOrRelativeMinutes', () => {
     expect(getClockOrRelativeMinutes(-60)).toBe('now');
   });
 
-  it('shows the clock more than a minute in the past', () => {
-    expect(getClockOrRelativeMinutes(-61)).toBe('clock');
-    expect(getClockOrRelativeMinutes(-60 * 60)).toBe('clock');
+  it('shows now more than a minute in the past by default', () => {
+    expect(getClockOrRelativeMinutes(-61)).toBe('now');
+    expect(getClockOrRelativeMinutes(-60 * 60)).toBe('now');
+  });
+
+  it('shows the clock more than a minute in the past when enabled', () => {
+    expect(getClockOrRelativeMinutes(-60, undefined, true)).toBe('now');
+    expect(getClockOrRelativeMinutes(-61, undefined, true)).toBe('clock');
+    expect(getClockOrRelativeMinutes(-60 * 60, undefined, true)).toBe('clock');
   });
 });
