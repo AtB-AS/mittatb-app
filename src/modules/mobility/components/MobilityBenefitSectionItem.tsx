@@ -17,11 +17,13 @@ const LOGO_SIZE = 28;
 type Props = SectionItemProps<{
   benefit: FareProductBenefitType;
   onNavigateToMap?: (initialFilters: MapFilterType) => void;
+  showDescription?: boolean;
 }>;
 
 export const MobilityBenefitSectionItem = ({
   benefit,
   onNavigateToMap,
+  showDescription = true,
   ...props
 }: Props) => {
   const {topContainer} = useSectionItem(props);
@@ -32,7 +34,9 @@ export const MobilityBenefitSectionItem = ({
   const mapFilterFormFactors = useMapFilterFormFactors();
 
   const title = getTextForLanguage(benefit.title, language);
-  const description = getTextForLanguage(benefit.description, language);
+  const description = showDescription
+    ? getTextForLanguage(benefit.description, language)
+    : undefined;
   const logoUrl =
     themeName === 'dark'
       ? (benefit.brandAssets?.brandImageUrlDark ??
