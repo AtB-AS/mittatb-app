@@ -215,7 +215,7 @@ describe('isSelectableSupplementProduct', () => {
     ).toBe(false);
   });
 
-  it('returns true if supplementProductRefs is empty (no limitations)', () => {
+  it('returns false if supplementProductRefs is empty (no supplement products allowed)', () => {
     const selection: PurchaseSelectionType = {
       ...TEST_SELECTION,
       preassignedFareProduct: {
@@ -232,7 +232,7 @@ describe('isSelectableSupplementProduct', () => {
         selection.preassignedFareProduct,
         supplementProduct,
       ),
-    ).toBe(true);
+    ).toBe(false);
   });
 });
 

@@ -158,10 +158,7 @@ export const isSelectableSupplementProduct = (
 ) => {
   const supplementProductLimitations =
     product.limitations.supplementProductRefs;
-  if (
-    !supplementProductLimitations ||
-    supplementProductLimitations.length === 0
-  ) {
+  if (!supplementProductLimitations) {
     // There are no limitations, all supplement products are allowed
     return true;
   }
