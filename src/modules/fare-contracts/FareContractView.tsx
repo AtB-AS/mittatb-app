@@ -168,6 +168,7 @@ export const FareContractView: React.FC<Props> = ({
             benefit={b}
             key={b.operatorId}
             onNavigateToMap={onNavigateToMap}
+            showDescription={false}
           />
         ))}
 
