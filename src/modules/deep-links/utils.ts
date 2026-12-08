@@ -1,5 +1,6 @@
 import {FormFactor} from '@atb/api/types/generated/mobility-types_v2';
 import {Coordinates} from '@atb/utils/coordinates';
+import {getStartOfTodayInCET} from '@atb/utils/date';
 import type {
   DateOptionAndValue,
   DepartureSearchTime,
@@ -33,15 +34,15 @@ export const parseParamsAsCoordinates = (
 
 /**
  * Parses a planner web `searchTime` param (epoch milliseconds) as a departure
- * search time, or falls back to undefined (now) if missing, invalid or in the
- * past.
+ * search time, or falls back to undefined (now) if missing, invalid or before
+ * the current day.
  */
 export const parseParamAsSearchTime = (
   searchTime: string | undefined,
 ): DepartureSearchTime | undefined => {
   if (!searchTime?.trim()) return undefined;
   const date = new Date(Number(searchTime));
-  if (isNaN(date.getTime()) || date.getTime() <= Date.now()) return undefined;
+  if (isNaN(date.getTime()) || date < getStartOfTodayInCET()) return undefined;
   return {option: 'departure', date: date.toISOString()};
 };
 

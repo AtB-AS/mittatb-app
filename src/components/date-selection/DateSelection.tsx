@@ -5,6 +5,7 @@ import {StyleSheet} from '@atb/theme';
 import {DeparturesTexts, useTranslation} from '@atb/translations';
 import {
   formatToLongDateTime,
+  getStartOfTodayInCET,
   isInThePast,
   parseISOFromCET,
 } from '@atb/utils/date';
@@ -19,11 +20,18 @@ import {EditActionSectionItem, Section} from '../sections';
 type DateSelectionProps = {
   searchTime: DepartureSearchTime;
   setSearchTime: (searchTime: DepartureSearchTime) => void;
+  /**
+   * Allow picking search times earlier on the current day in the date picker.
+   * Otherwise, search times in the past fall back to now. Day navigation
+   * always falls back to now when landing in the past.
+   */
+  allowEarlierToday?: boolean;
 };
 
 export const DateSelection = ({
   searchTime,
   setSearchTime,
+  allowEarlierToday = false,
 }: DateSelectionProps): React.JSX.Element => {
   const styles = useStyles();
   const {t, language} = useTranslation();
@@ -34,7 +42,7 @@ export const DateSelection = ({
   const bottomSheetModalRef = useRef<BottomSheetModalMethods | null>(null);
 
   const onSetSearchTime = (time: DepartureSearchTime) => {
-    if (isInThePast(time.date)) {
+    if (!allowEarlierToday && isInThePast(time.date)) {
       setSearchTime({
         date: new Date().toISOString(),
         option: 'now',
@@ -117,6 +125,7 @@ export const DateSelection = ({
         }))}
         bottomSheetModalRef={bottomSheetModalRef}
         onCloseFocusRef={onCloseFocusRef}
+        minimumDate={allowEarlierToday ? getStartOfTodayInCET() : undefined}
       />
     </>
   );

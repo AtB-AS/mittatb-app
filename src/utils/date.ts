@@ -25,6 +25,7 @@ import {
   parseISO,
   roundToNearestMinutes,
   set,
+  startOfDay,
   isValid,
   intervalToDuration,
   parseJSON as parseJSONDate,
@@ -276,7 +277,7 @@ export function getClockOrRelativeMinutes(
   seconds: number,
   minuteThreshold: number = 9,
 ): 'clock' | 'now' | number {
-  if (seconds / 60 >= minuteThreshold) return 'clock';
+  if (seconds / 60 >= minuteThreshold || seconds / 60 < -1) return 'clock';
   if (seconds / 60 <= 1) return 'now';
   return Math.round(seconds / 60);
 }
@@ -297,7 +298,7 @@ export function formatToClockOrLongRelativeMinutes(
   const parsed = parseIfNeeded(isoDate);
   const diff = secondsBetween(new Date(), parsed);
 
-  if (diff / 60 >= minuteThreshold) {
+  if (diff / 60 >= minuteThreshold || diff / 60 < -1) {
     return formatLocaleTime(parsed, language);
   }
 
@@ -573,6 +574,10 @@ export function formatToShortSimpleDate(
 
 export function parseISOFromCET(isoDate: string) {
   return toZonedTime(parseISO(isoDate), CET);
+}
+
+export function getStartOfTodayInCET() {
+  return fromZonedTime(startOfDay(toZonedTime(new Date(), CET)), CET);
 }
 
 export function formatToWeekday(

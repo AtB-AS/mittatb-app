@@ -10,6 +10,7 @@ import {
   formatLocaleTime,
   formatToLongDateTime,
   formatToShortDateWithFullYear,
+  getClockOrRelativeMinutes,
   getTimeBetweenFormatted,
   getWeekdayName,
   isAfter,
@@ -658,5 +659,26 @@ describe('getWeekdayName', () => {
 
   it('formats in English', () => {
     expect(getWeekdayName(1, Language.English)).toBe('Monday');
+  });
+});
+
+describe('getClockOrRelativeMinutes', () => {
+  it('shows the clock far in the future', () => {
+    expect(getClockOrRelativeMinutes(10 * 60)).toBe('clock');
+  });
+
+  it('shows relative minutes in the near future', () => {
+    expect(getClockOrRelativeMinutes(5 * 60)).toBe(5);
+  });
+
+  it('shows now within the minute around the departure', () => {
+    expect(getClockOrRelativeMinutes(60)).toBe('now');
+    expect(getClockOrRelativeMinutes(0)).toBe('now');
+    expect(getClockOrRelativeMinutes(-60)).toBe('now');
+  });
+
+  it('shows the clock more than a minute in the past', () => {
+    expect(getClockOrRelativeMinutes(-61)).toBe('clock');
+    expect(getClockOrRelativeMinutes(-60 * 60)).toBe('clock');
   });
 });

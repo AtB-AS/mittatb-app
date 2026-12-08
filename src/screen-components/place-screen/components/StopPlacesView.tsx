@@ -172,6 +172,7 @@ export const StopPlacesView = (props: Props) => {
                 <DateSelection
                   searchTime={searchTime}
                   setSearchTime={setSearchTime}
+                  allowEarlierToday
                 />
               )}
             </View>
@@ -194,6 +195,7 @@ export const StopPlacesView = (props: Props) => {
           testID={'quay' + index}
           showOnlyFavorites={showOnlyFavorites}
           searchDate={searchStartTime}
+          showDepartedDepartures={!!searchStartTime}
           mode={mode}
         />
       )}

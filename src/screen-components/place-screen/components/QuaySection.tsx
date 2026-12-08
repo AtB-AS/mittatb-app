@@ -39,6 +39,7 @@ export type QuaySectionProps = {
   ) => void;
   showOnlyFavorites: boolean;
   searchDate?: string | Date;
+  showDepartedDepartures: boolean;
   mode: StopPlacesMode;
 };
 
@@ -53,6 +54,7 @@ export function QuaySection({
   navigateToDetails,
   showOnlyFavorites,
   searchDate,
+  showDepartedDepartures,
   mode,
 }: QuaySectionProps): React.JSX.Element {
   const {favoriteDepartures} = useFavoritesContext();
@@ -63,9 +65,9 @@ export function QuaySection({
 
   const now = useNow(5 * ONE_SECOND_MS);
 
-  const departuresToDisplay = departures.filter((departure) =>
-    isUpcomingEstimatedCall(departure, now),
-  );
+  const departuresToDisplay = showDepartedDepartures
+    ? departures
+    : departures.filter((departure) => isUpcomingEstimatedCall(departure, now));
 
   const navigateToQuayEnabled = !!navigateToQuay;
 
