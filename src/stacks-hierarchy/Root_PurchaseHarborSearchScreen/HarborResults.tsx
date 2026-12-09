@@ -156,6 +156,15 @@ function getHeading(
     return t(HarborSearchTexts.results.resultsHeading);
   }
   if (fromHarborName) {
+    if (canSortAlphabetically) {
+      return isAlphabeticalSort
+        ? t(
+            HarborSearchTexts.results.arrivalHeadingAlphabetical(
+              fromHarborName,
+            ),
+          )
+        : t(HarborSearchTexts.results.arrivalHeadingNearest(fromHarborName));
+    }
     return t(HarborSearchTexts.results.arrivalHeading(fromHarborName));
   }
   if (canSortAlphabetically) {

@@ -44,6 +44,18 @@ const HarborSearchTexts = {
         `Destination harbors from ${fromHarborName}`,
         `Framkomststader frå ${fromHarborName}`,
       ),
+    arrivalHeadingNearest: (fromHarborName: string) =>
+      _(
+        `Ankomststeder fra ${fromHarborName} (nærmest deg)`,
+        `Destination harbors from ${fromHarborName} (nearest first)`,
+        `Framkomststader frå ${fromHarborName} (nærast deg)`,
+      ),
+    arrivalHeadingAlphabetical: (fromHarborName: string) =>
+      _(
+        `Ankomststeder fra ${fromHarborName} (alfabetisk)`,
+        `Destination harbors from ${fromHarborName} (alphabetical)`,
+        `Framkomststader frå ${fromHarborName} (alfabetisk)`,
+      ),
     item: {
       a11yLabel: (venueName: string) =>
         _(`Kai ${venueName}`, `Harbor ${venueName}`, `Kai ${venueName}`),
