@@ -77,7 +77,13 @@ export const HarborResults: React.FC<Props> = ({
           />
         ) : (
           <ThemeText typography="body__s" type="secondary">
-            {getHeading(t, searchText, fromHarborName, sortLocation)}
+            {getHeading(
+              t,
+              searchText,
+              fromHarborName,
+              canSortAlphabetically,
+              isAlphabeticalSort,
+            )}
           </ThemeText>
         )}
       </View>
@@ -143,7 +149,8 @@ function getHeading(
   t: TFunc<any>,
   searchText?: string,
   fromHarborName?: string,
-  currentLocation?: GeoLocation,
+  canSortAlphabetically?: boolean,
+  isAlphabeticalSort?: boolean,
 ) {
   if (searchText?.length && searchText?.length > 1) {
     return t(HarborSearchTexts.results.resultsHeading);
@@ -151,8 +158,10 @@ function getHeading(
   if (fromHarborName) {
     return t(HarborSearchTexts.results.arrivalHeading(fromHarborName));
   }
-  if (currentLocation) {
-    return t(HarborSearchTexts.results.nearestHeading);
+  if (canSortAlphabetically) {
+    return isAlphabeticalSort
+      ? t(HarborSearchTexts.results.departureHeadingAlphabetical)
+      : t(HarborSearchTexts.results.departureHeadingNearest);
   }
   return t(HarborSearchTexts.results.departureHeading);
 }

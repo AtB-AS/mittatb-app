@@ -22,8 +22,17 @@ const HarborSearchTexts = {
   },
   results: {
     resultsHeading: _('Søkeresultater', 'Search results', 'Søkeresultat'),
-    nearestHeading: _('Nærmest deg', 'Nearest', 'Nærast deg'),
-    departureHeading: _('Avreisekaier', 'Departure harbors', 'Avreisekaier'),
+    departureHeadingNearest: _(
+      'Avreisekaier (nærmest deg)',
+      'Departure harbors (nearest first)',
+      'Avreisekaiar (nærast deg)',
+    ),
+    departureHeadingAlphabetical: _(
+      'Avreisekaier (alfabetisk)',
+      'Departure harbors (alphabetical)',
+      'Avreisekaiar (alfabetisk)',
+    ),
+    departureHeading: _('Avreisekaier', 'Departure harbors', 'Avreisekaiar'),
     alphabeticalSortCheckbox: _(
       'Sorter alfabetisk',
       'Sort alphabetically',
