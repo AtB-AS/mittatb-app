@@ -157,12 +157,19 @@ const createBuilder = (
     build: () => {
       const onlyProfilesWithActualCount =
         buildState.userProfilesWithCount.filter((u) => u.count);
-      const onlySupplementProductsWithActualCount =
-        buildState.supplementProductsWithCount.filter((s) => s.count);
+        const selectableSupplementProductsWithCount =
+        buildState.supplementProductsWithCount.filter(
+          (s) =>
+            s.count &&
+            isSelectableSupplementProduct(
+              currentSelection.preassignedFareProduct,
+              s,
+            ),
+        );
 
       const anySelection =
         onlyProfilesWithActualCount.length ||
-        onlySupplementProductsWithActualCount.length;
+        selectableSupplementProductsWithCount.length;
 
       const areProfilesValid = onlyProfilesWithActualCount.every((p) =>
         isSelectableProfile(currentSelection.preassignedFareProduct, p),
@@ -174,20 +181,12 @@ const createBuilder = (
         currentSelection.preassignedFareProduct,
         onlyProfilesWithActualCount,
       );
-      const areSupplementProductsValid =
-        onlySupplementProductsWithActualCount.every((sp) =>
-          isSelectableSupplementProduct(
-            currentSelection.preassignedFareProduct,
-            sp,
-          ),
-        );
 
       if (
         !anySelection ||
         !areProfilesValid ||
         !areProfilesWithinMaxCount ||
-        !isWithinOrderMax ||
-        !areSupplementProductsValid
+        !isWithinOrderMax
       ) {
         return {
           selection: currentSelection,
@@ -199,7 +198,7 @@ const createBuilder = (
         selection: {
           ...currentSelection,
           userProfilesWithCount: onlyProfilesWithActualCount,
-          supplementProductsWithCount: onlySupplementProductsWithActualCount,
+          supplementProductsWithCount: selectableSupplementProductsWithCount,
         },
         forcedChanges,
       };

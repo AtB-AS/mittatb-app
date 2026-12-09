@@ -319,6 +319,29 @@ it('Should apply zero count user profile with multiple supplement products', () 
   ).toBe(1);
 });
 
+it('Should keep valid user profiles and drop supplement products not allowed by the product', () => {
+  const productWithoutSupplements = {
+    ...TEST_PRODUCT,
+    limitations: {...TEST_PRODUCT.limitations, supplementProductRefs: []},
+  };
+  const input = {
+    ...TEST_INPUT,
+    preassignedFareProducts: [productWithoutSupplements],
+  };
+
+  const selection = createEmptyBuilder(input)
+    .forType('single')
+    .product(productWithoutSupplements)
+    .userProfiles([{...TEST_USER_PROFILE, id: 'UP2', count: 2}])
+    .supplementProducts([{...TEST_SUPPLEMENT_PRODUCT, id: 'SP1', count: 1}])
+    .build().selection;
+
+  expect(selection.userProfilesWithCount).toHaveLength(1);
+  expect(selection.userProfilesWithCount[0].id).toBe('UP2');
+  expect(selection.userProfilesWithCount[0].count).toBe(2);
+  expect(selection.supplementProductsWithCount).toHaveLength(0);
+});
+
 describe('isWithinUserProfileMaxCount', () => {
   it('returns true when count is within maxCount', () => {
     const product = {
