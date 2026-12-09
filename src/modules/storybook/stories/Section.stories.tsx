@@ -326,7 +326,13 @@ export const RadioGroupSectionStory: Meta<SectionMetaProps> = {
                 itemToText={(item) => item.text}
                 itemToSubtext={(item) => item.subtext}
                 itemToRightAction={(item) =>
-                  item.editable ? {icon: Edit, onPress: () => {}} : undefined
+                  item.editable
+                    ? {
+                        icon: Edit,
+                        onPress: () => {},
+                        accessibilityLabel: `Edit ${item.text}`,
+                      }
+                    : undefined
                 }
               />
             ),
