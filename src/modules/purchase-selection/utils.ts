@@ -198,7 +198,11 @@ export const isValidSelection = (
 
   const areSupplementProductsValid =
     selection.supplementProductsWithCount.every((sp) =>
-      isSelectableSupplementProduct(selection.preassignedFareProduct, sp),
+      isSelectableSupplementProduct(
+        selection.originFareContract?.product ??
+          selection.preassignedFareProduct,
+        sp,
+      ),
     );
   if (!areSupplementProductsValid) return false;
 

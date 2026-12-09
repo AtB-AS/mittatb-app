@@ -157,12 +157,13 @@ const createBuilder = (
     build: () => {
       const onlyProfilesWithActualCount =
         buildState.userProfilesWithCount.filter((u) => u.count);
-        const selectableSupplementProductsWithCount =
+      const selectableSupplementProductsWithCount =
         buildState.supplementProductsWithCount.filter(
           (s) =>
             s.count &&
             isSelectableSupplementProduct(
-              currentSelection.preassignedFareProduct,
+              currentSelection.originFareContract?.product ??
+                currentSelection.preassignedFareProduct,
               s,
             ),
         );
