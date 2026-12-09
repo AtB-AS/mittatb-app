@@ -1,10 +1,6 @@
 import {useThemeContext} from '@atb/theme';
 
-import {
-  nsrSymbolLayers,
-  PinType,
-  getIconZoomTransitionStyle,
-} from '@atb-as/mapbox-shared';
+import {nsrSymbolLayers, PinType} from '@atb-as/mapbox-shared';
 import {
   Expression,
   SymbolLayerStyleProps,
@@ -14,9 +10,16 @@ type ExpressionField = Expression[1];
 import {SelectedMapItemProperties} from '../types';
 import {PropulsionType} from '@atb/api/types/generated/mobility-types_v2';
 
-export const scaleTransitionZoomRange = 0.4;
-const opacityTransitionExtraZoomRange = scaleTransitionZoomRange / 8;
-const smallestAllowedSizeFactor = 0.3;
+// Symbols appear at smallSymbolsStartScale and reach full size across
+// scaleTransitionZoomRange, on an exponential curve: they stay small for a while,
+// then grow quickly. Their count text scales along with them.
+// Keep this a single segment (no stops in between). Mapbox evaluates zoom-based sizes
+// per whole zoom level of tiles, and live vehicle tiles load after the zoom changes, so
+// with more stops the icons jump in size when the next zoom level's tiles arrive.
+export const scaleTransitionZoomRange = 2.4;
+const scaleTransitionCurveBase = 8;
+const smallSymbolsStartScale = 0.25;
+const opacityTransitionZoomRange = 0.05;
 
 type MapSymbolStylesProps = {
   selectedFeaturePropertyId: SelectedMapItemProperties['id'];
@@ -92,12 +95,26 @@ export const useMapSymbolStyles = ({
 
   const iconFullSize: Expression = ['case', reduceIconSize, 0.855, 1];
 
-  const {iconOpacity, iconSize} = getIconZoomTransitionStyle(
+  const appearAtZoomLevel =
+    reachFullScaleAtZoomLevel - scaleTransitionZoomRange;
+  const iconSize: Expression = [
+    'interpolate',
+    ['exponential', scaleTransitionCurveBase],
+    ['zoom'],
+    appearAtZoomLevel,
+    ['*', smallSymbolsStartScale, iconFullSize],
     reachFullScaleAtZoomLevel,
     iconFullSize,
-    scaleTransitionZoomRange,
-    opacityTransitionExtraZoomRange,
-  );
+  ];
+  const iconOpacity: Expression = [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    appearAtZoomLevel,
+    0,
+    appearAtZoomLevel + opacityTransitionZoomRange,
+    1,
+  ];
 
   const stopPlacesExpression: (Expression | ExpressionField)[] = nsrSymbolLayers
     .filter(
@@ -303,10 +320,10 @@ export const useMapSymbolStyles = ({
 
   const textSize: Expression = [
     'interpolate',
-    ['linear'],
+    ['exponential', scaleTransitionCurveBase],
     ['zoom'],
-    reachFullScaleAtZoomLevel - scaleTransitionZoomRange,
-    getCountAdjustedTextSize(1 * smallestAllowedSizeFactor),
+    appearAtZoomLevel,
+    getCountAdjustedTextSize(smallSymbolsStartScale),
     reachFullScaleAtZoomLevel,
     getCountAdjustedTextSize(1),
   ];

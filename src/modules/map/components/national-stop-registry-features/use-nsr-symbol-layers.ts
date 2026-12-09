@@ -15,6 +15,11 @@ import {hideItemsInTheDistanceFilter} from '../../hooks/use-map-symbol-styles';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {getFilterWhichOnlyShowsVisibleIds} from './get-filter-which-only-shows-visible-ids';
 
+// Stop places appear small and grow slowly until STOP_GROW_QUICKLY_FROM_ZOOM, then
+// grow quickly to full size (28px) by STOP_FULL_SIZE_AT_ZOOM.
+const STOP_GROW_QUICKLY_FROM_ZOOM = 14;
+const STOP_FULL_SIZE_AT_ZOOM = 14.4;
+
 export const useNsrSymbolLayers = (
   selectedFeaturePropertyId: NsrProps['selectedFeaturePropertyId'],
   visibleIds: NsrProps['visibleIds'],
@@ -84,13 +89,26 @@ export const useNsrSymbolLayers = (
         const {minZoomLevel, style} = getLayerPropsDeterminedByZoomLevel(
           layerPropsDeterminedByZoomLevelParams,
         );
-        const {iconImage, iconSize, iconOpacity, textSize, textOpacity} = style;
+        const {iconImage, iconOpacity, textSize, textOpacity} = style;
 
         const iconStyleProps: SymbolLayerStyleProps = !nsrSymbolLayer?.iconCode
           ? {}
           : {
               iconImage,
-              iconSize,
+              // Replaces the shared growth (0.3x to full size over 1.5 zoom levels).
+              // Every stop type with an icon appears at 11.5 or earlier, so the
+              // stops below ascend.
+              iconSize: [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                minZoomLevel,
+                0.25,
+                STOP_GROW_QUICKLY_FROM_ZOOM,
+                0.5,
+                STOP_FULL_SIZE_AT_ZOOM,
+                1,
+              ],
               iconOpacity,
               iconIgnorePlacement: true,
               iconAllowOverlap: true,

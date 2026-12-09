@@ -39,7 +39,7 @@ export const VehiclesWithClusters = ({
   const {isSelected, iconStyle, textStyle} = useMapSymbolStyles({
     selectedFeaturePropertyId: selectedFeatureId,
     pinType: 'vehicle',
-    reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange + 0.3,
+    reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange,
   });
 
   const filter: {filter: FilterExpression} | undefined = useMemo(() => {
@@ -113,7 +113,7 @@ export const StationsWithClusters = ({
       ? undefined
       : selectedFeatureId,
     pinType: 'station',
-    reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange + 0.2,
+    reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange,
     showBikeStationParkingInfo,
   });
 
