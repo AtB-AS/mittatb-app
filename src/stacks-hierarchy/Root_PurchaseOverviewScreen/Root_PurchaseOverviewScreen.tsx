@@ -94,11 +94,15 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
   const {zoneSelectionMode} = selection.fareProductTypeConfig.configuration;
 
   // Boat tickets bought from a trip in travel search have a fixed departure,
-  // which is shown (read-only) as long as the trip itself is not edited.
+  // which is shown (read-only) as long as the trip itself is not edited. A
+  // booking product without preselected legs still lets the user choose the
+  // departure in the next step, so it's not fixed and not shown.
   const tripDepartureTime =
     params.mode === 'TravelSearch' &&
     zoneSelectionMode === 'multiple-stop-harbor' &&
     !isTripSelectionEdited &&
+    (!selection.preassignedFareProduct.isBookingEnabled ||
+      selection.legs.length > 0) &&
     params.tripPattern
       ? getNonFreeLegs(params.tripPattern.legs)[0]?.aimedStartTime
       : undefined;
