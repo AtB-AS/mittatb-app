@@ -1,5 +1,6 @@
 import {useMutation, useQueryClient} from '@tanstack/react-query';
 import {
+  PaymentType,
   ReserveOfferResponse,
   ReserveOffer,
   TicketRecipientType,
@@ -49,7 +50,9 @@ export const useReserveOfferMutation = ({
           : paymentMethod?.recurringPayment?.id,
         paymentAgreementId,
         createPaymentAgreement,
-        shouldSavePaymentMethod,
+        shouldSavePaymentMethod:
+          paymentMethod?.paymentType === PaymentType.PaymentCard &&
+          shouldSavePaymentMethod,
         scaExemption: true,
         customerAccountId: recipient?.accountId || abtCustomerId!,
         phoneNumber,
