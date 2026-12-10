@@ -18,8 +18,9 @@ import {
  * Gets the booking status of the trip in a purchase selection with
  * preselected legs (e.g. an express boat booking trip from travel search),
  * by searching for offers on exactly those legs. This is the same search the
- * purchase overview does next, so the status matches what the user gets when
- * continuing to purchase.
+ * purchase overview does next. This is because purchasing from trip detail
+ * screen skips the trip selection, the user don't get the booking status
+ * if we don't show them on the trip detail screen.  
  *
  * Returns undefined when the selection has no preselected legs.
  */
