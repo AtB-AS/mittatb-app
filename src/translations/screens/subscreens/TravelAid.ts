@@ -1,6 +1,9 @@
 import {translation as _} from '../../commons';
 
 const TravelAidTexts = {
+  header: {
+    title: _('Reisehjelp', 'Journey Aid', 'Reisehjelp'),
+  },
   close: _('Lukk Reisehjelp', 'Close Journey Aid', 'Lukk Reisehjelp'),
   stopPlaceHeader: {
     from: _('Fra:', 'From:', 'Frå:'),

@@ -1,18 +1,18 @@
-import {Close} from '@atb/assets/svg/mono-icons/actions';
-import {Button} from '@atb/components/button';
 import {EstimatedCallInfo} from '@atb/components/estimated-call';
 import {StyleSheet, useThemeContext} from '@atb/theme';
 import {ServiceJourneyDeparture} from '@atb/screen-components/travel-details-screens';
 import React, {Ref} from 'react';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {useTravelAidDataQuery} from './use-travel-aid-data';
-import {ScrollView} from 'react-native-gesture-handler';
 import {GenericSectionItem, Section} from '@atb/components/sections';
 import {View} from 'react-native';
 import {screenReaderPause, ThemeText} from '@atb/components/text';
 import {formatToClock, formatToClockOrRelativeMinutes} from '@atb/utils/date';
-import {TranslateFunction, dictionary, useTranslation} from '@atb/translations';
-import {TravelAidTexts} from '@atb/translations';
+import {
+  TranslateFunction,
+  dictionary,
+  useTranslation,
+  TravelAidTexts,
+} from '@atb/translations';
 import {
   getLineA11yLabel,
   getNoticesForServiceJourney,
@@ -40,6 +40,8 @@ import {LiveRegionWrapper} from '@atb/components/screen-reader-announcement';
 import {useKeepAwake} from '@sayem314/react-native-keep-awake';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {Loading} from '@atb/components/loading';
+import {FullScreenView} from '@atb/components/screen-view';
+import {ScreenHeading} from '@atb/components/heading';
 
 export type TravelAidScreenParams = {
   serviceJourneyDeparture: ServiceJourneyDeparture;
@@ -95,22 +97,23 @@ export const TravelAidScreenComponent = ({
       : theme.color.background.neutral['1'];
 
   return (
-    <SafeAreaView
-      style={{
-        ...styles.container,
-        backgroundColor: bgContrastColor.background,
+    <FullScreenView
+      focusRef={undefined}
+      contentColor={bgContrastColor}
+      headerContent={(focusRef) => (
+        <ScreenHeading ref={focusRef} text={t(TravelAidTexts.header.title)} />
+      )}
+      headerProps={{
+        title: t(TravelAidTexts.header.title),
+        leftButton: {
+          type: 'back',
+          onPress: goBack,
+          text: t(TravelAidTexts.close),
+          testID: 'closeJourneyAidButton',
+        },
       }}
     >
-      <Button
-        surfaceColor="accent"
-        expanded={false}
-        onPress={goBack}
-        text={t(TravelAidTexts.close)}
-        leftIcon={{svg: Close}}
-        mode="tertiary"
-        testID="closeJourneyAidButton"
-      />
-      <ScrollView contentContainerStyle={styles.scrollView}>
+      <View style={styles.scrollView}>
         {status === 'pending' && <Loading size="large" ref={focusRef} />}
         {status === 'error' && (
           <View ref={focusRef}>
@@ -144,8 +147,8 @@ export const TravelAidScreenComponent = ({
               sendStopSignalStatus={sendStopSignalStatus}
             />
           )}
-      </ScrollView>
-    </SafeAreaView>
+      </View>
+    </FullScreenView>
   );
 };
 
@@ -371,7 +374,6 @@ const getStopHeader = (
 };
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
-  container: {flex: 1},
   scrollView: {
     paddingHorizontal: theme.spacing.medium,
     gap: theme.spacing.medium,
