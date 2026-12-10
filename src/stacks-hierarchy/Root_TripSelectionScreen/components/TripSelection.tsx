@@ -3,6 +3,7 @@ import {View} from 'react-native';
 import React from 'react';
 import {
   type BookingDisabledReason,
+  SEAT_TAG_LIMIT,
   useBookingTrips,
 } from '@atb/modules/booking';
 import {StyleSheet, Statuses} from '@atb/theme';
@@ -23,7 +24,6 @@ import {
 } from '@atb/screen-components/travel-card';
 
 const BOOKING_SKELETON_COUNT = 3;
-const SEAT_TAG_LIMIT = 15;
 
 type BookingTripSelectionProps = {
   selection: PurchaseSelectionType;

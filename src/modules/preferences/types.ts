@@ -30,6 +30,22 @@ export type UserPreferences = {
   debugShowProgressBetweenStops?: boolean;
   debugShowEmpiricalDelay?: boolean;
   showShmoTesting?: boolean;
+  /**
+   * Debug only: forces the booking status shown on trip details for trips
+   * with preselected legs (e.g. express boat booking trips).
+   */
+  debugTripBookingStatus?: DebugTripBookingStatus;
 };
+
+export const DEBUG_TRIP_BOOKING_STATUSES = [
+  'loading',
+  'cancelled',
+  'sold_out',
+  'closed',
+  'few_seats',
+  'unknown',
+] as const;
+export type DebugTripBookingStatus =
+  (typeof DEBUG_TRIP_BOOKING_STATUSES)[number];
 
 export type PreferenceItem = keyof UserPreferences;

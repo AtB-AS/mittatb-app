@@ -1,0 +1,89 @@
+import {useQuery} from '@tanstack/react-query';
+import {searchTripPatternOffers} from '@atb/api/sales';
+import type {PurchaseSelectionType} from '@atb/modules/purchase-selection';
+import {useProductAlternatives} from '@atb/modules/ticketing';
+import {
+  type DebugTripBookingStatus,
+  usePreferencesContext,
+} from '@atb/modules/preferences';
+import type {TripBookingStatus} from './types';
+import {
+  hasCancelledLeg,
+  mapToOfferSearchLegs,
+  mapOfferErrorToTripBookingStatus,
+  mapOffersToTripBookingStatus,
+} from './utils';
+
+/**
+ * Gets the booking status of the trip in a purchase selection with
+ * preselected legs (e.g. an express boat booking trip from travel search),
+ * by searching for offers on exactly those legs. This is the same search the
+ * purchase overview does next, so the status matches what the user gets when
+ * continuing to purchase.
+ *
+ * Returns undefined when the selection has no preselected legs.
+ */
+export function useTripBookingStatus(
+  selection: PurchaseSelectionType | undefined,
+): TripBookingStatus | undefined {
+  const productAlternatives = useProductAlternatives(selection);
+  const {
+    preferences: {debugTripBookingStatus},
+  } = usePreferencesContext();
+
+  const legs = selection?.legs ?? [];
+  const isCancelled = hasCancelledLeg(legs);
+  const travellers =
+    selection?.userProfilesWithCount
+      .filter((u) => u.count)
+      .map((u) => ({
+        id: u.userTypeString,
+        userType: u.userTypeString,
+        count: u.count,
+      })) ?? [];
+  const travellerCount = travellers.reduce((sum, t) => sum + t.count, 0);
+  const offerSearchLegs = mapToOfferSearchLegs(legs);
+  const productIds = productAlternatives.map((p) => p.id);
+
+  const {data, error, isLoading} = useQuery({
+    queryKey: ['tripBookingStatus', offerSearchLegs, travellers, productIds],
+    queryFn: () =>
+      searchTripPatternOffers({
+        isOnBehalfOf: false,
+        travellers,
+        products: productIds,
+        supplementProducts: [],
+        legs: offerSearchLegs,
+      }),
+    enabled:
+      !!legs.length &&
+      !isCancelled &&
+      travellerCount > 0 &&
+      !debugTripBookingStatus,
+    // Sold out and closed come back as errors, so retrying doesn't help. On
+    // other errors the purchase flow handles it.
+    retry: false,
+  });
+
+  if (!legs.length) return undefined;
+  if (debugTripBookingStatus) {
+    return mapDebugTripBookingStatus(debugTripBookingStatus);
+  }
+  if (isCancelled) return {type: 'cancelled'};
+  if (!travellerCount) return {type: 'unknown'};
+  if (isLoading) return {type: 'loading'};
+  if (error) return mapOfferErrorToTripBookingStatus(error);
+  if (data) return mapOffersToTripBookingStatus(data.offers, travellerCount);
+  return {type: 'unknown'};
+}
+
+const DEBUG_FEW_SEATS = 3;
+
+function mapDebugTripBookingStatus(
+  status: DebugTripBookingStatus,
+): TripBookingStatus {
+  if (status === 'few_seats') {
+    return {type: 'available', availableSeats: DEBUG_FEW_SEATS};
+  }
+  return {type: status};
+}
