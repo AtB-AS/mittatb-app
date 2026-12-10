@@ -86,12 +86,12 @@ export const CityBikeStartTripOverlay = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme, {top: safeTopInset}) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {top}) => ({
   overlay: {
     ...StyleSheet.absoluteFill,
     backgroundColor: theme.color.background.neutral[1].background,
     paddingHorizontal: theme.spacing.xLarge,
-    paddingTop: safeTopInset,
+    paddingTop: top,
     paddingBottom: theme.spacing.xLarge,
     zIndex: 100,
   },

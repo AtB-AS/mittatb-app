@@ -319,11 +319,29 @@ export async function getSupplementProducts(): Promise<SupplementProduct[]> {
     .filter(isDefined);
 }
 
-export async function getFareContracts(): Promise<FareContractType[]> {
+export type FareContractsResponse = {
+  fareContracts: FareContractType[];
+  etag?: string;
+};
+
+/**
+ * Fetches the fare contracts. If a previous response with `etag` is given, it
+ * is sent as `If-None-Match`, and the previous response is returned if the
+ * backend responds with 304 Not Modified.
+ */
+export async function getFareContracts(
+  previousResponse?: FareContractsResponse,
+): Promise<FareContractsResponse> {
   const url = 'ticket/v4/list';
+  const etag = previousResponse?.etag;
   const response = await client.get(url, {
     authWithIdToken: true,
+    headers: etag ? {'If-None-Match': etag} : undefined,
+    validateStatus: (status) =>
+      (status >= 200 && status < 300) || status === 304,
   });
+  if (response.status === 304 && previousResponse) return previousResponse;
+
   const fareContracts = response.data.fareContracts.map(
     convertIsoStringFieldsToDate,
   );
@@ -338,7 +356,11 @@ export async function getFareContracts(): Promise<FareContractType[]> {
     notifyBugsnag('Failed to Zod parse fare contracts', {metadata: zodErrors});
   }
 
-  return validFareContracts;
+  const etagHeader = response.headers['etag'];
+  return {
+    fareContracts: validFareContracts,
+    etag: typeof etagHeader === 'string' ? etagHeader : undefined,
+  };
 }
 
 export async function getRefundOptions(

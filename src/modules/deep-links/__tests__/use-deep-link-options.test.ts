@@ -421,6 +421,92 @@ describe('trip search', () => {
       ),
     ).toBeUndefined();
   });
+
+  describe('from planner web', () => {
+    // As built by the trip search in planner web
+    const FROM =
+      'fromId=NSR%3AStopPlace%3A337&fromName=Oslo+S&fromLon=10.753276&fromLat=59.910925&fromLayer=venue';
+    const TO =
+      'toId=NSR%3AGroupOfStopPlaces%3A1&toName=Oslo&toLon=10.748128&toLat=59.911076&toLayer=address';
+
+    it('opens trip search with the locations looked up by id', async () => {
+      const state = await getStateAfterLookupFrom(
+        `/assistant?${FROM.replace('Oslo+S', 'Other+name')}&${TO}`,
+      );
+      expect(mockPlace).toHaveBeenCalledWith(['NSR:StopPlace:337']);
+      expect(mockPlace).toHaveBeenCalledWith(['NSR:GroupOfStopPlaces:1']);
+      expect(mockReverse).not.toHaveBeenCalled();
+      expect(tripSearchParams(state).fromLocation).toEqual(
+        PLACES['NSR:StopPlace:337'],
+      );
+      expect(tripSearchParams(state).toLocation).toEqual(
+        PLACES['NSR:GroupOfStopPlaces:1'],
+      );
+    });
+
+    it.each([
+      ['from', `/assistant?${TO}`],
+      ['to', `/assistant?${FROM}`],
+      ['from and to', '/assistant'],
+    ])('is not handled without %s', async (_, url) => {
+      expect(await getStateAfterLookupFrom(url)).toBeUndefined();
+    });
+
+    describe('search time', () => {
+      const getSearchTime = async (query: string) =>
+        tripSearchParams(
+          await getStateAfterLookupFrom(`/assistant?${FROM}&${TO}&${query}`),
+        ).searchTime;
+
+      it.each([
+        ['departBy', 'departure'],
+        ['arriveBy', 'arrival'],
+      ])('opens with %s as %s', async (searchMode, option) => {
+        expect(
+          await getSearchTime(
+            `searchMode=${searchMode}&searchTime=1795089600000`,
+          ),
+        ).toEqual({option, date: '2026-11-19T12:00:00.000Z'});
+      });
+
+      it('keeps search times in the past', async () => {
+        expect(
+          await getSearchTime('searchMode=departBy&searchTime=1577880000000'),
+        ).toEqual({option: 'departure', date: '2020-01-01T12:00:00.000Z'});
+      });
+    });
+
+    describe('filters', () => {
+      const getInitialFilters = async (query: string) =>
+        tripSearchParams(
+          await getStateAfterLookupFrom(`/assistant?${FROM}&${TO}&${query}`),
+        ).initialFilters;
+
+      it('opens with the filters from the link', async () => {
+        expect(
+          await getInitialFilters(
+            'filter=bus%2Crail&walkSpeed=1.5&transferSlack=0',
+          ),
+        ).toEqual({
+          transportModes: ['bus', 'rail'],
+          travelSearchPreferences: {walkSpeed: 1.5, transferSlack: 0},
+        });
+      });
+
+      it.each([
+        'filter=%2C&walkSpeed=fast&transferSlack=',
+        'filter=%2C&walkSpeed=-1&transferSlack=-60',
+      ])(
+        'leaves out filters which are empty or invalid in %p',
+        async (query) => {
+          expect(await getInitialFilters(query)).toEqual({
+            transportModes: [],
+            travelSearchPreferences: {},
+          });
+        },
+      );
+    });
+  });
 });
 
 describe('planner web', () => {
@@ -471,8 +557,16 @@ describe('planner web', () => {
       ).toEqual({option: 'departure', date: '2026-10-30T14:00:00.000Z'});
     });
 
-    it('falls back to now when the search time is in the past', () => {
-      const searchTime = new Date('2026-10-30T10:00:00Z');
+    it('opens with an earlier search time on the current day', () => {
+      // Midnight 30 October in Norway
+      const searchTime = new Date('2026-10-29T23:00:00Z');
+      expect(
+        getSearchTime(`searchMode=departBy&searchTime=${searchTime.getTime()}`),
+      ).toEqual({option: 'departure', date: '2026-10-29T23:00:00.000Z'});
+    });
+
+    it('falls back to now when the search time is before the current day', () => {
+      const searchTime = new Date('2026-10-29T22:59:00Z');
       expect(
         getSearchTime(`searchMode=departBy&searchTime=${searchTime.getTime()}`),
       ).toBeUndefined();
@@ -488,10 +582,48 @@ describe('planner web', () => {
     );
   });
 
-  it('does not handle departure details', () => {
-    expect(
-      getStateFrom('/departures/details/ATB:ServiceJourney:1_1'),
-    ).toBeUndefined();
+  describe('departure details', () => {
+    // Links as built by the trip section in planner web
+    const getDetailsItem = (url: string) =>
+      findRoute(getStateFrom(url), 'Departures_DepartureDetailsScreen')?.params
+        .items[0];
+
+    it('decodes the service journey id', () => {
+      expect(
+        getDetailsItem(
+          '/departures/details/ATB%3AServiceJourney%3A1_1?date=2026-11-16&fromStopPosition=3',
+        ),
+      ).toMatchObject({serviceJourneyId: 'ATB:ServiceJourney:1_1'});
+    });
+
+    it('opens from the first stop', () => {
+      expect(
+        getDetailsItem(
+          '/departures/details/ATB:ServiceJourney:1_1?date=2026-11-16&fromStopPosition=0',
+        ),
+      ).toEqual({
+        serviceJourneyId: 'ATB:ServiceJourney:1_1',
+        serviceDate: '2026-11-16',
+        fromStopPosition: 0,
+        toStopPosition: undefined,
+      });
+    });
+
+    it('opens from the first stop with legacy quay params', () => {
+      expect(
+        getDetailsItem(
+          '/departures/details/ATB:ServiceJourney:1_1?date=2026-11-16&fromQuayId=NSR:Quay:71184&toQuayId=NSR:Quay:71185',
+        ),
+      ).toMatchObject({fromStopPosition: 0, toStopPosition: undefined});
+    });
+
+    it('is not handled without a date', () => {
+      expect(
+        getStateFrom(
+          '/departures/details/ATB:ServiceJourney:1_1?fromStopPosition=3',
+        ),
+      ).toBeUndefined();
+    });
   });
 
   it('does not handle ids other than NSR ids', () => {
@@ -539,7 +671,6 @@ describe('widget', () => {
         items: [
           {
             serviceJourneyId: 'ATB:ServiceJourney:1_1',
-            date: '2026-09-03T07:45:00Z',
             serviceDate: '2026-09-03',
             fromStopPosition: 13,
             toStopPosition: undefined,
@@ -547,17 +678,5 @@ describe('widget', () => {
         ],
       },
     });
-  });
-
-  it('falls back to now when the departure has no date', () => {
-    jest.useFakeTimers().setSystemTime(new Date('2026-09-03T07:45:00Z'));
-    const state = getStateFrom(
-      `widgetdetails?${stopParams}&serviceJourneyId=ATB:ServiceJourney:1_1&serviceDate=2026-09-03&fromStopPosition=0`,
-    );
-    jest.useRealTimers();
-
-    const details = findRoute(state, 'Departures_DepartureDetailsScreen');
-    expect(details.params.items[0].date).toBe('2026-09-03T07:45:00.000Z');
-    expect(details.params.items[0].fromStopPosition).toBe(0);
   });
 });

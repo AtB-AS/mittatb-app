@@ -16,7 +16,12 @@ import {Results} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_Dashb
 
 import {TripsProps, useTrips} from './use-trips';
 import {StyleSheet, Theme} from '@atb/theme';
-import {Language, TripSearchTexts, useTranslation} from '@atb/translations';
+import {
+  Language,
+  LocationSearchTexts,
+  TripSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import {isInThePast} from '@atb/utils/date';
 import {
   coordinatesAreEqual,
@@ -79,10 +84,13 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
 }) => {
   const {callerRoute} = route.params;
   const styles = useStyles();
-  const [searchTime, setSearchTime] = useState<TripSearchTime>({
-    option: 'now',
-    date: new Date().toISOString(),
-  });
+  const [searchTime, setSearchTime] = useState<TripSearchTime>(
+    () =>
+      route.params.searchTime ?? {
+        option: 'now',
+        date: new Date().toISOString(),
+      },
+  );
   const focusRef = useFocusOnLoad(navigation);
 
   const {language, t} = useTranslation();
@@ -117,11 +125,19 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
     }
   }, [pendingResult, clearPendingResult, navigation]);
 
-  const {from, to} = useLocations(currentLocation);
+  const {from: searchedFrom, to: searchedTo} = useLocations(currentLocation);
+
+  const filtersState = useTravelSearchFiltersState(route.params.initialFilters);
+
+  const currentLocationSnapshot = useMemo(
+    () => currentLocation,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [searchedFrom, searchedTo, searchTime, filtersState.filtersSelection],
+  );
+  const from = withCurrentLocation(searchedFrom, currentLocationSnapshot);
+  const to = withCurrentLocation(searchedTo, currentLocationSnapshot);
   const tripSearchEnabled = isValidTripLocations(from, to);
   const hasLocations = !!from && !!to;
-
-  const filtersState = useTravelSearchFiltersState();
 
   const arriveBy = searchTime.option === 'arrival';
   const sanitizedSearchTime = useMemo(
@@ -180,6 +196,10 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
     clearPendingResult();
     navigation.navigate('Root_LocationSearchByTextScreen', {
       resultKey,
+      title:
+        resultKey === RESULT_KEY_FROM
+          ? t(LocationSearchTexts.header.title.from)
+          : t(LocationSearchTexts.header.title.to),
       label:
         resultKey === RESULT_KEY_FROM ? t(SharedTexts.from) : t(SharedTexts.to),
       initialLocation,
@@ -550,6 +570,14 @@ function useUpdatedLocation(
   }, [searchedToLocation, setLocation]);
 
   return useMemo(() => ({from, to}), [from, to]);
+}
+
+function withCurrentLocation(
+  location: Location | undefined,
+  currentLocation: GeoLocation | undefined,
+): Location | undefined {
+  if (location?.resultType !== 'geolocation') return location;
+  return currentLocation ?? location;
 }
 
 function log(message: string, metadata?: {[key: string]: string}) {

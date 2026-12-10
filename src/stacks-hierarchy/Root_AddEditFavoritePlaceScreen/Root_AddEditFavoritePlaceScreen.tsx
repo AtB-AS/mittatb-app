@@ -13,7 +13,11 @@ import {
   usePendingLocationSearchStore,
 } from '@atb/stacks-hierarchy/Root_LocationSearchByTextScreen';
 import {StyleSheet, Theme} from '@atb/theme';
-import {AddEditFavoriteTexts, useTranslation} from '@atb/translations';
+import {
+  AddEditFavoriteTexts,
+  LocationSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Keyboard, ScrollView, View} from 'react-native';
 import {EmojiSheet} from './EmojiSheet';
@@ -149,6 +153,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
 
       <ScrollView
         style={styles.innerContainer}
+        contentContainerStyle={styles.scrollContent}
         onScroll={onScroll}
         scrollEventThrottle={16}
       >
@@ -169,6 +174,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
               clearPendingResult();
               navigation.navigate('Root_LocationSearchByTextScreen', {
                 resultKey: RESULT_KEY,
+                title: t(LocationSearchTexts.header.title.place),
                 label: t(AddEditFavoriteTexts.fields.location.label),
                 favoriteChipTypes: ['location', 'map'],
                 initialLocation: location,
@@ -274,7 +280,7 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
     </View>
   );
 };
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     flex: 1,
     backgroundColor: getThemeColor(theme).background,
@@ -293,6 +299,10 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   innerContainer: {
     flex: 1,
     paddingTop: theme.spacing.medium,
+  },
+  scrollContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   errorMessageBox: {
     marginHorizontal: theme.spacing.medium,

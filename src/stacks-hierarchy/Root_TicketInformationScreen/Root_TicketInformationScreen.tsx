@@ -17,18 +17,34 @@ import {
 } from '@atb/modules/configuration';
 import {TipsAndInformation} from './tips-and-information/TipsAndInformation';
 import {useOperatorBenefitsForFareProduct} from '@atb/modules/mobility';
-import {MobilitySingleBenefitInfoSectionItem} from '@atb/modules/mobility';
+import {MobilityBenefitSectionItem} from '@atb/modules/mobility';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
 import {useGetFareProductsQuery} from '@atb/modules/ticketing';
 import {FlexTicketDiscountInfo} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/components/FlexTicketDiscountInfo';
 import React from 'react';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
+import type {UserProfileWithCountAndOffer} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/use-offer-state';
 
 type Props = RootStackScreenProps<'Root_TicketInformationScreen'>;
 
+/**
+ * The user profile id when all selected travellers have the same profile (e.g.
+ * one child), so benefits not available for that profile can be left out.
+ * Otherwise undefined, which shows all benefits for the product.
+ */
+const getSingleSelectedUserProfileId = (
+  userProfiles: UserProfileWithCountAndOffer[] | undefined,
+): string | undefined => {
+  const selected = userProfiles?.filter((u) => u.count > 0) ?? [];
+  return selected.length === 1 ? selected[0].id : undefined;
+};
+
 export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
-  const {preassignedFareProductId, userProfilesWithCountAndOffer} =
-    route.params;
+  const {
+    preassignedFareProductId,
+    userProfilesWithCountAndOffer,
+    userProfileId,
+  } = route.params;
 
   const {t, language} = useTranslation();
   const styles = useStyle();
@@ -40,6 +56,8 @@ export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
   const {isTipsAndInformationEnabled} = useFeatureTogglesContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProductId,
+    userProfileId ??
+      getSingleSelectedUserProfileId(userProfilesWithCountAndOffer),
   );
 
   const preassignedFareProduct = preassignedFareProducts.find(
@@ -102,7 +120,7 @@ export const Root_TicketInformationScreen = ({navigation, route}: Props) => {
                 </View>
               </GenericSectionItem>
               {benefits?.map((b) => (
-                <MobilitySingleBenefitInfoSectionItem benefit={b} key={b.id} />
+                <MobilityBenefitSectionItem benefit={b} key={b.operatorId} />
               ))}
             </Section>
           </>

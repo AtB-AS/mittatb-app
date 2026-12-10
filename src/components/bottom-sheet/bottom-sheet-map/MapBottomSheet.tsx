@@ -223,6 +223,7 @@ export const MapBottomSheet = ({
         {enableDynamicSizing ? (
           <BottomSheetScrollView
             style={styles.contentContainer}
+            contentContainerStyle={styles.content}
             keyboardShouldPersistTaps="handled"
             alwaysBounceVertical={false}
           >

@@ -1,6 +1,6 @@
 {
   "name": "atb",
-  "version": "1.94.0",
+  "version": "1.95.0",
   "private": true,
   "license": "EUPL-1.2",
   "scripts": {
@@ -50,6 +50,7 @@
     "@react-native-clipboard/clipboard": "^1.16.0",
     "@react-native-community/datetimepicker": "^8.4.4",
     "@react-native-community/geolocation": "^3.3.0",
+    "@react-native-community/netinfo": "^12.0.1",
     "@react-native-firebase/analytics": "26.4.0",
     "@react-native-firebase/app": "26.4.0",
     "@react-native-firebase/auth": "26.4.0",
@@ -61,7 +62,7 @@
     "@react-navigation/material-top-tabs": "^7.4.12",
     "@react-navigation/native": "^7.1.14",
     "@react-navigation/stack": "^7.4.2",
-    "@rnmapbox/maps": "10.3.5",
+    "@rnmapbox/maps": "10.3.19",
     "@sayem314/react-native-keep-awake": "^1.4.0",
     "@seznam/compose-react-refs": "^1.0.6",
     "@shopify/react-native-skia": "^2.4.21",

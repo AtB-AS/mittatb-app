@@ -178,10 +178,14 @@ export const MobilityTexts = {
     },
     campaignPrice: _('Kampanjepris', 'Campaign price', 'Kampanjepris'),
   },
-  freeBikes: (amount: string) => {
-    return _(amount + ' ledige', amount + ' available', amount + ' ledige');
+  availability: (amount: string) => {
+    return _(
+      amount + ' tilgjengelig',
+      amount + ' available',
+      amount + ' tilgjengeleg',
+    );
   },
-  freeBikeParkingSpaces: (amount: number) => {
+  freeParkingSpaces: (amount: number) => {
     return _(
       amount === 1 ? `${amount} ledig plass` : `${amount} ledige plasser`,
       amount === 1 ? `${amount} available space` : `${amount} available spaces`,
@@ -382,6 +386,12 @@ export const MobilityTexts = {
   unknownOperator: _('Ukjent operatør', 'Unknown operator', 'Ukjent operatør'),
   operatorAppSwitchButton: (operator: string) =>
     _(`Åpne ${operator}`, `Open ${operator}`, `Åpne ${operator}`),
+  operatorAppSwitchWithBonusPointsButton: (operator: string) =>
+    _(
+      `Bruk poeng på ${operator}`,
+      `Use points with ${operator}`,
+      `Bruk poeng på ${operator}`,
+    ),
   appMissingAlert: {
     title: (operator: string) =>
       _(`Last ned ${operator}`, `Download ${operator}`, `Last ned ${operator}`),
@@ -452,12 +462,7 @@ export const MobilityTexts = {
       `omlag ${range} rekkjevidde`,
     ),
   rangeLabel: _('rekkevidde', 'range', 'rekkjevidde'),
-  includedWithTheTicket: _(
-    'Inkludert i billetten',
-    'Included with the ticket',
-    'Inkludert i billetten',
-  ),
-  showInMap: _('Se i kart', 'Show in map', 'Sjå i kart'),
+  showInMap: _('Vis i kart', 'Show in map', 'Vis i kart'),
   showInMapA11yLabel: _(
     'Aktiver for å se i kart',
     'Activate to show in map',
@@ -550,80 +555,22 @@ export const MobilityTexts = {
   },
 };
 
-export const BicycleTexts = {
-  stations: {
-    numBikesAvailable: (amount: number) =>
-      amount === 1
-        ? _('ledig sykkel', 'available bike', 'ledig sykkel')
-        : _('ledige sykler', 'available bikes', 'ledige syklar'),
-    numDocksAvailable: (amount: number | undefined) => {
-      if (amount === undefined) return _('', '', '');
-      return amount === 1
-        ? _('ledig sykkelplass', 'available dock', 'ledig sykkelplass')
-        : _('ledige sykkelplasser', 'available docks', 'ledige sykkelplassar');
-    },
-    unknownDocksAvailable: _('Ukjent antall', 'Unknown', 'Ukjent antal'),
-    loadingFailed: _(
-      'Klarte ikke å finne denne sykkelstasjonen.',
-      "Couldn't find this bike station.",
-      'Klarte ikkje å finne denne sykkelstasjonen.',
-    ),
-  },
-  humanPoweredBike: _('Sykkel', 'Bicycle', 'Sykkel'),
-  loadingFailed: _(
-    'Klarte ikke å finne denne sykkelen.',
-    "Couldn't find this bike.",
-    'Klarte ikkje å finne denne sykkelen.',
+export const StationTexts = {
+  noVehiclesAvailable: _(
+    'Det er ingen tilgjengelige kjøretøy på denne stasjonen. Prøv en annen stasjon.',
+    'There are no available vehicles at this station. Try another station.',
+    'Det er ingen tilgjengelege køyretøy på denne stasjonen. Prøv ein annan stasjon.',
   ),
-  loadingFailedBicyclesStations: _(
-    'Feil ved innlasting av sykler på denne stasjonen',
-    'Error loading bikes at this station',
-    'Feil ved innlasting av syklar på denne stasjonen',
+  stationLoadingFailed: _(
+    'Klarte ikke å finne denne stasjonen.',
+    "Couldn't find this mobility station.",
+    'Klarte ikkje å finne denne stasjonen.',
   ),
-};
-
-export const CarSharingTexts = {
-  stations: {
-    carsAvailable: (amount: number, capacity: number) =>
-      _(
-        `${amount} av ${capacity}`,
-        `${amount} of ${capacity}`,
-        `${amount} av ${capacity}`,
-      ),
-    carsAvailableLabel: _('biler ledig', 'cars available', 'bilar ledige'),
-    noCarsAvailable: _(
-      'Ingen ledige biler',
-      'No available cars',
-      'Ingen ledige bilar',
-    ),
-  },
-  loadingFailed: _(
-    'Klarte ikke å finne denne parkeringen.',
-    "Couldn't find this car sharing station.",
-    'Klarte ikkje å finne denne parkeringa.',
+  loadingFailedVehiclesStations: _(
+    'Feil ved innlasting av kjøretøy på denne stasjonen',
+    'Error loading vehicles at this station',
+    'Feil ved innlasting av køyretøy på denne stasjonen',
   ),
-  propultionType: (type: PropulsionType) => {
-    switch (type) {
-      case PropulsionType.Electric:
-        return _('Elektrisk', 'Electric', 'Elektrisk');
-      case PropulsionType.CombustionDiesel:
-        return _('Diesel', 'Diesel', 'Diesel');
-      case PropulsionType.Combustion:
-        return _('Bensin', 'Petrol', 'Bensin');
-      case PropulsionType.PlugInHybrid:
-        return _('Plug-in hybrid', 'Plug-in hybrid', 'Plug-in hybrid');
-      case PropulsionType.HydrogenFuelCell:
-        return _('Hydrogen', 'Hydrogen', 'Hydrogen');
-      case PropulsionType.Hybrid:
-        return _('Hybrid', 'Hybrid', 'Hybrid');
-      default:
-        return _(
-          'Ukjent drivstofftype',
-          'Unknown propultion type',
-          'Ukjent drivstofftype',
-        );
-    }
-  },
 };
 
 export const ParkAndRideTexts = {

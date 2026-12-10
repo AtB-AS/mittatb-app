@@ -102,18 +102,20 @@ export const RecentFareContracts = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   horizontalScrollView: {
     marginVertical: theme.spacing.medium,
     columnGap: theme.spacing.medium,
   },
   scrollViewContent: {
     flexDirection: 'row',
-    paddingHorizontal: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
     columnGap: theme.spacing.medium,
   },
   header: {
     marginTop: theme.spacing.xLarge,
-    marginLeft: theme.spacing.xLarge,
+    marginLeft: left + theme.spacing.medium,
+    marginRight: right,
   },
 }));

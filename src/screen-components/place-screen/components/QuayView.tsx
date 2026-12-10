@@ -7,7 +7,9 @@ import {
   RefreshControl,
   SectionList,
   SectionListData,
+  StyleProp,
   View,
+  ViewStyle,
 } from 'react-native';
 import {
   DateSelection,
@@ -31,7 +33,6 @@ export type QuayViewProps = {
   navigateToDetails?: (
     serviceJourneyId: string,
     serviceDate: string,
-    date: string | undefined,
     fromStopPosition: number,
   ) => void;
   searchTime: DepartureSearchTime;
@@ -42,6 +43,7 @@ export type QuayViewProps = {
   stopPlace: StopPlace;
   mode: StopPlacesMode;
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 };
 
 export function QuayView({
@@ -55,6 +57,7 @@ export function QuayView({
   stopPlace,
   mode,
   onScroll,
+  contentContainerStyle,
 }: QuayViewProps) {
   const styles = useStyles();
   const {t} = useTranslation();
@@ -107,6 +110,7 @@ export function QuayView({
     <SectionList
       onScroll={onScroll}
       scrollEventThrottle={16}
+      contentContainerStyle={contentContainerStyle}
       ListHeaderComponent={
         <>
           {departuresIsError && (
@@ -131,6 +135,7 @@ export function QuayView({
             <DateSelection
               searchTime={searchTime}
               setSearchTime={setSearchTime}
+              allowEarlierToday
             />
           </View>
         </>
@@ -151,6 +156,7 @@ export function QuayView({
           testID="quay"
           showOnlyFavorites={showOnlyFavorites}
           searchDate={searchStartTime}
+          showDepartedDepartures={!!searchStartTime}
           mode={mode}
         />
       )}

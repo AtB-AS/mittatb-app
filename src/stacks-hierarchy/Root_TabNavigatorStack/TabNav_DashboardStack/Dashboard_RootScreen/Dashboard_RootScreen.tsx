@@ -13,9 +13,10 @@ import {
 import {GlobalMessageContextEnum} from '@atb/modules/global-messages';
 import {SelectableLocationType} from '@atb/stacks-hierarchy/Root_LocationSearchByTextScreen';
 import {SearchForLocations} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_DashboardStack';
-import {StyleSheet, useThemeContext} from '@atb/theme';
+import {StyleSheet} from '@atb/theme';
 import {
   DashboardTexts,
+  LocationSearchTexts,
   TripSearchTexts,
   dictionary,
   useTranslation,
@@ -31,7 +32,10 @@ import {CompactFareContracts} from '@atb/modules/fare-contracts';
 import {DeparturesWidget} from './components/DeparturesWidget';
 import {Announcements} from './components/Announcements';
 import SharedTexts from '@atb/translations/shared';
-import {FullScreenView} from '@atb/components/screen-view';
+import {
+  FullScreenView,
+  useFullWidthScrollStyles,
+} from '@atb/components/screen-view';
 import {ScreenHeading} from '@atb/components/heading';
 import {BonusDashboard} from './components/BonusDashboard';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
@@ -50,7 +54,7 @@ type RootProps = DashboardScreenProps<'Dashboard_RootScreen'>;
 
 export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
   const style = useStyle();
-  const {theme} = useThemeContext();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {t} = useTranslation();
   const {enable_ticketing} = useRemoteConfigContext();
   const [updatingLocation, setUpdatingLocation] = useState<boolean>(false);
@@ -132,6 +136,10 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
     clearPendingResult();
     navigation.navigate('Root_LocationSearchByTextScreen', {
       resultKey,
+      title:
+        resultKey === RESULT_KEY_FROM
+          ? t(LocationSearchTexts.header.title.from)
+          : t(LocationSearchTexts.header.title.to),
       label:
         resultKey === RESULT_KEY_FROM ? t(SharedTexts.from) : t(SharedTexts.to),
       initialLocation,
@@ -220,7 +228,6 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
       headerProps={{
         title: t(DashboardTexts.header.title),
         globalMessageContext: GlobalMessageContextEnum.appAssistant,
-        color: theme.color.background.neutral[1],
       }}
       headerContent={(focusRef) => (
         <ScreenHeading
@@ -231,6 +238,7 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
       )}
     >
       <ScrollView
+        style={fullWidthScrollStyles.scrollView}
         contentContainerStyle={style.scrollView}
         testID="dashboardScrollView"
       >
@@ -277,7 +285,11 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
 
           <FavoriteChips
             key="favoriteChips"
-            style={style.favoriteChips}
+            style={[
+              style.favoriteChips,
+              fullWidthScrollStyles.scrollViewContent,
+            ]}
+            scrollViewStyle={fullWidthScrollStyles.scrollView}
             chipTypes={['favorites', 'edit-favorites']}
             onSelectLocation={fillNextAvailableLocation}
             chipActionHint={
@@ -375,8 +387,9 @@ function useUpdatedLocation(
 
       switch (searchedLocation.resultType) {
         case 'search':
-        case 'geolocation':
           return updater(searchedLocation);
+        case 'geolocation':
+          return updater(currentLocation ?? searchedLocation);
         case 'journey': {
           const toSearch = (i: number): Location => ({
             ...searchedLocation.journeyData[i],
@@ -430,9 +443,11 @@ function translateLocation(location: Location | undefined): string {
   return `${location.id}--${location.name}--${location.locality}`;
 }
 
-const useStyle = StyleSheet.createThemeHook((theme) => ({
+const useStyle = StyleSheet.createThemeHook((theme, {left, right}) => ({
   scrollView: {
     paddingBottom: theme.spacing.medium,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
     backgroundColor: 'transparent',
   },
   backdrop: {

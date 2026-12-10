@@ -5,14 +5,12 @@ import {
   TransportMode,
   TransportSubmode,
 } from '@atb/api/types/generated/journey_planner_v3_types';
-import {Map} from '@atb/assets/svg/mono-icons/map';
 import {ExpandLess, ExpandMore} from '@atb/assets/svg/mono-icons/navigation';
 import {Button} from '@atb/components/button';
 import {MessageInfoBox} from '@atb/components/message-info-box';
 import {ScreenReaderAnnouncement} from '@atb/components/screen-reader-announcement';
 import {FullScreenView} from '@atb/components/screen-view';
 import {AccessibleText, ThemeText} from '@atb/components/text';
-import {ThemeIcon} from '@atb/components/theme-icon';
 import {CancelledDepartureMessage} from './components/CancelledDepartureMessage';
 import {SituationMessageBox} from '@atb/modules/situations';
 import {useGetServiceJourneyVehiclesQuery} from './use-get-service-journey-vehicles';
@@ -25,7 +23,10 @@ import {
   TripDetailsTexts,
   useTranslation,
 } from '@atb/translations';
-import {TravelDetailsMapScreenParams} from '@atb/screen-components/travel-details-map-screen';
+import {
+  CompactTravelDetailsMap,
+  TravelDetailsMapScreenParams,
+} from '@atb/screen-components/travel-details-map-screen';
 import {animateNextChange} from '@atb/utils/animation';
 import {
   formatToVerboseFullDate,
@@ -56,7 +57,6 @@ import {GlobalMessageContextEnum} from '@atb/modules/global-messages';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {useFirestoreConfigurationContext} from '@atb/modules/configuration';
 import {canSellTicketsForSubMode} from '@atb/modules/operator-config';
-import {NativeTouchable} from '@atb/components/native-touchable';
 import {
   formatDestinationDisplay,
   getStopIdsFromEstimatedCalls,
@@ -123,7 +123,6 @@ export const DepartureDetailsScreenComponent = ({
   const {modesWeSellTicketsFor} = useFirestoreConfigurationContext();
 
   const activeItem = items[activeItemIndexState];
-  const hasMultipleItems = items.length > 1;
 
   const styles = useStopsStyle();
   const {t, language} = useTranslation();
@@ -194,7 +193,7 @@ export const DepartureDetailsScreenComponent = ({
   const shouldShowTravelAid =
     travelAidPreferenceEnabled &&
     isTravelAidEnabled &&
-    !activeItem.isTripCancelled;
+    !focusedEstimatedCall?.cancellation;
 
   const shouldShowLive = getShouldShowLiveVehicle(estimatedCallsWithMetadata);
 
@@ -242,7 +241,6 @@ export const DepartureDetailsScreenComponent = ({
     estimatedCallsWithMetadata.length > 0 &&
     !isJourneyFinished;
   const shouldShowFavoriteButton = !!fromCall && !!serviceJourney?.line;
-  const shouldShowButtonsRow = shouldShowMapButton || shouldShowFavoriteButton;
 
   const a11yLabel =
     fromCall && publicCode
@@ -344,6 +342,20 @@ export const DepartureDetailsScreenComponent = ({
                 />
               )}
             </View>
+            {shouldShowMapButton && (
+              <View style={styles.compactMap}>
+                <CompactTravelDetailsMap
+                  serviceJourneyPolylines={serviceJourneyPolyline.mapLegs}
+                  isLive={!!vehiclePosition}
+                  buttonText={t(
+                    vehiclePosition
+                      ? DepartureDetailsTexts.live(t(translatedModeName))
+                      : DepartureDetailsTexts.map,
+                  )}
+                  onExpand={handleMapButtonPress}
+                />
+              </View>
+            )}
             {shouldShowTravelAid && (
               <Button
                 surfaceColor="accent"
@@ -354,34 +366,15 @@ export const DepartureDetailsScreenComponent = ({
                 testID="journeyAidButton"
               />
             )}
-            {shouldShowButtonsRow && (
+            {shouldShowFavoriteButton && (
               <View style={styles.actionButtons}>
-                {shouldShowFavoriteButton && (
-                  <FavoriteButton
-                    fromCall={fromCall}
-                    line={serviceJourney.line}
-                  />
-                )}
-                {shouldShowMapButton && (
-                  <View style={{flex: 1}}>
-                    <Button
-                      surfaceColor="accent"
-                      mode="secondary"
-                      type="small"
-                      expanded={true}
-                      leftIcon={{svg: Map}}
-                      text={t(
-                        vehiclePosition
-                          ? DepartureDetailsTexts.live(t(translatedModeName))
-                          : DepartureDetailsTexts.map,
-                      )}
-                      onPress={handleMapButtonPress}
-                    />
-                  </View>
-                )}
+                <FavoriteButton
+                  fromCall={fromCall}
+                  line={serviceJourney.line}
+                />
               </View>
             )}
-            {realtimeText && !activeItem.isTripCancelled && (
+            {realtimeText && !focusedEstimatedCall?.cancellation && (
               <View style={styles.headerSubSection}>
                 <LastPassedStop realtimeText={realtimeText} />
               </View>
@@ -407,9 +400,9 @@ export const DepartureDetailsScreenComponent = ({
                 page={activeItemIndexState + 1}
                 totalPages={items.length}
                 onNavigate={onPaginationPress}
-                showPagination={hasMultipleItems}
-                currentDate={activeItem?.date}
-                isTripCancelled={activeItem?.isTripCancelled}
+                showPagination={items.length > 1}
+                currentDate={focusedEstimatedCall?.aimedDepartureTime}
+                isTripCancelled={focusedEstimatedCall?.cancellation}
               />
             ) : (
               <MessageInfoBox
@@ -417,11 +410,18 @@ export const DepartureDetailsScreenComponent = ({
                 message={t(DepartureDetailsTexts.messages.noActiveItem)}
               />
             )
-          ) : !isWithinSameDate(new Date(), activeItem.date) ? (
+          ) : focusedEstimatedCall &&
+            !isWithinSameDate(
+              new Date(),
+              focusedEstimatedCall.aimedDepartureTime,
+            ) ? (
             <>
               <View style={styles.date}>
                 <ThemeText typography="body__m" type="secondary">
-                  {formatToVerboseFullDate(activeItem.date, language)}
+                  {formatToVerboseFullDate(
+                    focusedEstimatedCall.aimedDepartureTime,
+                    language,
+                  )}
                 </ThemeText>
               </View>
               <Divider style={styles.border} />
@@ -439,7 +439,7 @@ export const DepartureDetailsScreenComponent = ({
             />
           )}
 
-          {activeItem?.isTripCancelled && <CancelledDepartureMessage />}
+          {focusedEstimatedCall?.cancellation && <CancelledDepartureMessage />}
 
           {situations.map((situation) => (
             <SituationMessageBox
@@ -559,11 +559,16 @@ function EstimatedCallRows({
     : calls;
 
   const collapseButton = showCollapsable ? (
-    <CollapseButtonRow
-      collapsed={collapsed}
-      setCollapsed={collapsePress}
-      label={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
+    <Button
       testID="intermediateStops"
+      surfaceColor="accent"
+      type="small"
+      expanded={false}
+      mode="secondary"
+      onPress={() => collapsePress(!collapsed)}
+      text={t(DepartureDetailsTexts.collapse.label(passedCalls.length - 1))}
+      rightIcon={{svg: collapsed ? ExpandMore : ExpandLess}}
+      accessibilityState={{expanded: !collapsed}}
     />
   ) : null;
 
@@ -771,8 +776,7 @@ function EstimatedCallRow({
             <BookingOptions bookingArrangements={call.bookingArrangements} />
           </TripRow>
         )}
-
-      {collapseButton}
+      {collapseButton && <TripRow accessible={false}>{collapseButton}</TripRow>}
     </View>
   );
 
@@ -782,49 +786,6 @@ function EstimatedCallRow({
 
     onPressQuay(stopPlace, quay.id);
   }
-}
-
-type CollapseButtonRowProps = {
-  label: string;
-  collapsed: boolean;
-  setCollapsed(collapsed: boolean): void;
-  testID?: string;
-};
-
-function CollapseButtonRow({
-  label,
-  collapsed,
-  setCollapsed,
-  testID,
-}: CollapseButtonRowProps) {
-  const styles = useCollapseButtonStyle();
-  const text = (
-    <ThemeText type="secondary" style={styles.text}>
-      {label}
-    </ThemeText>
-  );
-  const child = collapsed ? (
-    <>
-      {text}
-      <ThemeIcon svg={ExpandMore} />
-    </>
-  ) : (
-    <>
-      {text}
-      <ThemeIcon svg={ExpandLess} />
-    </>
-  );
-  return (
-    <NativeTouchable
-      variant="block"
-      accessibilityRole="button"
-      onPress={() => setCollapsed(!collapsed)}
-      testID={testID}
-      style={styles.container}
-    >
-      {child}
-    </NativeTouchable>
-  );
 }
 
 const FavoriteButton = ({
@@ -964,19 +925,6 @@ function addMetadataToEstimatedCalls(
   );
 }
 
-const useCollapseButtonStyle = StyleSheet.createThemeHook((theme) => ({
-  container: {
-    flexDirection: 'row',
-    paddingBottom: theme.spacing.medium,
-    marginLeft:
-      theme.tripLegDetail.labelWidth +
-      theme.tripLegDetail.decorationContainerWidth,
-  },
-  text: {
-    marginRight: theme.spacing.xSmall,
-  },
-}));
-
 const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
   container: {
     flex: 1,
@@ -1031,6 +979,9 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
   travelAidButton: {
     marginTop: theme.spacing.medium,
   },
+  compactMap: {
+    marginTop: theme.spacing.medium,
+  },
   place: {
     marginBottom: -theme.tripLegDetail.decorationLineWidth,
   },
@@ -1041,7 +992,9 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
     minHeight: 60,
   },
   estimatedCallRows: {
-    backgroundColor: theme.color.background.neutral[1].background,
+    backgroundColor: theme.color.surface.neutral.strong.background,
+    borderRadius: theme.border.radius.regular,
+    paddingBottom: theme.spacing.large,
     marginBottom: theme.spacing.xLarge,
   },
   spinner: {
@@ -1053,6 +1006,7 @@ const useStopsStyle = StyleSheet.createThemeHook((theme) => ({
   },
   scrollView__content: {
     padding: theme.spacing.medium,
+    paddingTop: 0,
     paddingBottom: theme.spacing.large,
   },
   boardingInfo: {

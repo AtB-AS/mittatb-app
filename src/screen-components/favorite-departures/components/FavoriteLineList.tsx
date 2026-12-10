@@ -6,7 +6,9 @@ import {
   NativeSyntheticEvent,
   SectionList,
   SectionListData,
+  StyleProp,
   View,
+  ViewStyle,
 } from 'react-native';
 import {useDepartures} from '@atb/screen-components/place-screen';
 import {
@@ -42,6 +44,7 @@ type Props = {
   onNavigateToQuay: (quay: Quay) => void;
   onComplete: () => void;
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 };
 
 export const FavoriteLineList = ({
@@ -53,6 +56,7 @@ export const FavoriteLineList = ({
   onNavigateToQuay,
   onComplete,
   onScroll,
+  contentContainerStyle,
 }: Props) => {
   const stopPlaceAndQuays: StopPlaceAndQuay[] = useMemo(
     () =>
@@ -97,6 +101,7 @@ export const FavoriteLineList = ({
       testID={testID}
       onScroll={onScroll}
       scrollEventThrottle={16}
+      contentContainerStyle={contentContainerStyle}
       keyExtractor={(item) => item.quay.id}
       renderItem={({item, index}) => (
         <QuayLineSection

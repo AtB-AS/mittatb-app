@@ -7,7 +7,9 @@ import {
   RefreshControl,
   SectionList,
   SectionListData,
+  StyleProp,
   View,
+  ViewStyle,
 } from 'react-native';
 import {QuaySection} from './QuaySection';
 import {FavoriteToggle} from './FavoriteToggle';
@@ -36,7 +38,6 @@ type Props = {
   navigateToDetails?: (
     serviceJourneyId: string,
     serviceDate: string,
-    date: string | undefined,
     fromStopPosition: number,
   ) => void;
   searchTime: DepartureSearchTime;
@@ -46,6 +47,7 @@ type Props = {
   testID?: string;
   mode: StopPlacesMode;
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 } & (
   | {
       mode: 'Map';
@@ -73,6 +75,7 @@ export const StopPlacesView = (props: Props) => {
     testID,
     mode,
     onScroll,
+    contentContainerStyle,
   } = props;
 
   const styles = useStyles();
@@ -142,6 +145,7 @@ export const StopPlacesView = (props: Props) => {
     <SectionList
       onScroll={onScroll}
       scrollEventThrottle={16}
+      contentContainerStyle={contentContainerStyle}
       ListHeaderComponent={
         <>
           {departuresIsError && (
@@ -168,6 +172,7 @@ export const StopPlacesView = (props: Props) => {
                 <DateSelection
                   searchTime={searchTime}
                   setSearchTime={setSearchTime}
+                  allowEarlierToday
                 />
               )}
             </View>
@@ -190,6 +195,7 @@ export const StopPlacesView = (props: Props) => {
           testID={'quay' + index}
           showOnlyFavorites={showOnlyFavorites}
           searchDate={searchStartTime}
+          showDepartedDepartures={!!searchStartTime}
           mode={mode}
         />
       )}

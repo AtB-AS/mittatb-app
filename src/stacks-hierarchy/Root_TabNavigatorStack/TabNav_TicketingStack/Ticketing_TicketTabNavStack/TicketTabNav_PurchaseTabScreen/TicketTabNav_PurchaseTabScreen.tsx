@@ -226,9 +226,11 @@ export const TicketTabNav_PurchaseTabScreen = ({navigation}: Props) => {
   ) : null;
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     paddingBottom: theme.spacing.medium,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   heading: {
     margin: theme.spacing.medium,
@@ -237,7 +239,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
   accountWrongMessage: {
     marginTop: theme.spacing.medium,
-    marginHorizontal: theme.spacing.medium,
+    marginLeft: left,
+    marginRight: right,
   },
   transferCode: {
     padding: theme.spacing.medium,

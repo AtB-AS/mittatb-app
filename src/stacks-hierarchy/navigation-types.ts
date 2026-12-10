@@ -37,6 +37,7 @@ export type Root_PurchaseFareZonesSearchByMapScreenParams = {
 
 export type Root_LocationSearchByMapScreenParams = {
   resultKey: string;
+  title: string;
   initialLocation?: Location;
 };
 
@@ -58,6 +59,7 @@ type Root_RefundConfirmationScreenParams = {
 type TicketInformationScreenParams = {
   preassignedFareProductId: string | undefined;
   userProfilesWithCountAndOffer?: UserProfileWithCountAndOffer[];
+  userProfileId?: string;
 };
 
 export type Root_LoginOptionsScreenParams = {

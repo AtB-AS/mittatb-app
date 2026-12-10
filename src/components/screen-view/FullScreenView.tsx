@@ -31,7 +31,6 @@ type Props = {
    * always visible instead.
    */
   titleAlwaysVisible?: boolean;
-  handleScroll?: (scrollPercentage: number) => void;
   children?: React.ReactNode;
   footer?: React.ReactNode;
   refreshControlProps?: RefreshControlProps;
@@ -47,16 +46,16 @@ type Props = {
   focusRef: Ref<any> | undefined;
 };
 
-type PropsWithHeaderContent = Props & Required<Pick<Props, 'headerContent'>>;
-
 export function FullScreenView(props: Props) {
-  const {top, bottom} = useSafeAreaInsets();
+  const styles = useStyles();
+  const {bottom} = useSafeAreaInsets();
   const {theme} = useThemeContext();
-  const themeColor =
-    props.headerProps.color ?? theme.color.background.neutral[1];
-  const backgroundColor = themeColor.background;
+  const backgroundColor = (
+    props.contentColor ?? theme.color.background.neutral[1]
+  ).background;
 
   const {isScreenReaderEnabled} = useAccessibilityContext();
+  const {onLayout, height: headerContentHeight} = useLayout();
 
   const titleShouldAnimate =
     props.titleAlwaysVisible || isScreenReaderEnabled
@@ -65,12 +64,14 @@ export function FullScreenView(props: Props) {
   const [opacity, setOpacity] = useState(titleShouldAnimate ? 0 : 1);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const handleScroll = (scrollPercentage: number) => {
-    if (!titleShouldAnimate) return;
-    if (scrollPercentage < 50) {
+  const handleScroll = (offsetY: number) => {
+    setIsScrolled(offsetY > 0);
+    if (!titleShouldAnimate || headerContentHeight <= 0) return;
+    const scrolledFraction = offsetY / headerContentHeight;
+    if (scrolledFraction < 0.5) {
       setOpacity(0);
     } else {
-      setOpacity(((scrollPercentage - 50) * 2) / 100);
+      setOpacity(Math.min((scrolledFraction - 0.5) * 2, 1));
     }
   };
 
@@ -79,38 +80,42 @@ export function FullScreenView(props: Props) {
   const hasTabBar = useContext(BottomTabBarHeightContext) !== undefined;
   const bottomInset = props.footer || hasTabBar ? 0 : bottom;
 
-  const showBorder = isScrolled;
-
-  const contentComponent = hasHeaderContent(props) ? (
-    <ChildrenWithHeaderContent
-      {...props}
-      handleScroll={handleScroll}
-      headerColor={backgroundColor}
-      contentColor={props.contentColor}
-      onScrolledChange={setIsScrolled}
-      bottomInset={bottomInset}
-    />
-  ) : (
-    <ChildrenInNormalScrollView
-      {...props}
-      contentColor={props.contentColor}
-      onScrolledChange={setIsScrolled}
-      bottomInset={bottomInset}
-    />
+  const contentComponent = (
+    <ScrollView
+      scrollEventThrottle={16}
+      refreshControl={
+        props.refreshControlProps ? (
+          <RefreshControl {...props.refreshControlProps} />
+        ) : undefined
+      }
+      onScroll={(event) => handleScroll(event.nativeEvent.contentOffset.y)}
+      contentContainerStyle={[styles.content, {paddingBottom: bottomInset}]}
+      style={{
+        backgroundColor: props.headerContent
+          ? backgroundColor
+          : props.contentColor?.background,
+      }}
+    >
+      {props.headerContent && (
+        <View onLayout={onLayout} style={styles.headerContent}>
+          {props.headerContent(
+            !props.titleAlwaysVisible ? props.focusRef : undefined,
+          )}
+        </View>
+      )}
+      {props.children}
+    </ScrollView>
   );
 
   return (
     <>
       <View
-        style={{
-          backgroundColor,
-          paddingTop: top,
-        }}
+        style={{backgroundColor}}
         testID={props.testID ? `${props.testID}` : ''}
       >
         <ScreenHeader
           {...props.headerProps}
-          showBorder={showBorder}
+          showBorder={isScrolled}
           textOpacity={opacity}
           focusRef={isScreenReaderEnabled ? props.focusRef : undefined}
         />
@@ -135,119 +140,13 @@ export function FullScreenView(props: Props) {
   );
 }
 
-const hasHeaderContent = (props: Props): props is PropsWithHeaderContent =>
-  !!props.headerContent;
-
-const ChildrenWithHeaderContent = ({
-  headerContent,
-  refreshControlProps,
-  children,
-  headerColor,
-  contentColor,
-  handleScroll,
-  titleAlwaysVisible,
-  focusRef,
-  onScrolledChange,
-  bottomInset,
-}: PropsWithHeaderContent & {
-  headerColor: string;
-  contentColor?: ContrastColor;
-  handleScroll: (scrollPercentage: number) => void;
-  onScrolledChange: (isScrolled: boolean) => void;
-  bottomInset: number;
-}) => {
-  const styles = useStyles();
-  const {onLayout, height: headerHeight} = useLayout();
-  const headerHeightRef = React.useRef(headerHeight);
-  const isScrolledRef = React.useRef(false);
-
-  React.useEffect(() => {
-    headerHeightRef.current = headerHeight;
-  }, [headerHeight]);
-
-  const childrenBackgroundColor = contentColor?.background;
-
-  return (
-    <View style={{flex: 1, backgroundColor: headerColor}}>
-      <ScrollView
-        scrollEventThrottle={16}
-        refreshControl={
-          refreshControlProps ? (
-            <RefreshControl {...refreshControlProps} />
-          ) : undefined
-        }
-        onScroll={(event) => {
-          const offsetY = event.nativeEvent.contentOffset.y;
-          const scrolled = offsetY > 0;
-          if (scrolled !== isScrolledRef.current) {
-            isScrolledRef.current = scrolled;
-            onScrolledChange(scrolled);
-          }
-          if (headerHeightRef.current > 0) {
-            handleScroll((offsetY / headerHeightRef.current) * 100);
-          }
-        }}
-        contentContainerStyle={{flexGrow: 1, paddingBottom: bottomInset}}
-      >
-        <View onLayout={onLayout} style={{backgroundColor: headerColor}}>
-          <View style={styles.childrenContainer}>
-            {headerContent(!titleAlwaysVisible ? focusRef : undefined)}
-          </View>
-        </View>
-        {childrenBackgroundColor ? (
-          <View style={{flex: 1, backgroundColor: childrenBackgroundColor}}>
-            {children}
-          </View>
-        ) : (
-          children
-        )}
-      </ScrollView>
-    </View>
-  );
-};
-
-const ChildrenInNormalScrollView = ({
-  refreshControlProps,
-  children,
-  contentColor,
-  onScrolledChange,
-  bottomInset,
-}: Props & {
-  contentColor?: ContrastColor;
-  onScrolledChange: (isScrolled: boolean) => void;
-  bottomInset: number;
-}) => {
-  const backgroundColor = contentColor?.background;
-  const isScrolledRef = React.useRef(false);
-
-  return (
-    <ScrollView
-      scrollEventThrottle={16}
-      refreshControl={
-        refreshControlProps ? (
-          <RefreshControl {...refreshControlProps} />
-        ) : undefined
-      }
-      onScroll={(event) => {
-        const scrolled = event.nativeEvent.contentOffset.y > 0;
-        if (scrolled !== isScrolledRef.current) {
-          isScrolledRef.current = scrolled;
-          onScrolledChange(scrolled);
-        }
-      }}
-      contentContainerStyle={{flexGrow: 1, paddingBottom: bottomInset}}
-      style={{backgroundColor}}
-    >
-      {children}
-    </ScrollView>
-  );
-};
-
-const useStyles = StyleSheet.createThemeHook((theme) => ({
-  headerContainer: {
-    paddingHorizontal: theme.spacing.medium,
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
+  content: {
+    flexGrow: 1,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
-  childrenContainer: {
+  headerContent: {
     paddingBottom: theme.spacing.medium,
   },
 }));
