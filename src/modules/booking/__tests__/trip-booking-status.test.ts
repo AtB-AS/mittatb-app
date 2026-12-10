@@ -2,6 +2,7 @@ import type {Leg} from '@atb/api/types/trips';
 import type {OfferFromLegsResponse} from '@atb/api/types/sales';
 import {
   hasCancelledLeg,
+  hasDeparted,
   mapOfferErrorToTripBookingStatus,
   mapOffersToTripBookingStatus,
 } from '../utils';
@@ -24,6 +25,28 @@ describe('hasCancelledLeg', () => {
 
   it('returns false for no legs', () => {
     expect(hasCancelledLeg([])).toBe(false);
+  });
+});
+
+describe('hasDeparted', () => {
+  const now = new Date('2026-12-10T12:00:00Z').getTime();
+  const legAt = (expectedStartTime: string) => ({expectedStartTime}) as Leg;
+
+  it('returns false when the first leg has not departed', () => {
+    expect(hasDeparted([legAt('2026-12-10T12:05:00Z')], now)).toBe(false);
+  });
+
+  it('returns true when the first leg has departed', () => {
+    expect(
+      hasDeparted(
+        [legAt('2026-12-10T11:55:00Z'), legAt('2026-12-10T12:30:00Z')],
+        now,
+      ),
+    ).toBe(true);
+  });
+
+  it('returns false for no legs', () => {
+    expect(hasDeparted([], now)).toBe(false);
   });
 });
 

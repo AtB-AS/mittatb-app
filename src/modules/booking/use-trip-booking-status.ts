@@ -9,11 +9,13 @@ import {
 import type {TripBookingStatus} from './types';
 import {
   hasCancelledLeg,
+  hasDeparted,
   mapToOfferSearchLegs,
   mapOfferErrorToTripBookingStatus,
   mapOffersToTripBookingStatus,
 } from './utils';
 import {ONE_SECOND_MS} from '@atb/utils/durations';
+import {useTimeContext} from '@atb/modules/time';
 
 // Don't keep the buy button loading for too long. A timeout gives the
 // unknown status, so the user can still go on to the purchase flow.
@@ -27,7 +29,10 @@ const OFFER_SEARCH_TIMEOUT_MS = 10 * ONE_SECOND_MS;
  * screen skips the trip selection, the user don't get the booking status
  * if we don't show them on the trip detail screen.
  *
- * The status is undefined when the selection has no preselected legs.
+ * The status is undefined when the selection has no preselected legs, or the
+ * trip has departed. The offer search can't tell a sale that has ended from
+ * one that hasn't opened yet, so a departed trip would wrongly show as not
+ * opened yet.
  */
 export function useTripBookingStatus(
   selection: PurchaseSelectionType | undefined,
@@ -41,7 +46,9 @@ export function useTripBookingStatus(
     preferences: {debugTripBookingStatus},
   } = usePreferencesContext();
 
-  const legs = selection?.legs ?? [];
+  const {serverNow} = useTimeContext();
+  const selectionLegs = selection?.legs ?? [];
+  const legs = hasDeparted(selectionLegs, serverNow) ? [] : selectionLegs;
   const isCancelled = hasCancelledLeg(legs);
   const travellers =
     selection?.userProfilesWithCount

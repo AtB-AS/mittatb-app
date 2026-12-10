@@ -48,6 +48,12 @@ export function hasCancelledLeg(legs: Leg[]): boolean {
   return legs.some((leg) => !!leg.fromEstimatedCall?.cancellation);
 }
 
+export function hasDeparted(legs: Leg[], now: number): boolean {
+  const firstLeg = legs[0];
+  if (!firstLeg) return false;
+  return new Date(firstLeg.expectedStartTime).getTime() <= now;
+}
+
 /**
  * Maps the offers from an offer search on a trip's legs to a booking status,
  * following the same rules as the booking availability in the BFF.
