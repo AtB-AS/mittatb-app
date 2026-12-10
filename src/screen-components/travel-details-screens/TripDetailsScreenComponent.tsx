@@ -114,7 +114,11 @@ export const TripDetailsScreenComponent = ({
 
   const purchaseSelection = usePurchaseSelectionFromTrip(updatedTripPattern);
   // Only set for trips with preselected legs (express boat booking trips)
-  const bookingStatus = useTripBookingStatus(purchaseSelection);
+  const {
+    status: bookingStatus,
+    refetch: refetchBookingStatus,
+    isFetching: isFetchingBookingStatus,
+  } = useTripBookingStatus(purchaseSelection);
   // Cancelled departures get no purchase footer for now, how to display
   // them is handled separately
   const isCancelled = bookingStatus?.type === 'cancelled';
@@ -127,8 +131,11 @@ export const TripDetailsScreenComponent = ({
   const headerTitle = `${formatToClock(updatedTripPattern.expectedStartTime, language, 'floor')} - ${formatToClock(updatedTripPattern.expectedEndTime, language, 'ceil')}`;
 
   const refreshControlProps = useManualRefreshControlProps({
-    refreshing: isFetching,
-    onRefresh: refetch,
+    refreshing: isFetching || isFetchingBookingStatus,
+    onRefresh: () => {
+      refetch();
+      refetchBookingStatus();
+    },
   });
 
   return (

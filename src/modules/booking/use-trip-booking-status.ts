@@ -27,11 +27,15 @@ const OFFER_SEARCH_TIMEOUT_MS = 10 * ONE_SECOND_MS;
  * screen skips the trip selection, the user don't get the booking status
  * if we don't show them on the trip detail screen.
  *
- * Returns undefined when the selection has no preselected legs.
+ * The status is undefined when the selection has no preselected legs.
  */
 export function useTripBookingStatus(
   selection: PurchaseSelectionType | undefined,
-): TripBookingStatus | undefined {
+): {
+  status: TripBookingStatus | undefined;
+  refetch: () => void;
+  isFetching: boolean;
+} {
   const productAlternatives = useProductAlternatives(selection);
   const {
     preferences: {debugTripBookingStatus},
@@ -51,7 +55,13 @@ export function useTripBookingStatus(
   const offerSearchLegs = mapToOfferSearchLegs(legs);
   const productIds = productAlternatives.map((p) => p.id);
 
-  const {data, error, isLoading} = useQuery({
+  const isEnabled =
+    !!legs.length &&
+    !isCancelled &&
+    travellerCount > 0 &&
+    !debugTripBookingStatus;
+
+  const {data, error, isLoading, isFetching, refetch} = useQuery({
     queryKey: ['tripBookingStatus', offerSearchLegs, travellers, productIds],
     queryFn: () =>
       searchTripPatternOffers(
@@ -64,26 +74,33 @@ export function useTripBookingStatus(
         },
         {timeout: OFFER_SEARCH_TIMEOUT_MS},
       ),
-    enabled:
-      !!legs.length &&
-      !isCancelled &&
-      travellerCount > 0 &&
-      !debugTripBookingStatus,
+    enabled: isEnabled,
     // Sold out and closed come back as errors, so retrying doesn't help. On
     // other errors the purchase flow handles it.
     retry: false,
   });
 
-  if (!legs.length) return undefined;
-  if (debugTripBookingStatus) {
-    return mapDebugTripBookingStatus(debugTripBookingStatus);
-  }
-  if (isCancelled) return {type: 'cancelled'};
-  if (!travellerCount) return {type: 'unknown'};
-  if (isLoading) return {type: 'loading'};
-  if (error) return mapOfferErrorToTripBookingStatus(error);
-  if (data) return mapOffersToTripBookingStatus(data.offers, travellerCount);
-  return {type: 'unknown'};
+  const getStatus = (): TripBookingStatus | undefined => {
+    if (!legs.length) return undefined;
+    if (debugTripBookingStatus) {
+      return mapDebugTripBookingStatus(debugTripBookingStatus);
+    }
+    if (isCancelled) return {type: 'cancelled'};
+    if (!travellerCount) return {type: 'unknown'};
+    if (isLoading) return {type: 'loading'};
+    if (error) return mapOfferErrorToTripBookingStatus(error);
+    if (data) return mapOffersToTripBookingStatus(data.offers, travellerCount);
+    return {type: 'unknown'};
+  };
+
+  return {
+    status: getStatus(),
+    // refetch ignores `enabled`, so only refetch when the search should run
+    refetch: () => {
+      if (isEnabled) refetch();
+    },
+    isFetching: isEnabled && isFetching,
+  };
 }
 
 const DEBUG_FEW_SEATS = 3;
