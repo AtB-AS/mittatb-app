@@ -13,6 +13,11 @@ import {
   mapOfferErrorToTripBookingStatus,
   mapOffersToTripBookingStatus,
 } from './utils';
+import {ONE_SECOND_MS} from '@atb/utils/durations';
+
+// Don't keep the buy button loading for too long. A timeout gives the
+// unknown status, so the user can still go on to the purchase flow.
+const OFFER_SEARCH_TIMEOUT_MS = 10 * ONE_SECOND_MS;
 
 /**
  * Gets the booking status of the trip in a purchase selection with
@@ -20,7 +25,7 @@ import {
  * by searching for offers on exactly those legs. This is the same search the
  * purchase overview does next. This is because purchasing from trip detail
  * screen skips the trip selection, the user don't get the booking status
- * if we don't show them on the trip detail screen.  
+ * if we don't show them on the trip detail screen.
  *
  * Returns undefined when the selection has no preselected legs.
  */
@@ -49,13 +54,16 @@ export function useTripBookingStatus(
   const {data, error, isLoading} = useQuery({
     queryKey: ['tripBookingStatus', offerSearchLegs, travellers, productIds],
     queryFn: () =>
-      searchTripPatternOffers({
-        isOnBehalfOf: false,
-        travellers,
-        products: productIds,
-        supplementProducts: [],
-        legs: offerSearchLegs,
-      }),
+      searchTripPatternOffers(
+        {
+          isOnBehalfOf: false,
+          travellers,
+          products: productIds,
+          supplementProducts: [],
+          legs: offerSearchLegs,
+        },
+        {timeout: OFFER_SEARCH_TIMEOUT_MS},
+      ),
     enabled:
       !!legs.length &&
       !isCancelled &&
