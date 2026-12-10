@@ -63,6 +63,33 @@ export function getMapBounds(
   };
 }
 
+/**
+ * Gets the first and last position of a line, which is where the route dots
+ * are drawn.
+ */
+export function getFirstAndLastPosition(line: MapLine): [Position, Position] {
+  const coordinates = line.geometry.coordinates;
+  const {0: first, [coordinates.length - 1]: last} = coordinates;
+  return [first, last];
+}
+
+/**
+ * Gets the route dot positions at the start of the first non-faded line and
+ * the end of the last non-faded line.
+ */
+export function getRouteStartAndEnd(features: MapLine[]): {
+  start?: Position;
+  end?: Position;
+} {
+  const nonFadedFeatures = features.filter((f) => !f.faded);
+  const firstLine = nonFadedFeatures[0];
+  const lastLine = nonFadedFeatures[nonFadedFeatures.length - 1];
+  return {
+    start: firstLine ? getFirstAndLastPosition(firstLine)[0] : undefined,
+    end: lastLine ? getFirstAndLastPosition(lastLine)[1] : undefined,
+  };
+}
+
 export function createMapLines(
   serviceJourneyPolylines: ServiceJourneyPolyline[],
 ): MapLine[] {
