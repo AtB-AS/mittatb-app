@@ -33,7 +33,7 @@ const LOCATION_MAX_AGE_MS = 60000;
 
 const config: GeolocationOptions = {
   enableHighAccuracy: true,
-  distanceFilter: 20,
+  distanceFilter: 10,
   maximumAge: LOCATION_MAX_AGE_MS,
 };
 
