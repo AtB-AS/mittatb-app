@@ -12,6 +12,7 @@ export type Root_SupportPhotoScreenProps =
 
 export const Root_SupportPhotoScreen = ({
   navigation,
+  route,
 }: Root_SupportPhotoScreenProps) => {
   const {t} = useTranslation();
   const isFocused = useIsFocused();
@@ -19,16 +20,18 @@ export const Root_SupportPhotoScreen = ({
     (state) => state.setPendingPhoto,
   );
 
+  const isDebug = route.params?.debug ?? false;
+
   const onGoBack = useCallback(() => {
     navigation.goBack();
   }, [navigation]);
 
   const onConfirmImage = useCallback(
     (file: PhotoFile) => {
-      setPendingPhoto(file.path);
+      if (!isDebug) setPendingPhoto(file.path);
       navigation.goBack();
     },
-    [navigation, setPendingPhoto],
+    [navigation, setPendingPhoto, isDebug],
   );
 
   return (
