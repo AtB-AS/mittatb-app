@@ -10,11 +10,14 @@ import {
   getAverageRAMUsage,
   getScore,
 } from '@perf-profiler/reporter';
+import type {TestCaseResult} from '@perf-profiler/types';
 import fs from 'fs';
 // @ts-ignore
-import performanceMeasures from './performance_measures.json';
+import performanceMeasuresJson from './performance_measures.json';
 
-const testedVersion: string = process.env.TESTED_VERSION;
+const performanceMeasures = performanceMeasuresJson as TestCaseResult;
+
+const testedVersion: string = process.env.TESTED_VERSION ?? '';
 
 type cpuProcessItemType = {
   processName: string;
@@ -82,22 +85,22 @@ const getAvgProcessCPU = (processName: string): number => {
 };
 
 const getAvgFPS = (): number => {
-  const fps: number[] = performanceMeasures.iterations.map((iteration) =>
-    getAverageFPSUsage(iteration.measures),
+  const fps: number[] = performanceMeasures.iterations.map(
+    (iteration) => getAverageFPSUsage(iteration.measures) ?? 0,
   );
   return average(fps);
 };
 
 const getAvgRAM = (): number => {
-  const ram: number[] = performanceMeasures.iterations.map((iteration) =>
-    getAverageRAMUsage(iteration.measures),
+  const ram: number[] = performanceMeasures.iterations.map(
+    (iteration) => getAverageRAMUsage(iteration.measures) ?? 0,
   );
   return average(ram);
 };
 
 const testStatus: string = performanceMeasures.status;
 
-const getTestScore = (results: any): number => {
+const getTestScore = (results: TestCaseResult): number => {
   return getScore(averageTestCaseResult(results));
 };
 

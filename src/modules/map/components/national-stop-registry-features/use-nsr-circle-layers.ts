@@ -11,6 +11,7 @@ import {CircleLayerStyleProps} from 'node_modules/@rnmapbox/maps/src/utils/Mapbo
 import {useMemo} from 'react';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {getFilterWhichOnlyShowsVisibleIds} from './get-filter-which-only-shows-visible-ids';
+import {useFontScale} from '@atb/utils/use-font-scale';
 
 export const useNsrCircleLayers = (
   selectedFeaturePropertyId: NsrProps['selectedFeaturePropertyId'],
@@ -18,6 +19,7 @@ export const useNsrCircleLayers = (
 ): SymbolLayerProps[] => {
   const {theme, themeName} = useThemeContext();
   const {mapbox_nsr_source_layer_id} = useRemoteConfigContext();
+  const fontScale = useFontScale();
 
   return useMemo(
     () =>
@@ -39,7 +41,7 @@ export const useNsrCircleLayers = (
         const {minZoomLevel, style} = getLayerPropsDeterminedByZoomLevel({
           reachFullScaleAtZoomLevel,
           selectedFeaturePropertyId,
-          iconFullSize: 11,
+          iconFullSize: 11 * fontScale,
         });
 
         const {iconSize: circleRadius, iconOpacity: circleOpacity} = style;
@@ -66,6 +68,7 @@ export const useNsrCircleLayers = (
         return circleLayerProps;
       }),
     [
+      fontScale,
       mapbox_nsr_source_layer_id,
       selectedFeaturePropertyId,
       theme.color.transport.city.background,

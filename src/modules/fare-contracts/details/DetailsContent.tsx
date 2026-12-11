@@ -17,6 +17,7 @@ import {
   hasShmoOperatorId,
   mapToUserProfilesWithCount,
 } from '../utils';
+import {getSingleUserProfileRef} from '../get-single-user-profile-ref';
 import {useMobileTokenContext} from '@atb/modules/mobile-token';
 import {OrderDetailsSectionItem} from '../sections/OrderDetailsSectionItem';
 import {
@@ -41,7 +42,7 @@ import {MapFilterType} from '@atb/modules/map';
 import {useAuthContext} from '@atb/modules/auth';
 import {CarnetFooter} from '../carnet/CarnetFooter';
 import {
-  MobilityBenefitsActionSectionItem,
+  MobilityBenefitSectionItem,
   useGetOperatorsQuery,
 } from '@atb/modules/mobility';
 import {useOperatorBenefitsForFareProduct} from '@atb/modules/mobility';
@@ -120,6 +121,7 @@ export const DetailsContent: React.FC<Props> = ({
   const {isInspectable, mobileTokenStatus} = useMobileTokenContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProduct?.id,
+    getSingleUserProfileRef(fc.travelRights),
   );
   const {data: operatorsData} = useGetOperatorsQuery();
   const operatorName = getOperatorNameById(
@@ -254,12 +256,14 @@ export const DetailsContent: React.FC<Props> = ({
         </GenericSectionItem>
       )}
 
-      {shouldShowBundlingInfo && (
-        <MobilityBenefitsActionSectionItem
-          benefits={benefits}
-          onNavigateToMap={onNavigateToMap}
-        />
-      )}
+      {shouldShowBundlingInfo &&
+        benefits.map((b) => (
+          <MobilityBenefitSectionItem
+            benefit={b}
+            key={b.operatorId}
+            onNavigateToMap={onNavigateToMap}
+          />
+        ))}
 
       {shouldShowBonusAmountEarned && !!bonusAmountEarned?.amount && (
         <EarnedBonusPointsSectionItem

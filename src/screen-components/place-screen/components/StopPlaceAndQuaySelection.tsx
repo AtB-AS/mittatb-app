@@ -1,5 +1,5 @@
 import {FlatList} from 'react-native-gesture-handler';
-import {ViewStyle} from 'react-native';
+import {StyleProp, ViewStyle} from 'react-native';
 import {FilterChip} from '@atb/components/filter-chip';
 import React from 'react';
 import {StyleSheet} from '@atb/theme';
@@ -16,11 +16,13 @@ const StopPlaceAndQuaySelection = ({
   selectedQuay,
   onPress,
   style,
+  contentContainerStyle,
 }: {
   place: StopPlace;
   selectedQuay?: Quay;
   onPress: (selectedQuayId?: string) => void;
   style?: ViewStyle;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 }) => {
   const styles = useStyles();
   const {t} = useTranslation();
@@ -34,7 +36,10 @@ const StopPlaceAndQuaySelection = ({
       horizontal={!isMissingQuays}
       showsHorizontalScrollIndicator={false}
       keyExtractor={(item) => item.id}
-      contentContainerStyle={styles.quayChipContentContainer}
+      contentContainerStyle={[
+        styles.quayChipContentContainer,
+        contentContainerStyle,
+      ]}
       ListHeaderComponent={
         <>
           {isMissingQuays ? (

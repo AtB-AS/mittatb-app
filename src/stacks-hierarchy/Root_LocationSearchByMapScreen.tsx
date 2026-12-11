@@ -1,6 +1,5 @@
 import {FullScreenHeader} from '@atb/components/screen-header';
 import {StyleSheet} from '@atb/theme';
-import {LocationSearchTexts, useTranslation} from '@atb/translations';
 import React, {useCallback} from 'react';
 import {View} from 'react-native';
 import {ExploreLocationMap} from '@atb/modules/map';
@@ -13,7 +12,7 @@ export type Props = RootStackScreenProps<'Root_LocationSearchByMapScreen'>;
 export const Root_LocationSearchByMapScreen: React.FC<Props> = ({
   navigation,
   route: {
-    params: {resultKey, initialLocation},
+    params: {resultKey, title, initialLocation},
   },
 }) => {
   const {setPendingResult} = usePendingLocationSearchStore();
@@ -27,11 +26,10 @@ export const Root_LocationSearchByMapScreen: React.FC<Props> = ({
   );
 
   const styles = useMapStyles();
-  const {t} = useTranslation();
   return (
     <View style={styles.container}>
       <FullScreenHeader
-        title={t(LocationSearchTexts.mapSelection.header.title)}
+        title={title}
         leftButton={{type: 'back'}}
         showBorder={false}
       />

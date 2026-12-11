@@ -15,10 +15,14 @@ import {
   PropulsionType,
 } from '@atb/api/types/generated/mobility-types_v2';
 import {AnyMode, AnySubMode} from '@atb/components/icon-box';
-import {dictionary, Language, TranslateFunction} from '@atb/translations';
+import {
+  dictionary,
+  getTextForLanguage,
+  Language,
+  TranslateFunction,
+} from '@atb/translations';
 import {MobilityTexts} from '@atb/translations/screens/subscreens/MobilityTexts';
 import {ShmoHelpTexts} from '@atb/translations/screens/ShmoHelp';
-import {enumFromString} from '@atb/utils/enum-from-string';
 import {capitalizeFirstLetter} from '@atb/utils/text';
 import {MobilityOperatorType} from '@atb-as/config-specs/lib/mobility';
 import {PriceAdjustmentEnum} from '@atb-as/config-specs/lib/mobility';
@@ -42,7 +46,6 @@ import {
   StationFeatureSchema,
   StationsClusteredFeature,
   StationsClusteredFeatureSchema,
-  StationVehicleTypeAvailability,
   VehicleFeature,
   VehicleFeatureSchema,
   VehiclesClusteredFeature,
@@ -150,20 +153,17 @@ export const isActiveTripBooking = (
   booking?.state === ShmoBookingState.PAUSED ||
   booking?.state === ShmoBookingState.FINISHING;
 
+/** Treats regular and cargo bicycles as the same kind of vehicle. */
+export const isBicycleFormFactor = (
+  formFactor: FormFactor | undefined | null,
+): boolean =>
+  formFactor === FormFactor.Bicycle || formFactor === FormFactor.CargoBicycle;
+
 export const isActiveBikeTripBooking = (
   booking: ShmoBooking | null | undefined,
 ): boolean =>
   isActiveTripBooking(booking) &&
   booking?.asset.formFactor === FormFactor.Bicycle;
-
-export const getAvailableVehicles = (
-  types: StationVehicleTypeAvailability[] | undefined,
-  formFactor: FormFactor,
-) =>
-  types
-    ?.filter((type) => type.vehicleType.formFactor === formFactor)
-    .map((type) => type.count)
-    .reduce((sum, count) => sum + count, 0) ?? 0;
 
 /**
  * Determines if vehicles need to be reloaded, by checking if the
@@ -328,22 +328,19 @@ export const isShowAll = (
   formFactor: FormFactor,
 ) => !!filter[formFactor]?.showAll;
 
-export const toFormFactorEnum = (str: string): FormFactor =>
-  enumFromString(FormFactor, str) || FormFactor.Other;
-
 // The benefit is already resolved and system-filtered server-side, so the app
 // just reads the relevant price adjustment off it.
 export const getFreeUnlock = (
   benefit: BenefitType | undefined,
 ): PriceAdjustmentType | undefined =>
-  benefit?.priceAdjustments.find(
+  benefit?.priceAdjustments?.find(
     (e) => e.adjustmentType === PriceAdjustmentEnum.enum.FREE_UNLOCK,
   );
 
 export const getFreeMinutes = (
   benefit: BenefitType | undefined,
 ): PriceAdjustmentType | undefined =>
-  benefit?.priceAdjustments.find(
+  benefit?.priceAdjustments?.find(
     (e) => e.adjustmentType === PriceAdjustmentEnum.enum.FREE_MINUTES,
   );
 
@@ -521,11 +518,49 @@ export const findOperatorBrandImageUrl = (
   mobilityOperators?.find((op) => op.id === operatorId)?.brandAssets
     ?.brandImageUrl;
 
+/**
+ * Only operators that name a specific model (cars, e.g. "Suzuki S-Cross 2024") give useful
+ * vehicle type names. Bike/scooter names are generic and poorly localized ("Traditional bike"
+ * tagged as nb), so our own label is used for those.
+ * TODO: Revisit when operators provide better vehicle type names.
+ */
+export const getVehicleTypeName = (
+  vehicleType: {
+    formFactor: FormFactor;
+    propulsionType?: PropulsionType;
+    make?: string | null;
+    model?: string | null;
+    name?: {translation?: {language: string; value: string}[]} | null;
+  },
+  language: Language,
+  t: TranslateFunction,
+): string => {
+  const isCar = vehicleType.formFactor === FormFactor.Car;
+  const makeModel = isCar
+    ? [vehicleType.make, vehicleType.model].filter(Boolean).join(' ')
+    : undefined;
+  const operatorVehicleTypeName = isCar
+    ? getTextForLanguage(vehicleType.name?.translation, language)
+    : undefined;
+  return (
+    operatorVehicleTypeName ||
+    makeModel ||
+    t(
+      MobilityTexts.vehicleName(
+        vehicleType.formFactor,
+        false,
+        vehicleType.propulsionType,
+      ),
+    )
+  );
+};
+
 export const getTransportModeAndSubMode = (
   formFactor: FormFactor | undefined | null,
   propulsionType?: PropulsionType | undefined | null,
 ): {mode: AnyMode; subMode: AnySubMode | undefined} => {
   switch (formFactor) {
+    case FormFactor.CargoBicycle:
     case FormFactor.Bicycle:
       if (
         propulsionType === PropulsionType.Electric ||

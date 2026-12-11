@@ -199,8 +199,10 @@ const TabBar: React.FC<
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     margin: theme.spacing.medium,
+    marginLeft: left,
+    marginRight: right,
   },
 }));

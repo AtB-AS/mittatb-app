@@ -108,7 +108,7 @@ const DeparturesTexts = {
 
       oneVariation: _(
         'Denne variasjonen av linjen er favoritt',
-        'This variaton of the line is a favourite',
+        'This variation of the line is a favourite',
         'Denne variasjonen av linjen er en favoritt',
       ),
     },

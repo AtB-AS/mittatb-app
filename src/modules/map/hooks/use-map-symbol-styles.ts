@@ -156,6 +156,10 @@ export const useMapSymbolStyles = ({
       'voi',
       ['==', ['slice', systemId, 0, 4], 'dott'],
       'dott',
+      ['==', ['slice', systemId, 0, 4], 'hyre'],
+      'hyre',
+      ['==', ['slice', systemId, 0, 9], 'getaround'],
+      'getaround',
       'generic',
     ],
   ];
@@ -167,12 +171,22 @@ export const useMapSymbolStyles = ({
           [
             'any',
             ['==', iconCode, 'scooter'],
+            ['==', iconCode, 'sharedcar'],
             ['all', ['==', iconCode, 'ebike'], ['!', isCluster]],
           ],
           transportOperator,
           '',
         ]
-      : mapItemIconNonClusterState;
+      : [
+          'concat',
+          mapItemIconNonClusterState,
+          [
+            'case',
+            ['==', iconCode, 'sharedcar'],
+            ['concat', '_', transportOperator],
+            '',
+          ],
+        ];
 
   // should make this easier to understand, perhaps rename images to achieve it
   const iconImage: Expression = [

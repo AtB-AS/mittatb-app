@@ -84,6 +84,7 @@ export const DeparturesDialogSheet = ({
             searchTime={searchDateRef.current}
             testID="departuresContentView"
             distance={distance}
+            contentContainerStyle={styles.stopPlacesList}
             setTravelTarget={(target) => {
               stopPlaceGeoLocation &&
                 navigateToTripSearch(stopPlaceGeoLocation, target);
@@ -156,8 +157,15 @@ const getStopPlaceIds = (feature: Feature<Point>): string[] => {
   return [stopPlaceId, ...adjacentSiteIds].filter(isDefined);
 };
 
-const useBottomSheetStyles = StyleSheet.createThemeHook((theme) => ({
-  paddingHorizontal: {
-    paddingHorizontal: theme.spacing.medium,
-  },
-}));
+const useBottomSheetStyles = StyleSheet.createThemeHook(
+  (theme, {left, right}) => ({
+    paddingHorizontal: {
+      paddingLeft: left,
+      paddingRight: right,
+    },
+    stopPlacesList: {
+      paddingLeft: left - theme.spacing.medium,
+      paddingRight: right - theme.spacing.medium,
+    },
+  }),
+);

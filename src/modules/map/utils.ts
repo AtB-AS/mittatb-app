@@ -169,10 +169,9 @@ export const getFeatureFromScan = ({
       vehicle_type_propulsion_type:
         vehicleType?.propulsionType ?? PropulsionType.Human,
       is_virtual_station: false, // lacking this info atm, assume false for now
-      num_vehicles_available: Math.max(
-        station.capacity - (station?.numDocksAvailable ?? 0),
+      num_vehicles_available:
+        station.vehicleTypesAvailable?.reduce((sum, v) => sum + v.count, 0) ??
         0,
-      ), // should get this without calculation too
       capacity: station.capacity,
     } satisfies StationFeatureProperties;
   }

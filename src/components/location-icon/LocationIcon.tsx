@@ -9,6 +9,7 @@ import {ThemeIcon} from '@atb/components/theme-icon';
 import {getVenueIconTypes} from './utils';
 import {View} from 'react-native';
 import {StyleSheet} from '@atb/theme';
+import {LocationSearchTexts, useTranslation} from '@atb/translations';
 import {TransportationIconBox} from '../icon-box';
 import {
   TransportMode,
@@ -92,8 +93,20 @@ const mapTypeToIconComponent = (
       );
     case 'unknown':
     default:
-      return <ThemeIcon svg={Pin} accessibilityLabel="Lokasjon" />;
+      return <PinLocationIcon />;
   }
+};
+
+const PinLocationIcon = () => {
+  const {t} = useTranslation();
+  return (
+    <ThemeIcon
+      svg={Pin}
+      accessibilityLabel={t(
+        LocationSearchTexts.locationResults.category.unknown,
+      )}
+    />
+  );
 };
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({

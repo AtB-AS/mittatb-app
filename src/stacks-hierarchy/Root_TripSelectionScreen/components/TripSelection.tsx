@@ -5,7 +5,6 @@ import {
   type BookingDisabledReason,
   useBookingTrips,
 } from '@atb/modules/booking';
-import type {TripPatternLegs} from '../types';
 import {StyleSheet, Statuses} from '@atb/theme';
 import {TripPatternWithBooking} from '@atb/api/types/trips';
 import {ThemeText} from '@atb/components/text';
@@ -28,7 +27,7 @@ const SEAT_TAG_LIMIT = 15;
 
 type BookingTripSelectionProps = {
   selection: PurchaseSelectionType;
-  onSelect: (legs: TripPatternLegs) => void;
+  onSelect: (tripPattern: TripPatternWithBooking) => void;
 };
 
 export function BookingTripSelection({
@@ -78,7 +77,7 @@ export function BookingTripSelection({
                         const isAvailable =
                           tp.booking.availability === 'available' &&
                           !tp.booking.disabledReason;
-                        if (isAvailable) onSelect(tp.legs);
+                        if (isAvailable) onSelect(tp);
                       }}
                       a11yLabelPrefix={t(
                         TravelCardTexts.card.a11yPrefix.bookingOption(

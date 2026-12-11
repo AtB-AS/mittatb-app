@@ -6,17 +6,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {Alert, Linking, Platform} from 'react-native';
-import {z} from 'zod';
+import {Alert, AppState, Linking, Platform} from 'react-native';
 import {useInterval} from '@atb/utils/use-interval';
 import {useServerTimeQuery} from './use-server-time-query';
-import {ONE_MINUTE_MS, ONE_SECOND_MS} from '@atb/utils/durations';
+import {ONE_SECOND_MS} from '@atb/utils/durations';
 import {DeviceClockTexts} from '@atb/translations';
 import {tGlobal} from '@atb/modules/locale';
 
 const TEN_SECONDS_MS = ONE_SECOND_MS * 10;
-
-const INCORRECT_DEVICE_TIME_THRESHOLD_MS = 10 * ONE_MINUTE_MS;
 
 type TimeContextState = {
   /**
@@ -45,27 +42,23 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** https://github.com/AtB-AS/identity/blob/main/identity-service/src/handlers/identity/mod.rs#L53 */
-const TimeResult = z.object({
-  timestamp: z.string(),
-  timestampMs: z.number(),
-});
-
 export const TimeContextProvider = ({children}: Props) => {
   const serverNowRef = useRef(Date.now());
 
   const {data} = useServerTimeQuery();
   useEffect(() => {
-    const timeData = TimeResult.safeParse(data).data;
-    if (timeData?.timestampMs) {
-      serverTimeOffsetGlobal = timeData.timestampMs - Date.now();
+    if (!data) return;
+    serverTimeOffsetGlobal = data.offsetMs;
 
-      const isDeviceTimeIncorrect =
-        Math.abs(serverTimeOffsetGlobal) > INCORRECT_DEVICE_TIME_THRESHOLD_MS;
-      if (isDeviceTimeIncorrect && !hasShownIncorrectDeviceTimeAlert) {
-        hasShownIncorrectDeviceTimeAlert = true;
-        showIncorrectDeviceTimeAlert();
-      }
+    // Only alert while the app is in the foreground. Otherwise, the alert is
+    // shown on a later refetch, e.g. when the app is opened again.
+    if (
+      data.isDeviceTimeIncorrect &&
+      !hasShownIncorrectDeviceTimeAlert &&
+      AppState.currentState === 'active'
+    ) {
+      hasShownIncorrectDeviceTimeAlert = true;
+      showIncorrectDeviceTimeAlert();
     }
   }, [data]);
 

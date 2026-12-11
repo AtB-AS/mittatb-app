@@ -116,6 +116,7 @@ export const TransportModesWithHeading = ({
     <View
       style={styles.transportationModesContainer}
       accessibilityLabel={a11yLabel}
+      accessibilityRole="header"
       accessible={true}
     >
       {modes.length > 0 && (

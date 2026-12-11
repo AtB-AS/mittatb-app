@@ -1,32 +1,13 @@
 {
   "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "module": "nodenext",
-    "target": "es6",
+    "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "strict": false,
-    "allowJs": true,
-    "isolatedModules": true,
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": false,
     "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "allowArbitraryExtensions": true,
-    "types": [
-      "node",
-      "@wdio/globals/types",
-      "expect-webdriverio",
-      "@wdio/mocha-framework",
-      "@wdio/appium-service",
-      "@wdio/visual-service"
-    ]
+    "types": ["node"]
   },
-  "ts-node": {
-    "files": true
-  },
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["performance/**/*.ts"]
 }

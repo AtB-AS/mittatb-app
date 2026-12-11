@@ -113,6 +113,9 @@ export const ExistingRecipientsList = ({
             ),
             onPress: () => onDeletePress(item),
             isLoading: activeDeletions.includes(item.accountId),
+            accessibilityLabel: t(
+              OnBehalfOfTexts.deleteRecipientA11yLabel(item.name),
+            ),
           })}
         />
       ) : null}

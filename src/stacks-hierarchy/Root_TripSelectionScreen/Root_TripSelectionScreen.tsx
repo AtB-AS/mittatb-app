@@ -77,10 +77,10 @@ export const Root_TripSelectionScreen: React.FC<Props> = ({
       <View style={styles.content}>
         <BookingTripSelection
           selection={selection}
-          onSelect={(legs) => {
+          onSelect={({booking: _booking, ...tripPattern}) => {
             const {selection: newSelection} = builder
               .fromSelection(selection)
-              .legs(legs)
+              .legs(tripPattern.legs)
               .build();
             setSelection(newSelection);
 
@@ -100,6 +100,12 @@ export const Root_TripSelectionScreen: React.FC<Props> = ({
                   mode: params.mode,
                   selection: newSelection,
                   tripAnalytics: params.tripAnalytics,
+                  // Boat single departures are fixed trips, so the selected
+                  // departure can be saved like a trip from trip search.
+                  tripPattern:
+                    selection.fareProductTypeConfig.type === 'boat-single'
+                      ? tripPattern
+                      : undefined,
                 },
                 merge: true,
               });

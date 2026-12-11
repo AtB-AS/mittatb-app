@@ -26,6 +26,7 @@ type Props<T extends string> = {
   onSave: (optionAndValue: DateOptionAndValue<T>) => void;
   bottomSheetModalRef: React.RefObject<BottomSheetModalMethods | null>;
   onCloseFocusRef: RefObject<View | null>;
+  minimumDate?: Date;
 };
 
 /**
@@ -46,6 +47,7 @@ export const DatePickerSheet = <T extends string>({
   onSave,
   bottomSheetModalRef,
   onCloseFocusRef,
+  minimumDate,
 }: Props<T>) => {
   const keyboardHeight = useKeyboardHeight();
   const styles = useStyles();
@@ -91,7 +93,8 @@ export const DatePickerSheet = <T extends string>({
             onPress: () => {
               animateNextChange();
               setSelectedOptionId(o.option);
-              if (o.option === 'now') setDate(new Date().toISOString());
+              if (o.option === 'now' || selectedOptionId === 'now')
+                setDate(new Date().toISOString());
             },
           }))}
         />
@@ -105,6 +108,7 @@ export const DatePickerSheet = <T extends string>({
                 setDate(date.toISOString());
               }}
               mode="datetime"
+              minimumDate={minimumDate}
               locale={locale.localeString}
               onStateChange={(state) => setIsSpinning(state === 'spinning')}
               // Applies timezone offset between CET and UTC to enforce CET timezone on date picker
