@@ -33,6 +33,7 @@ export type ReducerMapStateAction =
       type: MapStateActionType.Vehicle;
       feature: Feature<Point>;
       customZoomLevel?: number;
+      isStationBasedBooking?: boolean;
       vehicleTypeId?: string;
       stationId?: string;
     }
@@ -83,9 +84,9 @@ export const mapStateReducer = (
         bottomSheetType: MapBottomSheetType.Vehicle,
         feature: action.feature,
         customZoomLevel: action?.customZoomLevel,
-        isStationBasedBooking: mapState.isStationBasedBooking,
-        vehicleTypeId: mapState.vehicleTypeId,
-        stationId: mapState.stationId,
+        isStationBasedBooking: action.isStationBasedBooking,
+        vehicleTypeId: action.vehicleTypeId,
+        stationId: action.stationId,
       };
     case MapStateActionType.VehicleScanned:
       return {

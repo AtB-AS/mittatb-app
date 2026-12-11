@@ -191,6 +191,9 @@ export const MapBottomSheets = ({
                   type: MapStateActionType.Vehicle,
                   feature: feature,
                   customZoomLevel: CUSTOM_SCAN_ZOOM_LEVEL,
+                  isStationBasedBooking: mapState.isStationBasedBooking,
+                  vehicleTypeId: mapState.vehicleTypeId,
+                  stationId: mapState.stationId,
                 });
               }
             }}
