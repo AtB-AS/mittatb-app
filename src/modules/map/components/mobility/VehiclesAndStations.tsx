@@ -17,29 +17,106 @@ import {
   FilterExpression,
 } from 'node_modules/@rnmapbox/maps/src/utils/MapboxStyles';
 
-import {
-  hideItemsInTheDistanceFilter,
-  scaleTransitionZoomRange,
-} from '../../hooks/use-map-symbol-styles';
+import {hideItemsInTheDistanceFilter} from '../../hooks/use-map-symbol-styles';
 
 const vehiclesAndStationsVectorSourceId =
   'vehicles-clustered-and-stations-source';
 
+// Vehicles and stations appear at this zoom level (also the tile source's minzoom).
+const VEHICLES_AND_STATIONS_MIN_ZOOM = 14;
+// They show minimized until this zoom level, and as full icons from it.
+const SWITCH_TO_FULL_ICON_AT_ZOOM = 16;
+// Minimized icons grow from this share of the minimized sprite's size.
+const MINIMIZED_START_SCALE = 0.5;
+// Full icons grow from this share of their full size, over this many zoom levels.
+const FULL_ICON_START_SCALE = 20 / 28;
+const FULL_ICON_GROW_ZOOM_RANGE = 0.4;
+
+/**
+ * Minimized and full icons are separate layers that hand over at
+ * SWITCH_TO_FULL_ICON_AT_ZOOM (Mapbox hides a layer from its maxZoomLevel).
+ * One layer can't do both: the size has to drop where the image changes, and Mapbox
+ * interpolates iconSize between the stops around each tile's zoom level, so icons
+ * would shrink while zooming in. The hidden layer only loads tiles for the preloader.
+ */
+type SymbolLayerVariant = 'minimized' | 'full' | 'hidden';
+
+const symbolLayerVariants: Record<
+  SymbolLayerVariant,
+  {
+    idSuffix: string;
+    minZoomLevel: number;
+    maxZoomLevel?: number;
+    symbolStyles: Omit<
+      Parameters<typeof useMapSymbolStyles>[0],
+      'selectedFeaturePropertyId' | 'pinType'
+    >;
+  }
+> = {
+  minimized: {
+    idSuffix: 'visible-minimized',
+    minZoomLevel: VEHICLES_AND_STATIONS_MIN_ZOOM,
+    maxZoomLevel: SWITCH_TO_FULL_ICON_AT_ZOOM,
+    symbolStyles: {
+      minimized: true,
+      reachFullScaleAtZoomLevel: SWITCH_TO_FULL_ICON_AT_ZOOM,
+      startScale: MINIMIZED_START_SCALE,
+      zoomRange: SWITCH_TO_FULL_ICON_AT_ZOOM - VEHICLES_AND_STATIONS_MIN_ZOOM,
+    },
+  },
+  full: {
+    idSuffix: 'visible',
+    minZoomLevel: SWITCH_TO_FULL_ICON_AT_ZOOM,
+    symbolStyles: {
+      reachFullScaleAtZoomLevel:
+        SWITCH_TO_FULL_ICON_AT_ZOOM + FULL_ICON_GROW_ZOOM_RANGE,
+      startScale: FULL_ICON_START_SCALE,
+      zoomRange: FULL_ICON_GROW_ZOOM_RANGE,
+      // The minimized layer was visible right before, so no fade-in.
+      fadeIn: false,
+    },
+  },
+  hidden: {
+    idSuffix: 'hidden',
+    minZoomLevel: VEHICLES_AND_STATIONS_MIN_ZOOM,
+    // Rendered with an empty style, so the symbol styles are unused.
+    symbolStyles: {reachFullScaleAtZoomLevel: VEHICLES_AND_STATIONS_MIN_ZOOM},
+  },
+};
+
+type VehiclesProps = SelectedFeatureIdProp & {
+  showVehicles: boolean;
+  showCarVehicles: boolean;
+};
+
 export const VehiclesWithClusters = ({
+  hideSymbols = false,
+  ...props
+}: VehiclesProps & {
+  hideSymbols?: boolean;
+}) =>
+  hideSymbols ? (
+    <VehiclesSymbolLayer {...props} variant="hidden" />
+  ) : (
+    <>
+      <VehiclesSymbolLayer {...props} variant="minimized" />
+      <VehiclesSymbolLayer {...props} variant="full" />
+    </>
+  );
+
+const VehiclesSymbolLayer = ({
   selectedFeatureId,
   showVehicles,
   showCarVehicles,
-  hideSymbols = false,
-}: SelectedFeatureIdProp & {
-  showVehicles: boolean;
-  showCarVehicles: boolean;
-  hideSymbols?: boolean;
-}) => {
-  const minZoomLevel = 14;
+  variant,
+}: VehiclesProps & {variant: SymbolLayerVariant}) => {
+  const hideSymbols = variant === 'hidden';
+  const {idSuffix, minZoomLevel, maxZoomLevel, symbolStyles} =
+    symbolLayerVariants[variant];
   const {isSelected, iconStyle, textStyle} = useMapSymbolStyles({
     selectedFeaturePropertyId: selectedFeatureId,
     pinType: 'vehicle',
-    reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange + 0.3,
+    ...symbolStyles,
   });
 
   const filter: {filter: FilterExpression} | undefined = useMemo(() => {
@@ -76,12 +153,11 @@ export const VehiclesWithClusters = ({
 
   return (
     <MapboxGL.SymbolLayer
-      id={`vehicles-clustered-symbol-layer-${
-        hideSymbols ? 'hidden' : 'visible'
-      }`}
+      id={`vehicles-clustered-symbol-layer-${idSuffix}`}
       sourceID={vehiclesAndStationsVectorSourceId}
       sourceLayerID="combined_layer"
       minZoomLevel={minZoomLevel}
+      maxZoomLevel={maxZoomLevel}
       aboveLayerID={MapSlotLayerId.Vehicles}
       style={hideSymbols ? {} : style}
       {...filter}
@@ -89,22 +165,40 @@ export const VehiclesWithClusters = ({
   );
 };
 
+type StationsProps = SelectedFeatureIdProp & {
+  showNonVirtualStations: boolean;
+  showCityBikeStations: boolean;
+  showSharedCarStations: boolean;
+  showBikeStationParkingInfo?: boolean;
+};
+
 export const StationsWithClusters = ({
+  hideSymbols = false,
+  ...props
+}: StationsProps & {
+  hideSymbols?: boolean;
+}) =>
+  hideSymbols ? (
+    <StationsSymbolLayer {...props} variant="hidden" />
+  ) : (
+    <>
+      <StationsSymbolLayer {...props} variant="minimized" />
+      <StationsSymbolLayer {...props} variant="full" />
+    </>
+  );
+
+const StationsSymbolLayer = ({
   selectedFeatureId,
   showNonVirtualStations,
   showCityBikeStations,
   showSharedCarStations,
-  hideSymbols = false,
   showBikeStationParkingInfo = false,
-}: SelectedFeatureIdProp & {
-  showNonVirtualStations: boolean;
-  showCityBikeStations: boolean;
-  showSharedCarStations: boolean;
-  hideSymbols?: boolean;
-  showBikeStationParkingInfo?: boolean;
-}) => {
+  variant,
+}: StationsProps & {variant: SymbolLayerVariant}) => {
+  const hideSymbols = variant === 'hidden';
   const showVirtualStations = false; // not supported yet. Also – consider using a virtualStationsFilter prop instead
-  const minZoomLevel = 14;
+  const {idSuffix, minZoomLevel, maxZoomLevel, symbolStyles} =
+    symbolLayerVariants[variant];
   const {isSelected, iconStyle, textStyle} = useMapSymbolStyles({
     // During an active trip the selected feature id is the *rented vehicle's* id, which no
     // station matches - that minimizes every station and blanks out its label. No station is
@@ -113,8 +207,8 @@ export const StationsWithClusters = ({
       ? undefined
       : selectedFeatureId,
     pinType: 'station',
-    reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange + 0.2,
     showBikeStationParkingInfo,
+    ...symbolStyles,
   });
 
   const filter: {filter: FilterExpression} | undefined = useMemo(() => {
@@ -177,12 +271,11 @@ export const StationsWithClusters = ({
 
   return (
     <MapboxGL.SymbolLayer
-      id={`stations-clustered-symbol-layer-${
-        hideSymbols ? 'hidden' : 'visible'
-      }`}
+      id={`stations-clustered-symbol-layer-${idSuffix}`}
       sourceID={vehiclesAndStationsVectorSourceId}
       sourceLayerID="combined_stations_layer"
       minZoomLevel={minZoomLevel}
+      maxZoomLevel={maxZoomLevel}
       aboveLayerID={slotLayerId}
       style={hideSymbols ? {} : style}
       {...filter}
@@ -266,7 +359,7 @@ export const useVehiclesAndStationsVectorSource: () => {
       source: {
         type: 'vector',
         tiles: [tileUrlTemplate || ''],
-        minzoom: 14,
+        minzoom: VEHICLES_AND_STATIONS_MIN_ZOOM,
         maxzoom: 17,
         volatile: true,
       },
