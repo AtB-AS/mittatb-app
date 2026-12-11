@@ -1,6 +1,8 @@
 export {useBookingTrips} from './use-booking-trips';
-export {isValidSelection} from './utils';
+export {useTripBookingStatus} from './use-trip-booking-status';
+export {isValidSelection, mapToOfferSearchLegs, SEAT_TAG_LIMIT} from './utils';
 export {
   type TripPatternDisabledReason,
   type BookingDisabledReason,
+  type TripBookingStatus,
 } from './types';

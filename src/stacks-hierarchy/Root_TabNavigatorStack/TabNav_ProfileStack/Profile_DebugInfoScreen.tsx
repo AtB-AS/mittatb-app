@@ -8,7 +8,11 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import {getIdTokenGlobal, useAuthContext} from '@atb/modules/auth';
 import {KeyValuePair, storage} from '@atb/modules/storage';
 import {useMobileTokenContext} from '@atb/modules/mobile-token';
-import {usePreferencesContext, UserPreferences} from '@atb/modules/preferences';
+import {
+  DEBUG_TRIP_BOOKING_STATUSES,
+  usePreferencesContext,
+  UserPreferences,
+} from '@atb/modules/preferences';
 import {get, keys} from 'lodash';
 import {Button} from '@atb/components/button';
 import {
@@ -29,6 +33,7 @@ import {
   ExpandableSectionItem,
   GenericSectionItem,
   LinkSectionItem,
+  RadioSectionItem,
   Section,
   ToggleSectionItem,
 } from '@atb/components/sections';
@@ -159,6 +164,7 @@ export const Profile_DebugInfoScreen = () => {
     debugShowProgressBetweenStops,
     debugShowEmpiricalDelay,
     showShmoTesting,
+    debugTripBookingStatus,
   } = preferences;
 
   return (
@@ -246,6 +252,22 @@ export const Profile_DebugInfoScreen = () => {
             onValueChange={(value) => {
               setPreference({showShmoTesting: value});
             }}
+          />
+          <ExpandableSectionItem
+            text="Trip details booking status override"
+            showIconText={true}
+            expandContent={[undefined, ...DEBUG_TRIP_BOOKING_STATUSES].map(
+              (status) => (
+                <RadioSectionItem
+                  key={status ?? 'none'}
+                  text={status ?? 'None (use real status)'}
+                  selected={debugTripBookingStatus === status}
+                  onPress={() =>
+                    setPreference({debugTripBookingStatus: status})
+                  }
+                />
+              ),
+            )}
           />
           <LinkSectionItem
             text="Send test Bugsnag report (name/message)"

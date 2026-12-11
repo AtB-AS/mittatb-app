@@ -13,10 +13,12 @@ import {SituationMessageBox} from '@atb/modules/situations';
 import {StyleSheet, useThemeContext} from '@atb/theme';
 import {
   dictionary,
+  TicketingTexts,
   type TranslateFunction,
   TripDetailsTexts,
   useTranslation,
 } from '@atb/translations';
+import {Tag} from '@atb/components/tag';
 import {
   arrivalRoundingMethod,
   formatToClock,
@@ -89,6 +91,10 @@ type LegSectionProps = {
    * no departure row, so it is not it.
    */
   nextLegStartTime?: string;
+  /**
+   * Seats left for booking on this leg, shown when it is low.
+   */
+  availableSeats?: number;
   testID?: string;
   onPressDeparture: TripProps['onPressDeparture'];
   onPressQuay: TripProps['onPressQuay'];
@@ -101,6 +107,7 @@ export const LegSection: React.FC<LegSectionProps> = ({
   step,
   leg,
   nextLegStartTime,
+  availableSeats,
   testID,
   onPressDeparture,
   onPressQuay,
@@ -433,6 +440,17 @@ export const LegSection: React.FC<LegSectionProps> = ({
           {leg.fromEstimatedCall?.cancellation && (
             <TripRow dimensionOverrides={NEW_TRIP_DIMENSIONS}>
               <CancelledDepartureMessage />
+            </TripRow>
+          )}
+          {availableSeats !== undefined && (
+            <TripRow dimensionOverrides={NEW_TRIP_DIMENSIONS}>
+              <Tag
+                labels={[
+                  t(TicketingTexts.booking.numAvailableTickets(availableSeats)),
+                ]}
+                tagType="warning"
+                customStyle={style.seatsTag}
+              />
             </TripRow>
           )}
           {leg.situations.map((situation) => (
@@ -1010,6 +1028,9 @@ export function mapLegToTimeValues(leg: Leg) {
 const useSectionStyles = StyleSheet.createThemeHook((theme) => ({
   legSection: {
     flex: 1,
+  },
+  seatsTag: {
+    alignSelf: 'flex-start',
   },
   legPath: {
     flex: 1,

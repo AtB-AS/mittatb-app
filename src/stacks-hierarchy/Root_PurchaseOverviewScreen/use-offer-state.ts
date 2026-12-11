@@ -27,7 +27,7 @@ import {
   getCheapestOffer,
 } from './offer-price-calculator';
 import {searchTripPatternOffers} from '@atb/api/sales';
-import {mapToOfferSearchLegs} from '@atb/stacks-hierarchy/Root_TripSelectionScreen/utils';
+import {mapToOfferSearchLegs} from '@atb/modules/booking';
 
 export type UserProfileWithCountAndOffer = UserProfileWithCount & {
   offer: TicketOffer;
