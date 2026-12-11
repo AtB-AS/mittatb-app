@@ -37,7 +37,6 @@ import {MapStateActionType} from './mapStateReducer';
 import {getSlightlyRaisedMapPadding} from './MapConfig';
 import {useWindowDimensions} from 'react-native';
 import {useBottomNavigationStyles} from '@atb/utils/navigation';
-import {useBottomSheetContext} from '@atb/components/bottom-sheet';
 import {MapBottomSheetType, useMapContext} from './MapContext';
 import {useFinishedBookingDetection} from './hooks/use-finished-booking-detection';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
@@ -77,16 +76,9 @@ export const MapBottomSheets = ({
   navigateToPricingDetails,
 }: MapBottomSheetsProps) => {
   const [openPaymentType, setOpenPaymentType] = useState<boolean>(false);
-  const {
-    mapState,
-    dispatchMapState,
-    setCurrentBottomSheet,
-    currentBottomSheet,
-  } = useMapContext();
+  const {mapState, dispatchMapState} = useMapContext();
   const isFocusedAndActive = useIsFocusedAndActive();
   const {data: activeBooking} = useActiveShmoBookingQuery(isFocusedAndActive);
-
-  const {bottomSheetMapRef} = useBottomSheetContext();
 
   useFinishedBookingDetection(isFocusedAndActive, dispatchMapState);
 
@@ -137,29 +129,8 @@ export const MapBottomSheets = ({
     if (mapState.feature) {
       mapAnalytics.logMapSelection(mapState.feature);
       flyToWithPadding();
-      //if same sheet but different feature, expand sheet
-      if (
-        currentBottomSheet?.bottomSheetType === mapState.bottomSheetType &&
-        currentBottomSheet?.feature?.properties?.id !==
-          mapState.feature.properties?.id
-      ) {
-        bottomSheetMapRef.current?.expand();
-        setCurrentBottomSheet({
-          bottomSheetType: mapState.bottomSheetType,
-          feature: mapState.feature,
-        });
-      }
     }
-  }, [
-    bottomSheetMapRef,
-    currentBottomSheet?.bottomSheetType,
-    currentBottomSheet?.feature?.properties?.id,
-    flyToWithPadding,
-    mapAnalytics,
-    mapState.bottomSheetType,
-    mapState.feature,
-    setCurrentBottomSheet,
-  ]);
+  }, [flyToWithPadding, mapAnalytics, mapState.feature]);
 
   if (
     mapState.bottomSheetType === MapBottomSheetType.FinishedBooking &&
