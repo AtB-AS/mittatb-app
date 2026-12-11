@@ -36,7 +36,12 @@ import {Platform, View} from 'react-native';
 import {MapLabel} from './components/MapLabel';
 import {MapRoute} from './components/MapRoute';
 import {FollowedVehicleCard} from './components/FollowedVehicleCard';
-import {createMapLines, getMapBounds, pointOf} from './utils';
+import {
+  createMapLines,
+  getMapBounds,
+  getRouteStartAndEnd,
+  pointOf,
+} from './utils';
 
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {RegionPayload} from 'node_modules/@rnmapbox/maps/src/components/MapView';
@@ -119,6 +124,12 @@ export const TravelDetailsMapScreenComponent = ({
     () => createMapLines(serviceJourneyPolylines),
     [serviceJourneyPolylines],
   );
+  const routeStartAndEnd = useMemo(
+    () => getRouteStartAndEnd(features),
+    [features],
+  );
+  const startPlace = routeStartAndEnd.start ?? fromPlace;
+  const endPlace = routeStartAndEnd.end ?? toPlace;
 
   const followSeedLocation = followVehicle
     ? vehicles?.[0]?.vehicleWithPosition.location
@@ -216,16 +227,16 @@ export const TravelDetailsMapScreenComponent = ({
         />
         <FareZoneLinesAndLabels polygonCollection={fareZonePolygons} />
         <MapRoute lines={features} />
-        {toPlace && (
+        {endPlace && (
           <MapLabel
-            point={pointOf(toPlace)}
+            point={pointOf(endPlace)}
             id="end"
             text={t(MapTexts.endPoint.label)}
           />
         )}
-        {fromPlace && (
+        {startPlace && (
           <MapLabel
-            point={pointOf(fromPlace)}
+            point={pointOf(startPlace)}
             id="start"
             text={t(MapTexts.startPoint.label)}
           />
