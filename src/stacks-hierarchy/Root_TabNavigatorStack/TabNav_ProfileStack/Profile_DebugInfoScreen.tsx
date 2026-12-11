@@ -55,6 +55,8 @@ import {
 } from '@atb/modules/debug';
 import {useScrollBorder} from '@atb/utils/use-scroll-border';
 import MapboxGL from '@rnmapbox/maps';
+import {useNavigation} from '@react-navigation/native';
+import {RootNavigationProps} from '@atb/stacks-hierarchy';
 
 function setClipboard(content: string) {
   Clipboard.setString(content);
@@ -63,6 +65,7 @@ function setClipboard(content: string) {
 
 export const Profile_DebugInfoScreen = () => {
   const styles = useStyles();
+  const navigation = useNavigation<RootNavigationProps>();
   const {theme} = useThemeContext();
   const serverOverrides = useDebugServerOverrides();
 
@@ -267,6 +270,10 @@ export const Profile_DebugInfoScreen = () => {
               }
             }}
             subtitle="TypeError: ''.DEBUG_TEST_ERROR is not a function (it is undefined)"
+          />
+          <LinkSectionItem
+            text="Open photo capture"
+            onPress={() => navigation.navigate('Root_SupportPhotoScreen')}
           />
           <LinkSectionItem
             text="Reset dismissed Global messages"
