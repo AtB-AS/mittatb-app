@@ -79,8 +79,11 @@ export const Camera = ({
   const {theme} = useThemeContext();
   const device = useCameraDevice('back');
   const photoFormat = useMemo(
-    () => (device ? getPhotoFormat(device) : undefined),
-    [device],
+    () =>
+      mode === 'photo' && device && device.formats.length > 0
+        ? getPhotoFormat(device)
+        : undefined,
+    [mode, device],
   );
   const [footerHeight, setFooterHeight] = useState(0);
   const {bottom: safeBottomInset} = useSafeAreaInsets();
