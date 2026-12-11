@@ -273,7 +273,9 @@ export const Profile_DebugInfoScreen = () => {
           />
           <LinkSectionItem
             text="Open photo capture"
-            onPress={() => navigation.navigate('Root_SupportPhotoScreen')}
+            onPress={() =>
+              navigation.navigate('Root_SupportPhotoScreen', {debug: true})
+            }
           />
           <LinkSectionItem
             text="Reset dismissed Global messages"
