@@ -1,5 +1,5 @@
 import {StyleSheet, useThemeContext} from '@atb/theme';
-import {RefObject, useRef, useState} from 'react';
+import {RefObject, useMemo, useRef, useState} from 'react';
 import {Platform, View} from 'react-native';
 import {CaptureButton} from './CaptureButton';
 import {PhotoFile} from './types';
@@ -9,6 +9,8 @@ import {FilterChip} from '../filter-chip';
 import {
   Camera as CameraApi,
   Camera as VisionCamera,
+  CameraDevice,
+  getCameraFormat,
   useCameraDevice,
   useCodeScanner,
 } from 'react-native-vision-camera';
@@ -18,6 +20,37 @@ import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {errorToMetadata, logToBugsnag} from '@atb/utils/bugsnag-utils';
 import DeviceInfo from 'react-native-device-info';
 import {SessionReplayMask} from '@atb/modules/analytics';
+
+const is4by3 = (width: number, height: number) =>
+  Math.abs(width / height - 4 / 3) < 0.01;
+
+/**
+ * Picks a format where both the preview and the photo are 4:3, so the
+ * viewfinder (with resizeMode contain) shows exactly what ends up in the
+ * captured photo. Among those, prefer a ~12 MP photo and a 1920x1440 preview:
+ * on iOS the preview resolution follows the format, and without a resolution
+ * target the lowest one (e.g. 192x144) is picked, giving a blurry viewfinder.
+ * Falls back to the closest match if no format is 4:3 for both.
+ */
+const getPhotoFormat = (device: CameraDevice) => {
+  const candidates = device.formats.filter(
+    (f) =>
+      is4by3(f.photoWidth, f.photoHeight) &&
+      is4by3(f.videoWidth, f.videoHeight),
+  );
+  return getCameraFormat(
+    {
+      ...device,
+      formats: candidates.length > 0 ? candidates : device.formats,
+    },
+    [
+      {photoAspectRatio: 4 / 3},
+      {videoAspectRatio: 4 / 3},
+      {photoResolution: {width: 4032, height: 3024}},
+      {videoResolution: {width: 1920, height: 1440}},
+    ],
+  );
+};
 
 type PhotoProps = {
   mode: 'photo';
@@ -45,6 +78,10 @@ export const Camera = ({
   const [torch, setTorch] = useState<'on' | 'off'>('off');
   const {theme} = useThemeContext();
   const device = useCameraDevice('back');
+  const photoFormat = useMemo(
+    () => (device ? getPhotoFormat(device) : undefined),
+    [device],
+  );
   const [footerHeight, setFooterHeight] = useState(0);
   const {bottom: safeBottomInset} = useSafeAreaInsets();
   const isFocused = useIsFocusedAndActive();
@@ -69,7 +106,7 @@ export const Camera = ({
         }
       } catch (e) {
         console.error('Capture error', e);
-        logToBugsnag(`Camera campture error ${e}`, errorToMetadata(e));
+        logToBugsnag(`Camera capture error ${e}`, errorToMetadata(e));
       }
     }
   };
@@ -87,14 +124,20 @@ export const Camera = ({
     <>
       {device && (
         <View style={styles.container}>
-          <SessionReplayMask style={StyleSheet.absoluteFill}>
+          <SessionReplayMask
+            style={[
+              StyleSheet.absoluteFill,
+              mode === 'photo' && {bottom: footerHeight},
+            ]}
+          >
             <VisionCamera
               ref={camera}
               style={StyleSheet.absoluteFill}
               enableZoomGesture={true}
               device={device}
               isActive={isFocused}
-              resizeMode="cover"
+              format={mode === 'photo' ? photoFormat : undefined}
+              resizeMode={mode === 'photo' ? 'contain' : 'cover'}
               video={false}
               audio={false}
               photo={mode === 'photo'}
