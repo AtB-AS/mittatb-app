@@ -45,6 +45,7 @@ export const MapLabel: React.FC<{
           iconTextFit: 'both',
           iconTextFitPadding: TEXT_PADDING,
           iconTranslate: [0, TRANSLATE_Y],
+          iconTranslateAnchor: 'viewport',
           iconAllowOverlap: true,
           iconIgnorePlacement: true,
           iconEmissiveStrength: 1,
@@ -54,6 +55,7 @@ export const MapLabel: React.FC<{
           textColor: theme.color.foreground.dynamic.primary,
           textAnchor: 'bottom',
           textTranslate: [0, TRANSLATE_Y],
+          textTranslateAnchor: 'viewport',
           textAllowOverlap: true,
           textIgnorePlacement: true,
         }}
