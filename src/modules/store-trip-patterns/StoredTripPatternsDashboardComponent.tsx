@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import {ContentHeading} from '@atb/components/heading';
 import {
-  translation as _,
+  StoredTripPatternsTexts,
   TravelCardTexts,
   useTranslation,
 } from '@atb/translations';
@@ -45,25 +45,29 @@ export const StoredTripPatternsDashboardComponent: React.FC<Props> = ({
 
   const setTripPatternToRemove = useCallback(
     (tripPattern: TripPattern, cancelRemove: () => void) => {
-      Alert.alert(t(RemoveStoredTripPatternAlertTexts.header.text), undefined, [
-        {
-          text: t(RemoveStoredTripPatternAlertTexts.cancelButton.text),
-          style: 'cancel',
-          onPress: cancelRemove,
-        },
-        {
-          text: t(RemoveStoredTripPatternAlertTexts.removeButton.text),
-          style: 'destructive',
-          onPress: () => {
-            analytics.logEvent(
-              'Dashboard',
-              'Trip removed',
-              getTripPatternAnalytics(tripPattern, fareZones, serverNow),
-            );
-            removeTripPattern(tripPattern);
+      Alert.alert(
+        t(StoredTripPatternsTexts.removeAlert.header.text),
+        undefined,
+        [
+          {
+            text: t(StoredTripPatternsTexts.removeAlert.cancelButton.text),
+            style: 'cancel',
+            onPress: cancelRemove,
           },
-        },
-      ]);
+          {
+            text: t(StoredTripPatternsTexts.removeAlert.removeButton.text),
+            style: 'destructive',
+            onPress: () => {
+              analytics.logEvent(
+                'Dashboard',
+                'Trip removed',
+                getTripPatternAnalytics(tripPattern, fareZones, serverNow),
+              );
+              removeTripPattern(tripPattern);
+            },
+          },
+        ],
+      );
     },
     [removeTripPattern, t, analytics, fareZones, serverNow],
   );
@@ -74,9 +78,7 @@ export const StoredTripPatternsDashboardComponent: React.FC<Props> = ({
 
   return (
     <View testID="storedTripPatternsContentView" style={styles.container}>
-      <ContentHeading
-        text={t(StoredTripPatternsDashboardComponentTexts.header)}
-      />
+      <ContentHeading text={t(StoredTripPatternsTexts.dashboard.header)} />
       {tripPatterns.map((tripPattern, i) => (
         <Animated.View
           key={tripPattern.key}
@@ -153,25 +155,6 @@ const StoredTripPatternRow: React.FC<{
       />
     </SwipeableResultRow>
   );
-};
-
-const StoredTripPatternsDashboardComponentTexts = {
-  header: _('Lagrede reiser', 'Saved trips', 'Lagrede reiser'),
-  removeTrip: {
-    text: _('Fjern lagret reise', 'Remove saved trip', 'Fjern lagret reise'),
-  },
-};
-
-const RemoveStoredTripPatternAlertTexts = {
-  header: {
-    text: _('Fjern lagret reise?', 'Remove saved trip?', 'Fjern lagret reise?'),
-  },
-  removeButton: {
-    text: _('Fjern lagret reise', 'Remove saved trip', 'Fjern lagret reise'),
-  },
-  cancelButton: {
-    text: _('Avbryt', 'Cancel', 'Avbryt'),
-  },
 };
 
 const useThemeStyles = StyleSheet.createThemeHook((theme) => ({
