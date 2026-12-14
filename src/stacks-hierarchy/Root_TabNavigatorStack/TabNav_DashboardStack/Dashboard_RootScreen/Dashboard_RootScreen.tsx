@@ -41,7 +41,7 @@ import {BonusDashboard} from './components/BonusDashboard';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
 import {useNestedProfileScreenParams} from '@atb/utils/use-nested-profile-screen-params';
 import {usePendingLocationSearchStore} from '@atb/stacks-hierarchy/Root_LocationSearchByTextScreen';
-import {StoredTripPatternsDashboardComponent} from '@atb/modules/experimental-store-trip-patterns';
+import {StoredTripPatternsDashboardComponent} from '@atb/modules/store-trip-patterns';
 import {TripPattern} from '@atb/api/types/trips';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {Swap} from '@atb/assets/svg/mono-icons/actions';

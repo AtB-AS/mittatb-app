@@ -20,7 +20,7 @@ import {useNow} from '@atb/utils/use-now';
 
 import {EmptyState} from '@atb/components/empty-state';
 import {ThemedOnBehalfOf} from '@atb/theme/ThemedAssets';
-import {SaveableTripSearchResultRow} from '@atb/modules/experimental-store-trip-patterns';
+import {SaveableTripSearchResultRow} from '@atb/modules/store-trip-patterns';
 import {getTripPatternKey} from '@atb/modules/trip-patterns';
 import {Skeleton} from '@atb/components/skeleton';
 import {

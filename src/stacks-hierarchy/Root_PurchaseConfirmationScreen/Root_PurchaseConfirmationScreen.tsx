@@ -72,7 +72,7 @@ import {startApplePayPayment} from './start-apple-pay';
 import {Loading} from '@atb/components/loading';
 import type {TripAnalytics} from '@atb/screen-components/travel-details-screens';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
-import {useStoredTripPatterns} from '@atb/modules/experimental-store-trip-patterns';
+import {useStoredTripPatterns} from '@atb/modules/store-trip-patterns';
 import {useIsExperimentalEnabled} from '@atb/modules/experimental';
 import type {TripPattern} from '@atb/api/types/trips';
 import {openUrl} from '@atb/utils/open-url';
