@@ -21,7 +21,7 @@ import {useAppStateStatus} from '@atb/utils/use-app-state-status';
 export const useGeofencingZoneWarning = (
   vehicleId?: string,
   mapViewRef?: RefObject<MapView | null>,
-  lastMapIdleAt?: number,
+  onMapIdleRef?: RefObject<(() => void) | null>,
 ) => {
   const {isGeofencingZonesAsTilesEnabled} = useFeatureTogglesContext();
   const [geofencingZoneWarning, setGeofencingZoneWarning] =
@@ -29,6 +29,17 @@ export const useGeofencingZoneWarning = (
   const {getGeofencingZoneContent} = useGeofencingZoneContent();
   const {location} = useGeolocationContext();
   const appStateStatus = useAppStateStatus();
+  // Key of the currently shown warning, used to avoid replacing the state with
+  // an identical warning, which would re-render the sheet on every check.
+  const warningKeyRef = useRef<string | null>(null);
+  const setWarning = (
+    key: string | null,
+    getContent: () => GeofencingZoneContent | null,
+  ) => {
+    if (warningKeyRef.current === key) return;
+    warningKeyRef.current = key;
+    setGeofencingZoneWarning(getContent());
+  };
 
   const throttledCallback = useRef(
     throttle(async (coordinates: Coordinates) => {
@@ -48,7 +59,7 @@ export const useGeofencingZoneWarning = (
       );
 
       if (!geofencingZoneFeatures || geofencingZoneFeatures.length === 0) {
-        setGeofencingZoneWarning(null);
+        setWarning(null, () => null);
         return;
       }
 
@@ -71,19 +82,17 @@ export const useGeofencingZoneWarning = (
             ? featProps?.station_parking
             : featProps?.geofencingZoneCustomProps?.isStationParking) ?? false;
 
-        const geofencingZoneContent = getGeofencingZoneContent(
-          code,
-          isStationParking,
+        setWarning(`${code}:${isStationParking}`, () =>
+          getGeofencingZoneContent(code, isStationParking),
         );
-        setGeofencingZoneWarning(geofencingZoneContent);
       } else {
-        setGeofencingZoneWarning(null);
+        setWarning(null, () => null);
       }
     }, 1000),
   ).current;
 
-  // Re-check the warning on location change, map idle and app foreground,
-  // since the rendered zones may have been outdated at the last location update.
+  // Re-check the warning on location change and app foreground, since the
+  // rendered zones may have been outdated at the last location update.
   useEffect(() => {
     if (appStateStatus !== 'active') return;
     if (location?.coordinates) {
@@ -94,9 +103,22 @@ export const useGeofencingZoneWarning = (
     throttledCallback,
     vehicleId,
     mapViewRef,
-    lastMapIdleAt,
     appStateStatus,
   ]);
+
+  // Also re-check when the map is idle. Registered through a ref instead of
+  // state/props so that map idle events don't cause re-renders.
+  useEffect(() => {
+    if (!onMapIdleRef || appStateStatus !== 'active') return;
+    const coordinates = location?.coordinates;
+    const onMapIdle = () => {
+      if (coordinates) throttledCallback(coordinates);
+    };
+    onMapIdleRef.current = onMapIdle;
+    return () => {
+      if (onMapIdleRef.current === onMapIdle) onMapIdleRef.current = null;
+    };
+  }, [onMapIdleRef, location?.coordinates, throttledCallback, appStateStatus]);
 
   return {geofencingZoneWarning};
 };

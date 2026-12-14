@@ -119,7 +119,9 @@ export const Map = (props: MapProps) => {
   const mapViewRef = useRef<MapView>(null);
   const mapStateRef = useRef<MapState | null>(null);
   const [initMapLoaded, setInitMapLoaded] = useState(false);
-  const [lastMapIdleAt, setLastMapIdleAt] = useState<number>();
+  // Registered by the active trip sheet to re-check geofencing zone warnings
+  // when the map is idle. Kept in a ref to avoid re-rendering on every idle.
+  const onMapIdleRef = useRef<(() => void) | null>(null);
   const {bottomSheetMapRef} = useBottomSheetContext();
   const onPressStartRef = useRef<boolean>(false);
 
@@ -475,7 +477,7 @@ export const Map = (props: MapProps) => {
           }}
           onMapIdle={
             activeShmoBooking?.bookingId
-              ? () => setLastMapIdleAt(Date.now())
+              ? () => onMapIdleRef.current?.()
               : undefined
           }
         >
@@ -583,7 +585,7 @@ export const Map = (props: MapProps) => {
       <MapBottomSheets
         mapViewRef={mapViewRef}
         mapCameraRef={mapCameraRef}
-        lastMapIdleAt={lastMapIdleAt}
+        onMapIdleRef={onMapIdleRef}
         mapProps={props}
         tabBarHeight={tabBarHeight}
         navigateToShmoSupport={navigateToShmoSupport}
