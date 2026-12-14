@@ -1,4 +1,5 @@
 import {RefObject, useEffect, useRef, useState} from 'react';
+import {Dimensions} from 'react-native';
 import {MapView} from '@rnmapbox/maps';
 import {useGeolocationContext} from '@atb/modules/geolocation';
 import {
@@ -17,6 +18,7 @@ import {Coordinates} from '@atb/utils/coordinates';
 import {GeofencingZoneCode} from '@atb-as/theme';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
 import {useAppStateStatus} from '@atb/utils/use-app-state-status';
+import {geofencingZonesAsTilesMinZoomLevel} from '../components/mobility/GeofencingZonesAsTiles';
 
 export const useGeofencingZoneWarning = (
   vehicleId?: string,
@@ -44,6 +46,16 @@ export const useGeofencingZoneWarning = (
   const throttledCallback = useRef(
     throttle(async (coordinates: Coordinates) => {
       if (!mapViewRef?.current) return null;
+
+      // Only rendered features can be queried. If zones are not rendered at
+      // the user's position (off-screen, or zoomed out), keep the current
+      // warning instead of clearing it.
+      const canQueryZones = await areZonesRenderedAtPoint(
+        mapViewRef.current,
+        coordinates,
+        isGeofencingZonesAsTilesEnabled,
+      );
+      if (!canQueryZones) return;
 
       const featuresAtLocation = await getFeaturesAtPoint(
         [coordinates.longitude, coordinates.latitude],
@@ -121,4 +133,26 @@ export const useGeofencingZoneWarning = (
   }, [onMapIdleRef, location?.coordinates, throttledCallback, appStateStatus]);
 
   return {geofencingZoneWarning};
+};
+
+const areZonesRenderedAtPoint = async (
+  mapView: MapView,
+  coordinates: Coordinates,
+  isGeofencingZonesAsTilesEnabled: boolean,
+) => {
+  try {
+    if (isGeofencingZonesAsTilesEnabled) {
+      const zoom = await mapView.getZoom();
+      if (zoom < geofencingZonesAsTilesMinZoomLevel) return false;
+    }
+    const [x, y] = await mapView.getPointInView([
+      coordinates.longitude,
+      coordinates.latitude,
+    ]);
+    // The map fills the window, so use the window size as the map view size.
+    const {width, height} = Dimensions.get('window');
+    return x >= 0 && x <= width && y >= 0 && y <= height;
+  } catch {
+    return false;
+  }
 };
