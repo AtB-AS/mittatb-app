@@ -49,7 +49,7 @@ jobs:
     needs: detect-changes
     if: needs.detect-changes.outputs.should_build != 'false'
     name: Set-up tools and warm up cache
-    runs-on: macOS-26
+    runs-on: xcode-27
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -106,7 +106,7 @@ jobs:
         if: inputs.force-build == 'true' || steps.pods-cache.outputs.cache-hit != 'true'
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: 'latest-stable'
+          xcode-version: '27'
       - name: Install CocoaPods
         working-directory: ios
         if: inputs.force-build == 'true' || steps.pods-cache.outputs.cache-hit != 'true'
@@ -121,7 +121,7 @@ jobs:
         org: ${{ fromJson(needs.setup.outputs.matrix) }}
     environment: ${{ matrix.org }}
     timeout-minutes: 360
-    runs-on: macOS-26
+    runs-on: xcode-27
     env:
       KEYCHAIN_NAME: 'CI'
     steps:
