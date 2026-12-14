@@ -99,7 +99,15 @@ elif [[ "$CURRENT_BRANCH" == "release/"* ]]; then
   MAJOR_MINOR=$(echo "$CURRENT_BRANCH" | sed 's/release\///')
   RELEASE_BRANCH="$CURRENT_BRANCH"
 
-  if [[ "$PKG_MAJOR.$PKG_MINOR" != "$MAJOR_MINOR" ]]; then
+  # Patch release branches (e.g. release/1.94.1) are compared against the full
+  # package.json version, other release branches against major.minor only.
+  if [[ "$MAJOR_MINOR" == *.*.* ]]; then
+    EXPECTED_VERSION="$CURRENT_PACKAGE_VERSION"
+  else
+    EXPECTED_VERSION="$PKG_MAJOR.$PKG_MINOR"
+  fi
+
+  if [[ "$EXPECTED_VERSION" != "$MAJOR_MINOR" ]]; then
     echo "⚠️  package.json version ($CURRENT_PACKAGE_VERSION) does not match release branch '$CURRENT_BRANCH'."
     echo ""
   fi
