@@ -73,7 +73,6 @@ import {Loading} from '@atb/components/loading';
 import type {TripAnalytics} from '@atb/screen-components/travel-details-screens';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
 import {useStoredTripPatterns} from '@atb/modules/store-trip-patterns';
-import {useIsExperimentalEnabled} from '@atb/modules/experimental';
 import type {TripPattern} from '@atb/api/types/trips';
 import {openUrl} from '@atb/utils/open-url';
 import {useDelayGate} from '@atb/utils/use-delay-gate';
@@ -118,10 +117,10 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
 
   const {
     isSaveTripsEnabled,
+    isSaveTripsOnPurchaseEnabled,
     isVippsPaymentAgreementEnabled,
     isPaymentAgreementOnboardingCheckboxEnabled,
   } = useFeatureTogglesContext();
-  const isAutoSaveTripsEnabled = useIsExperimentalEnabled();
   const {addTripPattern, canAddTripPattern} = useStoredTripPatterns();
   // Several sources can end the same purchase, so only save the trip and
   // navigate once.
@@ -129,7 +128,7 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
 
   const tripPatternToSave =
     isSaveTripsEnabled &&
-    isAutoSaveTripsEnabled &&
+    isSaveTripsOnPurchaseEnabled &&
     !recipient &&
     params.tripPattern &&
     canAddTripPattern(params.tripPattern)
