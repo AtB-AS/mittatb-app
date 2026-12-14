@@ -40,7 +40,7 @@ import {configureReanimatedLogger} from 'react-native-reanimated';
 import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 import {BottomSheetContextProvider} from './components/bottom-sheet/BottomSheetContext';
 import {EventStreamContextProvider} from './modules/event-stream/EventStreamContext';
-import {StoredTripPatternsContextProvider} from '@atb/modules/experimental-store-trip-patterns';
+import {StoredTripPatternsContextProvider} from '@atb/modules/store-trip-patterns';
 
 configureAndStartBugsnag();
 configureReanimatedLogger({

@@ -1,5 +1,5 @@
 import {TripPattern} from '@atb/api/types/trips';
-import {translation as _, useTranslation} from '@atb/translations';
+import {StoredTripPatternsTexts, useTranslation} from '@atb/translations';
 import {useMemo} from 'react';
 import {useStoredTripPatterns} from './StoredTripPatternsContext';
 import {Button} from '@atb/components/button';
@@ -51,8 +51,8 @@ export const SaveTripPatternButtonComponent: React.FC<
       surfaceColor="accent"
       accessibilityHint={
         isStored
-          ? t(SaveTripPatternButtonComponentTexts.removeTrip.a11yHint)
-          : t(SaveTripPatternButtonComponentTexts.saveTrip.a11yHint)
+          ? t(StoredTripPatternsTexts.saveTripPatternButton.removeTrip.a11yHint)
+          : t(StoredTripPatternsTexts.saveTripPatternButton.saveTrip.a11yHint)
       }
       onPress={() => {
         if (isStored) {
@@ -67,7 +67,7 @@ export const SaveTripPatternButtonComponent: React.FC<
             () =>
               AccessibilityInfo.announceForAccessibility(
                 t(
-                  SaveTripPatternButtonComponentTexts.removeTrip
+                  StoredTripPatternsTexts.saveTripPatternButton.removeTrip
                     .a11yAnnouncement,
                 ),
               ),
@@ -85,7 +85,8 @@ export const SaveTripPatternButtonComponent: React.FC<
             () =>
               AccessibilityInfo.announceForAccessibility(
                 t(
-                  SaveTripPatternButtonComponentTexts.saveTrip.a11yAnnouncement,
+                  StoredTripPatternsTexts.saveTripPatternButton.saveTrip
+                    .a11yAnnouncement,
                 ),
               ),
             100,
@@ -94,8 +95,8 @@ export const SaveTripPatternButtonComponent: React.FC<
       }}
       text={
         isStored
-          ? t(SaveTripPatternButtonComponentTexts.removeTrip.text)
-          : t(SaveTripPatternButtonComponentTexts.saveTrip.text)
+          ? t(StoredTripPatternsTexts.saveTripPatternButton.removeTrip.text)
+          : t(StoredTripPatternsTexts.saveTripPatternButton.saveTrip.text)
       }
       leftIcon={isStored ? {svg: SaveFill} : {svg: Save}}
       expanded={true}
@@ -104,33 +105,4 @@ export const SaveTripPatternButtonComponent: React.FC<
       mode="secondary"
     />
   );
-};
-
-const SaveTripPatternButtonComponentTexts = {
-  saveTrip: {
-    text: _('Lagre reise', 'Save trip', 'Lagre reise'),
-    a11yHint: _(
-      'Reise er ikke lagret. Aktivér for å lagre reise',
-      'Trip is not saved. Activate to save trip',
-      'Reise er ikke lagret. Aktivér for å lagre reise',
-    ),
-    a11yAnnouncement: _(
-      'Reise lagret. Aktivér igjen for å fjern lagret reise',
-      'Trip saved. Activate again to remove saved trip',
-      'Reise lagret. Aktivér igjen for å fjern lagret reise',
-    ),
-  },
-  removeTrip: {
-    text: _('Fjern lagret reise', 'Remove saved trip', 'Fjern lagret reise'),
-    a11yHint: _(
-      'Reise er lagret. Aktivér for å fjern lagret reise',
-      'Activate to remove saved trip',
-      'Reise er lagret. Aktivér for å fjern lagret reise',
-    ),
-    a11yAnnouncement: _(
-      'Reise fjernet. Aktivér igjen for å lagre reise',
-      'Trip removed. Activate again to save trip',
-      'Reise fjernet. Aktivér igjen for å lagre reise',
-    ),
-  },
 };
