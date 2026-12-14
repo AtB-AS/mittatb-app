@@ -1,4 +1,5 @@
 import polyline from '@mapbox/polyline';
+import distance from '@turf/distance';
 import {Feature, LineString, Point, Position} from 'geojson';
 import {flatMap} from '@atb/utils/array';
 
@@ -88,6 +89,53 @@ export function getRouteStartAndEnd(features: MapLine[]): {
     start: firstLine ? getFirstAndLastPosition(firstLine)[0] : undefined,
     end: lastLine ? getFirstAndLastPosition(lastLine)[1] : undefined,
   };
+}
+
+/**
+ * Gets the position halfway along a line, measured along the line itself so
+ * it stays on the line when the line bends.
+ */
+export function getMidpointAlongLine(line: MapLine): Position {
+  const coordinates = line.geometry.coordinates;
+  const segmentLengths = coordinates
+    .slice(1)
+    .map((position, i) => distance(coordinates[i], position));
+  let remainingLength =
+    segmentLengths.reduce((total, length) => total + length, 0) / 2;
+  for (let i = 0; i < segmentLengths.length; i++) {
+    const segmentLength = segmentLengths[i];
+    if (remainingLength <= segmentLength) {
+      const fraction = segmentLength ? remainingLength / segmentLength : 0;
+      const [fromLon, fromLat] = coordinates[i];
+      const [toLon, toLat] = coordinates[i + 1];
+      return [
+        fromLon + (toLon - fromLon) * fraction,
+        fromLat + (toLat - fromLat) * fraction,
+      ];
+    }
+    remainingLength -= segmentLength;
+  }
+  return coordinates[coordinates.length - 1];
+}
+
+/**
+ * Gets the midpoint of each walk between two non-walking lines, which is
+ * where the transfer labels are placed. Walks at the start or end of the trip
+ * are not transfers.
+ */
+export function getWalkTransferPositions(features: MapLine[]): Position[] {
+  const nonFadedFeatures = features.filter((f) => !f.faded);
+  const isWalk = (line: MapLine) => line.travelType === 'foot';
+  return nonFadedFeatures
+    .filter(
+      (line, index, lines) =>
+        index > 0 &&
+        index < lines.length - 1 &&
+        isWalk(line) &&
+        !isWalk(lines[index - 1]) &&
+        !isWalk(lines[index + 1]),
+    )
+    .map((line) => getMidpointAlongLine(line));
 }
 
 export function createMapLines(

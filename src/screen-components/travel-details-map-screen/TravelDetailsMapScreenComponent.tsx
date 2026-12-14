@@ -40,6 +40,7 @@ import {
   createMapLines,
   getMapBounds,
   getRouteStartAndEnd,
+  getWalkTransferPositions,
   pointOf,
 } from './utils';
 
@@ -130,6 +131,10 @@ export const TravelDetailsMapScreenComponent = ({
   );
   const startPlace = routeStartAndEnd.start ?? fromPlace;
   const endPlace = routeStartAndEnd.end ?? toPlace;
+  const walkTransferPositions = useMemo(
+    () => getWalkTransferPositions(features),
+    [features],
+  );
 
   const followSeedLocation = followVehicle
     ? vehicles?.[0]?.vehicleWithPosition.location
@@ -227,11 +232,21 @@ export const TravelDetailsMapScreenComponent = ({
         />
         <FareZoneLinesAndLabels polygonCollection={fareZonePolygons} />
         <MapRoute lines={features} />
+        {walkTransferPositions.map((position, index) => (
+          <MapLabel
+            key={'transfer-' + index}
+            point={pointOf(position)}
+            id={'transfer-' + index}
+            text={t(MapTexts.transferPoint.label)}
+            pointsAt="line"
+          />
+        ))}
         {endPlace && (
           <MapLabel
             point={pointOf(endPlace)}
             id="end"
             text={t(MapTexts.endPoint.label)}
+            pointsAt="dot"
           />
         )}
         {startPlace && (
@@ -239,6 +254,7 @@ export const TravelDetailsMapScreenComponent = ({
             point={pointOf(startPlace)}
             id="start"
             text={t(MapTexts.startPoint.label)}
+            pointsAt="dot"
           />
         )}
         {vehicles?.map((vehicle, index) => {
