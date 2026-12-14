@@ -266,6 +266,7 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
       if (
         !url ||
         (paymentMethod?.paymentType &&
+          paymentMethod.paymentType !== PaymentType.GooglePay &&
           isNonRecurringPaymentType(paymentMethod.paymentType))
       ) {
         // For free and Apple Pay purchases, no futher action is needed here.
