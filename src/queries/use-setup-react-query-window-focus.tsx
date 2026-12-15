@@ -11,6 +11,7 @@ export const useSetupReactQueryWindowFocus = () => {
   }, []);
 
   useEffect(() => {
+    onAppStateChange(AppState.currentState);
     const subscription = AppState.addEventListener('change', onAppStateChange);
     return () => subscription.remove();
   }, [onAppStateChange]);
