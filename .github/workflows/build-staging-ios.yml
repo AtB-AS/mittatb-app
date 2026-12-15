@@ -25,6 +25,9 @@ on:
 permissions:
   contents: read
 
+env:
+  XCODE_VERSION: '27'
+
 jobs:
   detect-changes:
     name: Detect changes
@@ -106,7 +109,7 @@ jobs:
         if: inputs.force-build == 'true' || steps.pods-cache.outputs.cache-hit != 'true'
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '27'
+          xcode-version: ${{ env.XCODE_VERSION }}
       - name: Install CocoaPods
         working-directory: ios
         if: inputs.force-build == 'true' || steps.pods-cache.outputs.cache-hit != 'true'
@@ -135,7 +138,7 @@ jobs:
           path: |
             AtB.ipa
             AtB.app.dSYM.zip
-          key: ${{ matrix.org }}-ipa-app-ios-cache-${{ hashFiles('ios/**') }}-${{ hashFiles('.yalc/**') }}-${{ hashFiles('.env') }}-${{ hashFiles('assets*/') }}
+          key: ${{ matrix.org }}-ipa-app-ios-cache-xcode${{ env.XCODE_VERSION }}-${{ hashFiles('ios/**') }}-${{ hashFiles('.yalc/**') }}-${{ hashFiles('.env') }}-${{ hashFiles('assets*/') }}
       - name: Setup build dependencies, environment and assets
         uses: ./.github/actions/ios-build-setup
         with:
