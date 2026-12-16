@@ -70,7 +70,9 @@ export const SelectedFeatureIcon = ({
           iconAnchor: 'bottom',
           // Compensation for the shadow: the tip of the pin is 8px above the bottom of the sprite.
           iconTranslate: [0, 8],
+          iconTranslateAnchor: 'viewport',
           textTranslate: [0, 8],
+          textTranslateAnchor: 'viewport',
           iconTextFit: 'both',
           iconSize: 1,
           iconAllowOverlap: true,
