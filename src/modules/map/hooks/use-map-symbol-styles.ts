@@ -17,6 +17,7 @@ import {PropulsionType} from '@atb/api/types/generated/mobility-types_v2';
 export const scaleTransitionZoomRange = 0.4;
 const opacityTransitionExtraZoomRange = scaleTransitionZoomRange / 8;
 const smallestAllowedSizeFactor = 0.3;
+const baseTextSizePx = 12.6;
 
 type MapSymbolStylesProps = {
   selectedFeaturePropertyId: SelectedMapItemProperties['id'];
@@ -84,15 +85,9 @@ export const useMapSymbolStyles = ({
     mapItemIconNonClusterState,
   ];
 
-  const reduceIconSize: Expression = [
-    'all',
-    ['any', pinType === 'station', isCluster],
-    ['!', isMinimized],
-  ];
+  const iconFullSize = 1;
 
-  const iconFullSize: Expression = ['case', reduceIconSize, 0.855, 1];
-
-  const {iconOpacity, iconSize} = getIconZoomTransitionStyle(
+  const {iconOpacity} = getIconZoomTransitionStyle(
     reachFullScaleAtZoomLevel,
     iconFullSize,
     scaleTransitionZoomRange,
@@ -217,7 +212,8 @@ export const useMapSymbolStyles = ({
     themeName,
   ];
 
-  const textOffsetXFactor = pinType == 'vehicle' ? 1 : 1.045;
+  const textSizePx = baseTextSizePx * textSizeFactor;
+
   const numberOfUnits: Expression =
     pinType == 'vehicle'
       ? count
@@ -253,16 +249,6 @@ export const useMapSymbolStyles = ({
     ['coalesce', numberOfUnits, 0],
   ];
 
-  const iconStyle: SymbolLayerStyleProps = {
-    iconImage,
-    iconOffset: [0, 0],
-    iconAllowOverlap: true,
-    iconOpacity,
-    iconSize,
-    symbolSortKey,
-    iconEmissiveStrength: 1,
-  };
-
   const textField: Expression =
     pinType == 'station'
       ? [
@@ -273,42 +259,41 @@ export const useMapSymbolStyles = ({
         ]
       : ['case', isCluster, numberOfUnitsLimitedAt99Plus, ''];
 
-  const textOffset: Expression = [
-    'case',
-    isMinimized,
-    [0.44, 0],
-    [
-      'step',
-      numberOfUnits,
-      [0.82 * textOffsetXFactor, 0],
-      100,
-      [1.0 * textOffsetXFactor, 0],
-    ],
+  // Pins with a label are fitted around it (iconTextFit), so their sprites must have a
+  // content box (`content` in the sprite index). They always have the same size and only
+  // fade in: Mapbox can't scale a stretchable sprite
+  const hasLabel: Expression = ['!=', textField, ''];
+  const startOfScaleTransition =
+    reachFullScaleAtZoomLevel - scaleTransitionZoomRange;
+  const iconSize: Expression = [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    startOfScaleTransition,
+    ['case', hasLabel, iconFullSize, smallestAllowedSizeFactor],
+    reachFullScaleAtZoomLevel,
+    iconFullSize,
   ];
 
-  const getCountAdjustedTextSize: (baseSize: number) => Expression = (
-    baseSize,
-  ) => [
-    'case',
-    isMinimized,
-    baseSize * textSizeFactor * 12.6,
-    [
-      'step',
-      numberOfUnits,
-      baseSize * textSizeFactor * 12.6,
-      100,
-      baseSize * textSizeFactor * 10.8,
-    ],
-  ];
+  const iconStyle: SymbolLayerStyleProps = {
+    iconImage,
+    iconTextFit: 'both',
+    iconOffset: [0, 0],
+    iconAllowOverlap: true,
+    iconOpacity,
+    iconSize,
+    symbolSortKey,
+    iconEmissiveStrength: 1,
+  };
 
   const textSize: Expression = [
     'interpolate',
     ['linear'],
     ['zoom'],
-    reachFullScaleAtZoomLevel - scaleTransitionZoomRange,
-    getCountAdjustedTextSize(1 * smallestAllowedSizeFactor),
+    startOfScaleTransition,
+    ['case', hasLabel, textSizePx, smallestAllowedSizeFactor * textSizePx],
     reachFullScaleAtZoomLevel,
-    getCountAdjustedTextSize(1),
+    textSizePx,
   ];
 
   const textStyle: SymbolLayerStyleProps = {
@@ -316,9 +301,8 @@ export const useMapSymbolStyles = ({
     textOpacity: iconOpacity, // Text opacity should follow same rules as icon opacity
     textColor: isDarkMode ? '#ffffff' : '#000000',
     textSize,
-    textOffset,
     textFont: ['Open Sans Bold'],
-    textAnchor: 'center',
+    textAnchor: 'left',
     textAllowOverlap: true,
   };
   return {
