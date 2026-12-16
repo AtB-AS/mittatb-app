@@ -135,6 +135,7 @@ export function QuayView({
             <DateSelection
               searchTime={searchTime}
               setSearchTime={setSearchTime}
+              allowEarlierToday
             />
           </View>
         </>
@@ -155,6 +156,7 @@ export function QuayView({
           testID="quay"
           showOnlyFavorites={showOnlyFavorites}
           searchDate={searchStartTime}
+          showDepartedDepartures={!!searchStartTime}
           mode={mode}
         />
       )}

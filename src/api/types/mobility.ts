@@ -692,7 +692,7 @@ export const ClusterPropertiesBaseSchema = z.object({
   count: z.number().gt(1),
   vehicle_type_form_factor: FormFactorSchema,
   vehicle_type_propulsion_type: MapItemPropulsionTypeSchema,
-  cluster_extent_meters: z.number().optional(),
+  cluster_extent_meters: z.number(),
 });
 
 // See martin.yaml -> vehicles_clustered, in the tile server

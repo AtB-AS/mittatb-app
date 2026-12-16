@@ -9,6 +9,7 @@ export {
   getFilteredLegsByWalkOrWaitTime,
   getIsTooLateToBookFlexLine,
   getLineA11yLabel,
+  getNonFreeLegs,
   getNoticesForEstimatedCall,
   getNoticesForServiceJourney,
   getTripPatternAnalytics,

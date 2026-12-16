@@ -557,8 +557,16 @@ describe('planner web', () => {
       ).toEqual({option: 'departure', date: '2026-10-30T14:00:00.000Z'});
     });
 
-    it('falls back to now when the search time is in the past', () => {
-      const searchTime = new Date('2026-10-30T10:00:00Z');
+    it('opens with an earlier search time on the current day', () => {
+      // Midnight 30 October in Norway
+      const searchTime = new Date('2026-10-29T23:00:00Z');
+      expect(
+        getSearchTime(`searchMode=departBy&searchTime=${searchTime.getTime()}`),
+      ).toEqual({option: 'departure', date: '2026-10-29T23:00:00.000Z'});
+    });
+
+    it('falls back to now when the search time is before the current day', () => {
+      const searchTime = new Date('2026-10-29T22:59:00Z');
       expect(
         getSearchTime(`searchMode=departBy&searchTime=${searchTime.getTime()}`),
       ).toBeUndefined();

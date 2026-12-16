@@ -51,7 +51,7 @@ import {
 import {useFocusEffect} from '@react-navigation/native';
 import {ErrorResponse} from '@atb-as/utils';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
-import {SaveTripPatternButtonComponent} from '@atb/modules/experimental-store-trip-patterns';
+import {SaveTripPatternButtonComponent} from '@atb/modules/store-trip-patterns';
 
 export type TripProps = {
   tripPattern: TripPattern;

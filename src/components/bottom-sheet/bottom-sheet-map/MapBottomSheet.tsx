@@ -1,6 +1,7 @@
 import React, {
   useCallback,
   PropsWithChildren,
+  useEffect,
   useMemo,
   useState,
   useRef,
@@ -71,8 +72,12 @@ export const MapBottomSheet = ({
 }: BottomSheetProps) => {
   const styles = useBottomSheetStyles();
   const sheetTopPosition = useSharedValue(0);
-  const {setPaddingBottomMap, setCurrentBottomSheet, mapState} =
-    useMapContext();
+  const {
+    setPaddingBottomMap,
+    setCurrentBottomSheet,
+    currentBottomSheet,
+    mapState,
+  } = useMapContext();
   const {height: screenHeight} = useWindowDimensions();
   const {minHeight: tabBarMinHeight} = useBottomNavigationStyles();
   const {top: safeAreaTop} = useSafeAreaInsets();
@@ -192,6 +197,31 @@ export const MapBottomSheet = ({
     });
   }, [setCurrentBottomSheet, mapState.bottomSheetType, mapState.feature]);
 
+  const initialIndex = canMinimize ? 1 : 0;
+
+  useEffect(() => {
+    if (
+      mapState.feature &&
+      currentBottomSheet.bottomSheetType === mapState.bottomSheetType &&
+      currentBottomSheet.feature?.properties?.id !==
+        mapState.feature.properties?.id
+    ) {
+      bottomSheetMapRef.current?.snapToIndex(initialIndex);
+      setCurrentBottomSheet({
+        bottomSheetType: mapState.bottomSheetType,
+        feature: mapState.feature,
+      });
+    }
+  }, [
+    bottomSheetMapRef,
+    currentBottomSheet.bottomSheetType,
+    currentBottomSheet.feature?.properties?.id,
+    initialIndex,
+    mapState.bottomSheetType,
+    mapState.feature,
+    setCurrentBottomSheet,
+  ]);
+
   return (
     <>
       {HeaderOverlay}
@@ -216,7 +246,7 @@ export const MapBottomSheet = ({
         onClose={onClose}
         accessible={false}
         maxDynamicContentSize={screenHeight - safeAreaTop - tabBarMinHeight}
-        index={canMinimize ? 1 : 0}
+        index={initialIndex}
         overrideReduceMotion={ReduceMotion.Never}
       >
         <BottomSheetTopPositionBridge sheetTopPosition={sheetTopPosition} />

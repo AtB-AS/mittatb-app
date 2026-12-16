@@ -51,6 +51,7 @@ export type RemoteConfig = {
   enable_push_notifications: boolean;
   enable_refunds: boolean;
   enable_save_trips: boolean;
+  enable_save_trips_on_purchase: boolean;
   enable_server_time: boolean;
   enable_shmo_deep_integration_citybike: boolean;
   enable_shmo_pause_button: boolean;
@@ -134,6 +135,7 @@ export const defaultRemoteConfig: RemoteConfig = {
   enable_push_notifications: false,
   enable_refunds: true,
   enable_save_trips: true,
+  enable_save_trips_on_purchase: false,
   enable_server_time: true,
   enable_shmo_deep_integration_citybike: false,
   enable_shmo_pause_button: false,
@@ -287,6 +289,9 @@ export function getConfig(): RemoteConfig {
   const enable_save_trips =
     values['enable_save_trips']?.asBoolean() ??
     defaultRemoteConfig.enable_save_trips;
+  const enable_save_trips_on_purchase =
+    values['enable_save_trips_on_purchase']?.asBoolean() ??
+    defaultRemoteConfig.enable_save_trips_on_purchase;
   const enable_server_time =
     values['enable_server_time']?.asBoolean() ??
     defaultRemoteConfig.enable_server_time;
@@ -443,6 +448,7 @@ export function getConfig(): RemoteConfig {
     enable_push_notifications,
     enable_refunds,
     enable_save_trips,
+    enable_save_trips_on_purchase,
     enable_server_time,
     enable_shmo_deep_integration_citybike,
     enable_shmo_pause_button,

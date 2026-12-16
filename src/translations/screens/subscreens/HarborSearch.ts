@@ -22,13 +22,39 @@ const HarborSearchTexts = {
   },
   results: {
     resultsHeading: _('Søkeresultater', 'Search results', 'Søkeresultat'),
-    nearestHeading: _('Nærmest deg', 'Nearest', 'Nærast deg'),
-    departureHeading: _('Avreisekaier', 'Departure harbors', 'Avreisekaier'),
+    departureHeadingNearest: _(
+      'Avreisekaier (nærmest deg)',
+      'Departure harbors (nearest first)',
+      'Avreisekaiar (nærast deg)',
+    ),
+    departureHeadingAlphabetical: _(
+      'Avreisekaier (alfabetisk)',
+      'Departure harbors (alphabetical)',
+      'Avreisekaiar (alfabetisk)',
+    ),
+    departureHeading: _('Avreisekaier', 'Departure harbors', 'Avreisekaiar'),
+    alphabeticalSortCheckbox: _(
+      'Sorter alfabetisk',
+      'Sort alphabetically',
+      'Sorter alfabetisk',
+    ),
     arrivalHeading: (fromHarborName: string) =>
       _(
         `Ankomststeder fra ${fromHarborName}`,
         `Destination harbors from ${fromHarborName}`,
         `Framkomststader frå ${fromHarborName}`,
+      ),
+    arrivalHeadingNearest: (fromHarborName: string) =>
+      _(
+        `Ankomststeder fra ${fromHarborName} (nærmest deg)`,
+        `Destination harbors from ${fromHarborName} (nearest first)`,
+        `Framkomststader frå ${fromHarborName} (nærast deg)`,
+      ),
+    arrivalHeadingAlphabetical: (fromHarborName: string) =>
+      _(
+        `Ankomststeder fra ${fromHarborName} (alfabetisk)`,
+        `Destination harbors from ${fromHarborName} (alphabetical)`,
+        `Framkomststader frå ${fromHarborName} (alfabetisk)`,
       ),
     item: {
       a11yLabel: (venueName: string) =>

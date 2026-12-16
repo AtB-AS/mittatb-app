@@ -221,6 +221,9 @@ const PurchaseOverviewTexts = {
       'Aktivér for å velje starttidspunkt',
     ),
   },
+  departureTime: {
+    title: _('Avgang', 'Departure', 'Avgang'),
+  },
   summary: {
     price: (priceString: string) =>
       _(

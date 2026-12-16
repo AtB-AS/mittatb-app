@@ -4,7 +4,9 @@ import {Point} from 'geojson';
 import hexToRgba from 'hex-to-rgba';
 import React from 'react';
 import {View} from 'react-native';
-import {MapLine, pointOf} from '../utils';
+import {getFirstAndLastPosition, MapLine, pointOf} from '../utils';
+
+export const ROUTE_DOT_RADIUS = 7.5;
 
 export const MapRoute: React.FC<{lines: MapLine[]}> = ({lines}) => {
   return (
@@ -17,8 +19,7 @@ export const MapRoute: React.FC<{lines: MapLine[]}> = ({lines}) => {
 };
 
 function getFirstAndLastPoint(line: MapLine): [Point, Point] {
-  const coordinates = line.geometry.coordinates;
-  const {0: first, [coordinates.length - 1]: last} = coordinates;
+  const [first, last] = getFirstAndLastPosition(line);
   return [pointOf(first), pointOf(last)];
 }
 
@@ -68,7 +69,7 @@ function MapLineItem({line, index}: MapLineItemProps) {
         <MapboxGL.CircleLayer
           id={'line-symbol-' + index}
           style={{
-            circleRadius: 7.5,
+            circleRadius: ROUTE_DOT_RADIUS,
             circleColor: lineColor,
             circleEmissiveStrength: 1,
           }}

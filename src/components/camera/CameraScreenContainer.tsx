@@ -40,47 +40,44 @@ export const CameraScreenContainer = ({
 
   return (
     <View style={styles.root}>
-      <View style={StyleSheet.absoluteFill} pointerEvents="auto">
-        {isAuthorized && children}
-      </View>
-
-      <View style={styles.overlay} pointerEvents="box-none">
-        <View style={styles.container}>
-          <StatusBar
-            barStyle="light-content"
-            translucent
-            backgroundColor="transparent"
-          />
-          <View style={styles.header} ref={focusRef}>
-            <NativeTouchable
-              variant="borderless"
-              onPress={onGoBack}
-              style={styles.back}
-            >
-              <ThemeIcon svg={SvgChevronLeft} color="#ffffff" />
-              <ThemeText typography="body__s__strong" color="#ffffff">
-                {t(ScreenHeaderTexts.headerButton.back.text)}
-              </ThemeText>
-            </NativeTouchable>
-          </View>
-          <View style={styles.content}>
-            <ThemeText typography="heading__l" color="#ffffff">
-              {title}
+      <View style={styles.container}>
+        <StatusBar
+          barStyle="light-content"
+          translucent
+          backgroundColor="transparent"
+        />
+        <View style={styles.header} ref={focusRef}>
+          <NativeTouchable
+            variant="borderless"
+            onPress={onGoBack}
+            style={styles.back}
+          >
+            <ThemeIcon svg={SvgChevronLeft} color="#ffffff" />
+            <ThemeText typography="body__s__strong" color="#ffffff">
+              {t(ScreenHeaderTexts.headerButton.back.text)}
             </ThemeText>
-            {!!secondaryText && (
-              <ThemeText typography="body__s" color="#ffffff">
-                {secondaryText}
-              </ThemeText>
-            )}
-            {!!errorMessage && (
-              <MessageInfoBox
-                type="error"
-                message={errorMessage}
-                a11yLiveRegion="polite"
-              />
-            )}
-          </View>
+          </NativeTouchable>
         </View>
+        <View style={styles.content}>
+          <ThemeText typography="heading__l" color="#ffffff">
+            {title}
+          </ThemeText>
+          {!!secondaryText && (
+            <ThemeText typography="body__s" color="#ffffff">
+              {secondaryText}
+            </ThemeText>
+          )}
+          {!!errorMessage && (
+            <MessageInfoBox
+              type="error"
+              message={errorMessage}
+              a11yLiveRegion="polite"
+            />
+          )}
+        </View>
+      </View>
+      <View style={styles.cameraArea}>
+        {isAuthorized && children}
         {isAuthorized === undefined && (
           <View style={[styles.cameraFallback, styles.cameraFallbackContent]}>
             <Processing message={t(CameraTexts.loading)} />
@@ -114,8 +111,8 @@ const useStyles = StyleSheet.createThemeHook(
         flex: 1,
         backgroundColor: 'black',
       },
-      overlay: {
-        ...StyleSheet.absoluteFill,
+      cameraArea: {
+        flex: 1,
       },
       container: {
         gap: theme.spacing.medium,

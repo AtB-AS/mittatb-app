@@ -116,6 +116,7 @@ export const StopPlacesSheetView = (props: Props) => {
           testID={'quay' + index}
           showOnlyFavorites={false}
           searchDate={searchTime}
+          showDepartedDepartures={false}
           mode="Map"
         />
       )}
