@@ -25,11 +25,12 @@ export const SelectedFeatureIcon = ({
 
   const pinType = getPinType(selectedFeatureWithId?.properties);
 
+  const textSizeFactor = 1.61; // increased text size since the icon is larger
   const {iconStyle, textStyle} = useMapSymbolStyles({
     selectedFeaturePropertyId: selectedFeatureWithId?.properties?.id,
     pinType: pinType,
     reachFullScaleAtZoomLevel: 0,
-    textSizeFactor: 1.61, // increased text size since the icon is larger
+    textSizeFactor,
   });
   const {iconImage} = iconStyle;
   if (!selectedFeatureWithId) {
@@ -43,20 +44,10 @@ export const SelectedFeatureIcon = ({
     pinType == 'station' ? numVehiclesAvailable : '',
   ];
 
-  const numberOfUnits: Expression = [
-    'to-number',
-    pinType == 'station' ? numVehiclesAvailable : 1,
-  ];
-
-  const textOffset: Expression = [
-    'step',
-    numberOfUnits,
-    [0.9, -1.3],
-    100,
-    [1.1, -1.5],
-    1000,
-    [1.4, -2.0],
-  ];
+  // The pin is fitted around the label, so the label places it, not iconAnchor. The
+  // content box is centred 35px above the bottom of the 65px sprite.
+  const textSizePx = 12.6 * textSizeFactor;
+  const textOffset: [number, number] = [0, -35 / textSizePx];
 
   const customTextStyle = {
     ...textStyle,
@@ -77,7 +68,12 @@ export const SelectedFeatureIcon = ({
           ...customTextStyle,
           iconImage,
           iconAnchor: 'bottom',
-          iconOffset: [0, 10], // compensation for shadow
+          // Compensation for the shadow: the tip of the pin is 8px above the bottom of the sprite.
+          iconTranslate: [0, 8],
+          iconTranslateAnchor: 'viewport',
+          textTranslate: [0, 8],
+          textTranslateAnchor: 'viewport',
+          iconTextFit: 'both',
           iconSize: 1,
           iconAllowOverlap: true,
         }}
