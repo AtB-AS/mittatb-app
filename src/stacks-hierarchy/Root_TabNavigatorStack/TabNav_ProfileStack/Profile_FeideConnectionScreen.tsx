@@ -12,10 +12,13 @@ import {FEIDE_CALLBACK_URL} from '@atb/api/identity';
 import {closeInAppBrowseriOS} from '@atb/modules/in-app-browser';
 import {storage} from '@atb/modules/storage';
 import {
+  useClaimSchoolTransportMutation,
   useConnectFeideMutation,
   useGetFeideConnectionQuery,
+  useGetSchoolTransportQuery,
   useInitFeideConnectMutation,
 } from '@atb/modules/feide';
+import {formatToShortDateWithFullYear} from '@atb/utils/date';
 import {ProfileScreenProps} from './navigation-types';
 
 type Props = ProfileScreenProps<'Profile_FeideConnectionScreen'>;
@@ -98,6 +101,14 @@ export const Profile_FeideConnectionScreen = ({navigation}: Props) => {
           />
         )}
 
+        {isConnected && (
+          <SchoolTransportSection
+            onContactCustomerService={() =>
+              navigation.navigate('Profile_HelpAndContactScreen')
+            }
+          />
+        )}
+
         {hasError &&
           (isAlreadyConnectedError ? (
             <MessageInfoBox
@@ -132,6 +143,120 @@ export const Profile_FeideConnectionScreen = ({navigation}: Props) => {
       </View>
     </FullScreenView>
   );
+};
+
+const SchoolTransportSection = ({
+  onContactCustomerService,
+}: {
+  onContactCustomerService: () => void;
+}) => {
+  const {t, language} = useTranslation();
+  const {
+    data: schoolTransport,
+    isError: isLoadError,
+    refetch,
+  } = useGetSchoolTransportQuery({enabled: true});
+  const {
+    mutate: claim,
+    isPending: isClaiming,
+    isError: isClaimError,
+  } = useClaimSchoolTransportMutation();
+
+  const status = schoolTransport?.status;
+
+  if (isLoadError && !schoolTransport) {
+    return (
+      <MessageInfoBox
+        type="error"
+        message={t(FeideConnectionTexts.schoolTransport.loadError)}
+        onPressConfig={{
+          action: () => refetch(),
+          text: t(FeideConnectionTexts.schoolTransport.retryButton),
+        }}
+      />
+    );
+  }
+
+  // A claim that fails at the HTTP level is shown the same way as `failed`:
+  // the same button resumes it.
+  if (status === 'failed' || (status === 'available' && isClaimError)) {
+    return (
+      <>
+        <MessageInfoBox
+          type="error"
+          message={t(FeideConnectionTexts.schoolTransport.failed)}
+        />
+        <Button
+          surfaceColor="accent"
+          onPress={() => claim()}
+          text={t(FeideConnectionTexts.schoolTransport.retryButton)}
+          expanded={true}
+          loading={isClaiming}
+          disabled={isClaiming}
+          testID="retryClaimSchoolTransportButton"
+        />
+      </>
+    );
+  }
+
+  switch (status) {
+    case 'available':
+      return (
+        <>
+          <MessageInfoBox
+            type="info"
+            title={t(FeideConnectionTexts.schoolTransport.available.title)}
+            message={[
+              ...(schoolTransport?.rights ?? []).map(
+                (right) =>
+                  `${right.schoolName}, ${formatToShortDateWithFullYear(
+                    right.validFrom,
+                    language,
+                  )}–${formatToShortDateWithFullYear(right.validTo, language)}`,
+              ),
+              t(FeideConnectionTexts.schoolTransport.available.message),
+            ].join('\n')}
+          />
+          <Button
+            surfaceColor="accent"
+            onPress={() => claim()}
+            text={t(FeideConnectionTexts.schoolTransport.available.claimButton)}
+            expanded={true}
+            loading={isClaiming}
+            disabled={isClaiming}
+            testID="claimSchoolTransportButton"
+          />
+        </>
+      );
+    case 'done':
+      return (
+        <MessageInfoBox
+          type="valid"
+          title={t(FeideConnectionTexts.schoolTransport.done.title)}
+          message={t(FeideConnectionTexts.schoolTransport.done.message)}
+        />
+      );
+    case 'in_progress':
+      return (
+        <MessageInfoBox
+          type="info"
+          message={t(FeideConnectionTexts.schoolTransport.inProgress)}
+        />
+      );
+    case 'conflict':
+      return (
+        <MessageInfoBox
+          type="warning"
+          message={t(FeideConnectionTexts.schoolTransport.conflict)}
+          onPressConfig={{
+            action: onContactCustomerService,
+            text: t(FeideConnectionTexts.alreadyConnectedError.contactLink),
+          }}
+        />
+      );
+    default:
+      return null;
+  }
 };
 
 const useStyle = StyleSheet.createThemeHook((theme: Theme) => ({
