@@ -42,6 +42,7 @@ type BottomSheetModalProps = {
   enableDynamicSizing?: boolean;
   keyboardBehavior?: 'extend' | 'interactive' | 'fillParent';
   keyboardBlurBehavior?: 'none' | 'restore';
+  openCallback?: () => void;
   closeCallback?: () => void;
   fullyDismissedCallback?: () => void;
   Footer?: React.FC;
@@ -62,6 +63,7 @@ export const BottomSheetModal = ({
   enableDynamicSizing = true,
   keyboardBehavior = Platform.OS === 'ios' ? 'interactive' : 'extend',
   keyboardBlurBehavior,
+  openCallback,
   closeCallback,
   fullyDismissedCallback,
   Footer,
@@ -150,8 +152,9 @@ export const BottomSheetModal = ({
     if (canRunCallbacksRef.current) return;
 
     canRunCallbacksRef.current = true;
+    openCallback?.();
     setIsOpen(true);
-  }, [setIsOpen]);
+  }, [openCallback, setIsOpen]);
 
   const {internalRef} = useInternalBottomSheetModalRef(
     bottomSheetModalRef,
