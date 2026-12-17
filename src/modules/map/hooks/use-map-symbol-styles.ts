@@ -1,6 +1,10 @@
 import {useThemeContext} from '@atb/theme';
 
-import {nsrSymbolLayers, PinType} from '@atb-as/mapbox-shared';
+import {
+  nsrSymbolLayers,
+  PinType,
+  getIconZoomTransitionStyle,
+} from '@atb-as/mapbox-shared';
 import {
   Expression,
   SymbolLayerStyleProps,
@@ -10,16 +14,21 @@ type ExpressionField = Expression[1];
 import {SelectedMapItemProperties} from '../types';
 import {PropulsionType} from '@atb/api/types/generated/mobility-types_v2';
 
-// Symbols appear at smallSymbolsStartScale and reach full size across
-// scaleTransitionZoomRange, on an exponential curve: they stay small for a while,
-// then grow quickly. Their count text scales along with them.
+// Symbols without a label appear at smallSymbolsStartScale (12px of 28px) and reach
+// full size across scaleTransitionZoomRange, on an exponential curve: they stay small
+// for a while, then grow quickly.
 // Keep this a single segment (no stops in between). Mapbox evaluates zoom-based sizes
 // per whole zoom level of tiles, and live vehicle tiles load after the zoom changes, so
 // with more stops the icons jump in size when the next zoom level's tiles arrive.
 export const scaleTransitionZoomRange = 2.4;
-const scaleTransitionCurveBase = 8;
-const smallSymbolsStartScale = 0.25;
-const opacityTransitionZoomRange = 0.05;
+const scaleTransitionCurveBase = 16;
+const smallSymbolsStartScale = 12 / 28;
+const opacityTransitionExtraZoomRange = 0.05;
+const smallestAllowedSizeFactor = 0.3;
+const baseTextSizePx = 12.6;
+// EXPERIMENT: scale of station and cluster pins (the ones with a number) and their
+// number. Mapbox may keep the fixed parts of stretched sprites at full size.
+const labelledPinScale = 0.72;
 
 type MapSymbolStylesProps = {
   selectedFeaturePropertyId: SelectedMapItemProperties['id'];
@@ -87,34 +96,14 @@ export const useMapSymbolStyles = ({
     mapItemIconNonClusterState,
   ];
 
-  const reduceIconSize: Expression = [
-    'all',
-    ['any', pinType === 'station', isCluster],
-    ['!', isMinimized],
-  ];
+  const iconFullSize = 1;
 
-  const iconFullSize: Expression = ['case', reduceIconSize, 0.855, 1];
-
-  const appearAtZoomLevel =
-    reachFullScaleAtZoomLevel - scaleTransitionZoomRange;
-  const iconSize: Expression = [
-    'interpolate',
-    ['exponential', scaleTransitionCurveBase],
-    ['zoom'],
-    appearAtZoomLevel,
-    ['*', smallSymbolsStartScale, iconFullSize],
+  const {iconOpacity} = getIconZoomTransitionStyle(
     reachFullScaleAtZoomLevel,
     iconFullSize,
-  ];
-  const iconOpacity: Expression = [
-    'interpolate',
-    ['linear'],
-    ['zoom'],
-    appearAtZoomLevel,
-    0,
-    appearAtZoomLevel + opacityTransitionZoomRange,
-    1,
-  ];
+    scaleTransitionZoomRange,
+    opacityTransitionExtraZoomRange,
+  );
 
   const stopPlacesExpression: (Expression | ExpressionField)[] = nsrSymbolLayers
     .filter(
@@ -234,7 +223,8 @@ export const useMapSymbolStyles = ({
     themeName,
   ];
 
-  const textOffsetXFactor = pinType == 'vehicle' ? 1 : 1.045;
+  const textSizePx = baseTextSizePx * textSizeFactor;
+
   const numberOfUnits: Expression =
     pinType == 'vehicle'
       ? count
@@ -270,16 +260,6 @@ export const useMapSymbolStyles = ({
     ['coalesce', numberOfUnits, 0],
   ];
 
-  const iconStyle: SymbolLayerStyleProps = {
-    iconImage,
-    iconOffset: [0, 0],
-    iconAllowOverlap: true,
-    iconOpacity,
-    iconSize,
-    symbolSortKey,
-    iconEmissiveStrength: 1,
-  };
-
   const textField: Expression =
     pinType == 'station'
       ? [
@@ -290,42 +270,55 @@ export const useMapSymbolStyles = ({
         ]
       : ['case', isCluster, numberOfUnitsLimitedAt99Plus, ''];
 
-  const textOffset: Expression = [
+  // Pins with a label are fitted around it (iconTextFit), so their sprites must have a
+  // content box (`content` in the sprite index). They always have the same size and only
+  // fade in: Mapbox can't scale a stretchable sprite
+  const hasLabel: Expression = ['!=', textField, ''];
+  // The selected pin (SelectedFeatureIcon) sets its own size and places its number by
+  // the unscaled text size, so it keeps full size.
+  const isScaledLabelledPin: Expression = ['all', hasLabel, ['!', isSelected]];
+  const labelledPinSize: Expression = [
     'case',
-    isMinimized,
-    [0.44, 0],
-    [
-      'step',
-      numberOfUnits,
-      [0.82 * textOffsetXFactor, 0],
-      100,
-      [1.0 * textOffsetXFactor, 0],
-    ],
+    isScaledLabelledPin,
+    labelledPinScale,
+    iconFullSize,
   ];
-
-  const getCountAdjustedTextSize: (baseSize: number) => Expression = (
-    baseSize,
-  ) => [
-    'case',
-    isMinimized,
-    baseSize * textSizeFactor * 12.6,
-    [
-      'step',
-      numberOfUnits,
-      baseSize * textSizeFactor * 12.6,
-      100,
-      baseSize * textSizeFactor * 10.8,
-    ],
-  ];
-
-  const textSize: Expression = [
+  const startOfScaleTransition =
+    reachFullScaleAtZoomLevel - scaleTransitionZoomRange;
+  const iconSize: Expression = [
     'interpolate',
     ['exponential', scaleTransitionCurveBase],
     ['zoom'],
-    appearAtZoomLevel,
-    getCountAdjustedTextSize(smallSymbolsStartScale),
+    startOfScaleTransition,
+    ['case', hasLabel, labelledPinSize, smallSymbolsStartScale],
     reachFullScaleAtZoomLevel,
-    getCountAdjustedTextSize(1),
+    ['case', hasLabel, labelledPinSize, iconFullSize],
+  ];
+
+  const iconStyle: SymbolLayerStyleProps = {
+    iconImage,
+    iconTextFit: 'both',
+    iconOffset: [0, 0],
+    iconAllowOverlap: true,
+    iconOpacity,
+    iconSize,
+    symbolSortKey,
+    iconEmissiveStrength: 1,
+  };
+
+  const textSize: Expression = [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    startOfScaleTransition,
+    [
+      'case',
+      hasLabel,
+      ['*', labelledPinSize, textSizePx],
+      smallestAllowedSizeFactor * textSizePx,
+    ],
+    reachFullScaleAtZoomLevel,
+    ['*', labelledPinSize, textSizePx],
   ];
 
   const textStyle: SymbolLayerStyleProps = {
@@ -333,9 +326,8 @@ export const useMapSymbolStyles = ({
     textOpacity: iconOpacity, // Text opacity should follow same rules as icon opacity
     textColor: isDarkMode ? '#ffffff' : '#000000',
     textSize,
-    textOffset,
     textFont: ['Open Sans Bold'],
-    textAnchor: 'center',
+    textAnchor: 'left',
     textAllowOverlap: true,
   };
   return {

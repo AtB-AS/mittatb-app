@@ -8,17 +8,38 @@ import {
   NsrSymbolLayerTextLocation,
 } from '@atb-as/mapbox-shared';
 import {NsrProps} from './NationalStopRegistryFeatures';
-import {SymbolLayerStyleProps} from 'node_modules/@rnmapbox/maps/src/utils/MapboxStyles';
+import {
+  Expression,
+  SymbolLayerStyleProps,
+} from 'node_modules/@rnmapbox/maps/src/utils/MapboxStyles';
 import {Props as SymbolLayerProps} from 'node_modules/@rnmapbox/maps/src/components/SymbolLayer';
 import {useMemo} from 'react';
 import {hideItemsInTheDistanceFilter} from '../../hooks/use-map-symbol-styles';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {getFilterWhichOnlyShowsVisibleIds} from './get-filter-which-only-shows-visible-ids';
 
-// Stop places appear small and grow slowly until STOP_GROW_QUICKLY_FROM_ZOOM, then
-// grow quickly to full size (28px) by STOP_FULL_SIZE_AT_ZOOM.
-const STOP_GROW_QUICKLY_FROM_ZOOM = 14;
-const STOP_FULL_SIZE_AT_ZOOM = 14.4;
+// Visible stop pin size in px per zoom level. The pin is 28px at icon size 1.
+// Stops appear at 12px, grow to 14px, are 20px when mobility appears (zoom 14), and
+// reach full size together with the mobility symbols.
+// Keep these on whole zoom levels (only the last may be in between): Mapbox evaluates
+// zoom-based sizes per whole zoom level of tiles, and skips stops in between.
+const STOP_PIN_FULL_SIZE_PX = 28;
+const STOP_PIN_SIZE_PX_BY_ZOOM: [zoom: number, sizePx: number][] = [
+  [11, 12],
+  [12, 14],
+  [13, 14],
+  [14, 20],
+  [16, 20],
+  [16.4, 28],
+];
+const getStopPinIconSize = (appearAtZoomLevel: number): Expression => [
+  'interpolate',
+  ['linear'],
+  ['zoom'],
+  ...[[appearAtZoomLevel, 12] as const, ...STOP_PIN_SIZE_PX_BY_ZOOM]
+    .filter(([zoom], i) => i === 0 || zoom > appearAtZoomLevel)
+    .flatMap(([zoom, sizePx]) => [zoom, sizePx / STOP_PIN_FULL_SIZE_PX]),
+];
 
 export const useNsrSymbolLayers = (
   selectedFeaturePropertyId: NsrProps['selectedFeaturePropertyId'],
@@ -95,20 +116,7 @@ export const useNsrSymbolLayers = (
           ? {}
           : {
               iconImage,
-              // Replaces the shared growth (0.3x to full size over 1.5 zoom levels).
-              // Every stop type with an icon appears at 11.5 or earlier, so the
-              // stops below ascend.
-              iconSize: [
-                'interpolate',
-                ['linear'],
-                ['zoom'],
-                minZoomLevel,
-                0.25,
-                STOP_GROW_QUICKLY_FROM_ZOOM,
-                0.5,
-                STOP_FULL_SIZE_AT_ZOOM,
-                1,
-              ],
+              iconSize: getStopPinIconSize(minZoomLevel),
               iconOpacity,
               iconIgnorePlacement: true,
               iconAllowOverlap: true,
