@@ -20,7 +20,7 @@ import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 
 type Props<T extends string> = {
   initialDate?: string;
-  initialOption?: T;
+  initialOption: T;
   options: DateOptionAndText<T>[];
   heading?: string;
   onSave: (optionAndValue: DateOptionAndValue<T>) => void;
@@ -55,20 +55,22 @@ export const DatePickerSheet = <T extends string>({
   const {themeName} = useThemeContext();
   const locale = useLocaleContext();
 
+  const firstNonNowOption = options.find((o) => o.option !== 'now')?.option;
+  const startOption =
+    initialOption === 'now' && firstNonNowOption
+      ? firstNonNowOption
+      : initialOption;
+
   const [isSpinning, setIsSpinning] = useState(false);
   const [date, setDate] = useState(initialDate ?? new Date().toISOString());
-  const [selectedOptionId, setSelectedOptionId] = useState<T>(
-    initialOption ||
-      options.find((o) => o.selected)?.option ||
-      options[0].option,
-  );
+  const [selectedOptionId, setSelectedOptionId] = useState<T>(startOption);
 
   useEffect(() => {
     initialDate && setDate(initialDate);
   }, [initialDate]);
   useEffect(() => {
-    initialOption && setSelectedOptionId(initialOption);
-  }, [initialOption]);
+    setSelectedOptionId(startOption);
+  }, [startOption]);
 
   const nativeGesture = Gesture.Native().disallowInterruption(true);
 
@@ -81,6 +83,7 @@ export const DatePickerSheet = <T extends string>({
         onSave({option: selectedOptionId, date});
         giveFocus(onCloseFocusRef);
       }}
+      fullyDismissedCallback={() => setSelectedOptionId(startOption)}
       overrideClose={() => isSpinning}
       closeOnBackdropPress={!isSpinning}
       enablePanDownToClose={!isSpinning}
