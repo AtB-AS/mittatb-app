@@ -22,7 +22,8 @@ const geofencingZonesFeaturesLayerId = 'geofencing_zones_features';
 const geofencingZonesIconSourceLayerId = 'geofencing_zones_icons';
 const virtualStationsSourceLayerId = 'virtual_stations';
 
-const minZoomLevel = 9;
+export const geofencingZonesAsTilesMinZoomLevel = 9;
+const minZoomLevel = geofencingZonesAsTilesMinZoomLevel;
 const maxZoomLevel = 12;
 
 const code: Expression = ['coalesce', ['get', 'code'], 'allowed'];
