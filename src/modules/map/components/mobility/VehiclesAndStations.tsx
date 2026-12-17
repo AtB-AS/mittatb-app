@@ -25,6 +25,12 @@ import {
 const vehiclesAndStationsVectorSourceId =
   'vehicles-clustered-and-stations-source';
 
+// Stations are shown further out than vehicles. They share one source, which loads from
+// the stations' zoom level: the map service sends no vehicles below zoom 14, so no
+// vehicle data is loaded before vehicles are shown.
+const vehiclesMinZoomLevel = 14;
+const stationsMinZoomLevel = 13;
+
 export const VehiclesWithClusters = ({
   selectedFeatureId,
   showVehicles,
@@ -35,7 +41,7 @@ export const VehiclesWithClusters = ({
   showCarVehicles: boolean;
   hideSymbols?: boolean;
 }) => {
-  const minZoomLevel = 14;
+  const minZoomLevel = vehiclesMinZoomLevel;
   const {isSelected, iconStyle, textStyle} = useMapSymbolStyles({
     selectedFeaturePropertyId: selectedFeatureId,
     pinType: 'vehicle',
@@ -104,7 +110,7 @@ export const StationsWithClusters = ({
   showBikeStationParkingInfo?: boolean;
 }) => {
   const showVirtualStations = false; // not supported yet. Also – consider using a virtualStationsFilter prop instead
-  const minZoomLevel = 14;
+  const minZoomLevel = stationsMinZoomLevel;
   const {isSelected, iconStyle, textStyle} = useMapSymbolStyles({
     // During an active trip the selected feature id is the *rented vehicle's* id, which no
     // station matches - that minimizes every station and blanks out its label. No station is
@@ -266,7 +272,7 @@ export const useVehiclesAndStationsVectorSource: () => {
       source: {
         type: 'vector',
         tiles: [tileUrlTemplate || ''],
-        minzoom: 14,
+        minzoom: Math.min(vehiclesMinZoomLevel, stationsMinZoomLevel),
         maxzoom: 17,
         volatile: true,
       },

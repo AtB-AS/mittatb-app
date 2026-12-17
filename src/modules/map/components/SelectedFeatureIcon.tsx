@@ -32,7 +32,7 @@ export const SelectedFeatureIcon = ({
     reachFullScaleAtZoomLevel: 0,
     textSizeFactor,
   });
-  const {iconImage} = iconStyle;
+  const {iconImage, iconSizeScaleRange} = iconStyle;
   if (!selectedFeatureWithId) {
     return null;
   }
@@ -75,6 +75,7 @@ export const SelectedFeatureIcon = ({
           textTranslateAnchor: 'viewport',
           iconTextFit: 'both',
           iconSize: 1,
+          iconSizeScaleRange,
           iconAllowOverlap: true,
         }}
       />

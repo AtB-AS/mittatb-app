@@ -1,3 +1,52 @@
+diff --git a/android/src/main/java/com/rnmapbox/rnmbx/components/styles/RNMBXStyleFactory.kt b/android/src/main/java/com/rnmapbox/rnmbx/components/styles/RNMBXStyleFactory.kt
+index 3a3ca04..240c458 100644
+--- a/android/src/main/java/com/rnmapbox/rnmbx/components/styles/RNMBXStyleFactory.kt
++++ b/android/src/main/java/com/rnmapbox/rnmbx/components/styles/RNMBXStyleFactory.kt
+@@ -261,6 +261,8 @@ object RNMBXStyleFactory {
+                 setIconTextFit(layer, styleValue)
+               "iconTextFitPadding" ->
+                 setIconTextFitPadding(layer, styleValue)
++              "iconSizeScaleRange" ->
++                setIconSizeScaleRange(layer, styleValue)
+               "iconImage" ->
+                 style.addImage(styleValue!!, styleKey, object : OnAllImagesLoaded {
+                     override fun onAllImagesLoaded() {
+@@ -293,6 +295,8 @@ object RNMBXStyleFactory {
+                 setTextFont(layer, styleValue)
+               "textSize" ->
+                 setTextSize(layer, styleValue)
++              "textSizeScaleRange" ->
++                setTextSizeScaleRange(layer, styleValue)
+               "textMaxWidth" ->
+                 setTextMaxWidth(layer, styleValue)
+               "textLineHeight" ->
+@@ -2205,6 +2209,26 @@ object RNMBXStyleFactory {
+       }
+     }
+ 
++    @OptIn(com.mapbox.maps.MapboxExperimental::class)
++    fun setIconSizeScaleRange(layer: SymbolLayer, styleValue: RNMBXStyleValue ) {
++      val value = styleValue.getFloatArray(VALUE_KEY)
++      if (value != null) {
++        layer.iconSizeScaleRange(value)
++      } else {
++        Logger.e("RNMBXSymbol", "value for iconSizeScaleRange is null")
++      }
++    }
++
++    @OptIn(com.mapbox.maps.MapboxExperimental::class)
++    fun setTextSizeScaleRange(layer: SymbolLayer, styleValue: RNMBXStyleValue ) {
++      val value = styleValue.getFloatArray(VALUE_KEY)
++      if (value != null) {
++        layer.textSizeScaleRange(value)
++      } else {
++        Logger.e("RNMBXSymbol", "value for textSizeScaleRange is null")
++      }
++    }
++
+     fun setIconImage(layer: SymbolLayer, styleValue: RNMBXStyleValue ) {
+       if (styleValue.isExpression()) {
+         if (styleValue.isImageStringValue) {
 diff --git a/android/src/main/java/com/rnmapbox/rnmbx/components/styles/layers/RNMBXBackgroundLayerManager.kt b/android/src/main/java/com/rnmapbox/rnmbx/components/styles/layers/RNMBXBackgroundLayerManager.kt
 index f890bbf..5c1555c 100644
 --- a/android/src/main/java/com/rnmapbox/rnmbx/components/styles/layers/RNMBXBackgroundLayerManager.kt
@@ -125,6 +174,45 @@ index c519403..0fd364c 100644
        }
      }
  
+diff --git a/ios/RNMBX/RNMBXStyle.swift b/ios/RNMBX/RNMBXStyle.swift
+index a4d14a9..a4ad584 100644
+--- a/ios/RNMBX/RNMBXStyle.swift
++++ b/ios/RNMBX/RNMBXStyle.swift
+@@ -241,6 +241,8 @@ func symbolLayer(layer: inout SymbolLayer, reactStyle:Dictionary<String, Any>, o
+       self.setIconTextFit(&layer, styleValue:styleValue);
+     } else if (prop == "iconTextFitPadding") {
+       self.setIconTextFitPadding(&layer, styleValue:styleValue);
++    } else if (prop == "iconSizeScaleRange") {
++      self.setIconSizeScaleRange(&layer, styleValue:styleValue);
+     } else if (prop == "iconImage") {
+       styleValue.setImage(
+         bridge: bridge,
+@@ -273,6 +275,8 @@ func symbolLayer(layer: inout SymbolLayer, reactStyle:Dictionary<String, Any>, o
+       self.setTextFont(&layer, styleValue:styleValue);
+     } else if (prop == "textSize") {
+       self.setTextSize(&layer, styleValue:styleValue);
++    } else if (prop == "textSizeScaleRange") {
++      self.setTextSizeScaleRange(&layer, styleValue:styleValue);
+     } else if (prop == "textMaxWidth") {
+       self.setTextMaxWidth(&layer, styleValue:styleValue);
+     } else if (prop == "textLineHeight") {
+@@ -1870,6 +1874,16 @@ func setTextSize(_ layer: inout SymbolLayer, styleValue: RNMBXStyleValue)
+       
+ }
+ 
++func setIconSizeScaleRange(_ layer: inout SymbolLayer, styleValue: RNMBXStyleValue)
++{
++          layer.iconSizeScaleRange = styleValue.mglStyleValueArrayNumber();
++}
++
++func setTextSizeScaleRange(_ layer: inout SymbolLayer, styleValue: RNMBXStyleValue)
++{
++          layer.textSizeScaleRange = styleValue.mglStyleValueArrayNumber();
++}
++
+ func setTextMaxWidth(_ layer: inout SymbolLayer, styleValue: RNMBXStyleValue)
+ {
+       
 diff --git a/ios/RNMBX/RNMBXVectorSource.swift b/ios/RNMBX/RNMBXVectorSource.swift
 index f641f25..2c83257 100644
 --- a/ios/RNMBX/RNMBXVectorSource.swift
@@ -173,7 +261,7 @@ diff --git a/ios/RNMBX/RNMBXVectorSourceComponentView.mm b/ios/RNMBX/RNMBXVector
 index 1c1c04b..4f98ff5 100644
 --- a/ios/RNMBX/RNMBXVectorSourceComponentView.mm
 +++ b/ios/RNMBX/RNMBXVectorSourceComponentView.mm
-@@ -117,6 +117,10 @@ - (void)updateProps:(const Props::Shared &)props oldProps:(const Props::Shared &
+@@ -117,6 +117,10 @@ using namespace facebook::react;
      if (tms != nil) {
          _view.tms = tms;
      }
@@ -208,6 +296,46 @@ index 597e6c3..dbf468a 100644
    hasPressListener: UnsafeMixed<boolean>;
    hitbox: UnsafeMixed<any>;
    promoteId?: UnsafeMixed<any>;
+diff --git a/lib/module/utils/styleMap.js b/lib/module/utils/styleMap.js
+index 3336f78..8f104f8 100644
+--- a/lib/module/utils/styleMap.js
++++ b/lib/module/utils/styleMap.js
+@@ -91,6 +91,7 @@ const styleMap = {
+   iconSize: StyleTypes.Constant,
+   iconTextFit: StyleTypes.Enum,
+   iconTextFitPadding: StyleTypes.Constant,
++  iconSizeScaleRange: StyleTypes.Constant,
+   iconImage: StyleTypes.Image,
+   iconRotate: StyleTypes.Constant,
+   iconPadding: StyleTypes.Constant,
+@@ -103,6 +104,7 @@ const styleMap = {
+   textField: StyleTypes.Constant,
+   textFont: StyleTypes.Constant,
+   textSize: StyleTypes.Constant,
++  textSizeScaleRange: StyleTypes.Constant,
+   textMaxWidth: StyleTypes.Constant,
+   textLineHeight: StyleTypes.Constant,
+   textLetterSpacing: StyleTypes.Constant,
+diff --git a/lib/typescript/src/utils/MapboxStyles.d.ts b/lib/typescript/src/utils/MapboxStyles.d.ts
+index d77f35b..5c146ff 100644
+--- a/lib/typescript/src/utils/MapboxStyles.d.ts
++++ b/lib/typescript/src/utils/MapboxStyles.d.ts
+@@ -757,6 +757,7 @@ export interface SymbolLayerStyleProps {
+      * @requires iconImage, textField
+      */
+     iconTextFitPadding?: Value<number[], ['zoom', 'feature']>;
++    iconSizeScaleRange?: Value<number[]>;
+     /**
+      * Name of image in sprite to use for drawing an image background.
+      */
+@@ -834,6 +835,7 @@ export interface SymbolLayerStyleProps {
+      * @requires textField
+      */
+     textSize?: Value<number, ['zoom', 'feature']>;
++    textSizeScaleRange?: Value<number[]>;
+     /**
+      * The maximum line width for text wrapping.
+      *
 diff --git a/src/components/VectorSource.tsx b/src/components/VectorSource.tsx
 index 9ec76ee..9881967 100644
 --- a/src/components/VectorSource.tsx
@@ -281,3 +409,53 @@ index 597e6c3..dbf468a 100644
    hasPressListener: UnsafeMixed<boolean>;
    hitbox: UnsafeMixed<any>;
    promoteId?: UnsafeMixed<any>;
+diff --git a/src/utils/MapboxStyles.ts b/src/utils/MapboxStyles.ts
+index 980fc25..5bbd43b 100644
+--- a/src/utils/MapboxStyles.ts
++++ b/src/utils/MapboxStyles.ts
+@@ -911,6 +911,12 @@ export interface SymbolLayerStyleProps {
+    * @requires iconImage, textField
+    */
+   iconTextFitPadding?: Value<number[], ['zoom', 'feature']>;
++  /**
++   * Limits the possible scaling range for `iconSize`, `iconHaloWidth`, `iconHaloBlur` properties to be within [min-scale, max-scale]
++   *
++   * @experimental
++   */
++  iconSizeScaleRange?: Value<number[]>;
+   /**
+    * Name of image in sprite to use for drawing an image background.
+    */
+@@ -991,6 +997,12 @@ export interface SymbolLayerStyleProps {
+    * @requires textField
+    */
+   textSize?: Value<number, ['zoom', 'feature']>;
++  /**
++   * Limits the possible scaling range for `textSize`, `textHaloWidth`, `textHaloBlur` properties to be within [min-scale, max-scale]
++   *
++   * @experimental
++   */
++  textSizeScaleRange?: Value<number[]>;
+   /**
+    * The maximum line width for text wrapping.
+    *
+diff --git a/src/utils/styleMap.ts b/src/utils/styleMap.ts
+index 1e15739..0d2e545 100644
+--- a/src/utils/styleMap.ts
++++ b/src/utils/styleMap.ts
+@@ -96,6 +96,7 @@ const styleMap = {
+   iconSize: StyleTypes.Constant,
+   iconTextFit: StyleTypes.Enum,
+   iconTextFitPadding: StyleTypes.Constant,
++  iconSizeScaleRange: StyleTypes.Constant,
+   iconImage: StyleTypes.Image,
+   iconRotate: StyleTypes.Constant,
+   iconPadding: StyleTypes.Constant,
+@@ -108,6 +109,7 @@ const styleMap = {
+   textField: StyleTypes.Constant,
+   textFont: StyleTypes.Constant,
+   textSize: StyleTypes.Constant,
++  textSizeScaleRange: StyleTypes.Constant,
+   textMaxWidth: StyleTypes.Constant,
+   textLineHeight: StyleTypes.Constant,
+   textLetterSpacing: StyleTypes.Constant,
