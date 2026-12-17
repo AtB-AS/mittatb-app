@@ -63,6 +63,10 @@ export type TripProps = {
   ) => void;
   onPressQuay: (stopPlace: StopPlaceFragment, selectedQuayId?: string) => void;
   now: number;
+  /**
+   * Seats left for booking, by service journey id, shown on the matching leg.
+   */
+  availableSeatsByServiceJourneyId?: Record<string, number>;
 };
 export const Trip: React.FC<TripProps> = ({
   tripPattern,
@@ -71,6 +75,7 @@ export const Trip: React.FC<TripProps> = ({
   onPressDeparture,
   onPressQuay,
   now,
+  availableSeatsByServiceJourneyId,
 }) => {
   const styles = useStyle();
   const {t, language} = useTranslation();
@@ -235,6 +240,11 @@ export const Trip: React.FC<TripProps> = ({
                 step={index + 1}
                 leg={leg}
                 nextLegStartTime={nextDisplayedDeparture(filteredLegs, index)}
+                availableSeats={
+                  leg.serviceJourney
+                    ? availableSeatsByServiceJourneyId?.[leg.serviceJourney.id]
+                    : undefined
+                }
                 testID={'leg' + index}
                 onPressDeparture={onPressDeparture}
                 onPressQuay={onPressQuay}
