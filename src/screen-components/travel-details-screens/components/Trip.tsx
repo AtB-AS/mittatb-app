@@ -15,6 +15,7 @@ import {
   getFilteredLegsByWalkOrWaitTime,
   getLineDestinationName,
   getPublicCodeFromLeg,
+  getServiceJourneyIdToFollow,
   getShouldShowLiveVehicle,
   getStopIdsFromLegs,
   hasShortWaitTime,
@@ -92,6 +93,13 @@ export const Trip: React.FC<TripProps> = ({
     isFocusedAndActive,
   );
   const hasLiveVehicle = (vehiclePositions?.length ?? 0) > 0;
+  const vehicleServiceJourneyIds =
+    vehiclePositions?.map((v) => v.serviceJourney?.id).filter(isDefined) ?? [];
+  const serviceJourneyIdToFollow = getServiceJourneyIdToFollow(
+    tripPattern.legs,
+    vehicleServiceJourneyIds,
+    now,
+  );
 
   const tripPatternLegs = tripPattern?.legs;
 
@@ -135,6 +143,38 @@ export const Trip: React.FC<TripProps> = ({
     }, [requestReview]),
   );
 
+  // The map follows the first vehicle in the list, so the vehicle to follow
+  // is moved to the front.
+  const openDetailsMap = (followServiceJourneyId?: string) => {
+    shouldShowRequestReview.current = true;
+    const vehicles = [...(vehiclePositions ?? [])].sort(
+      (a, b) =>
+        Number(b.serviceJourney?.id === followServiceJourneyId) -
+        Number(a.serviceJourney?.id === followServiceJourneyId),
+    );
+    onPressDetailsMap({
+      serviceJourneyPolylines: mapLegs,
+      fromPlace: tripPatternLegs[0]?.fromPlace,
+      toPlace: tripPatternLegs[tripPatternLegs.length - 1].toPlace,
+      vehicles: vehicles.map((vehicleWithPosition) => {
+        const leg = tripPatternLegs.find(
+          (l) =>
+            l.serviceJourney?.id === vehicleWithPosition.serviceJourney?.id,
+        );
+        return {
+          vehicleWithPosition,
+          mode: leg?.mode,
+          subMode: leg?.transportSubmode,
+          lineNumber: leg && getPublicCodeFromLeg(leg),
+          destination: leg && getLineDestinationName(t, leg),
+        };
+      }),
+      followVehicle: !!followServiceJourneyId,
+      mapFilter,
+      stopIds: getStopIdsFromLegs(tripPatternLegs),
+    });
+  };
+
   return (
     <View style={styles.container}>
       {!isScreenReaderEnabled && tripPatternLegs && (
@@ -147,31 +187,7 @@ export const Trip: React.FC<TripProps> = ({
               ? TripDetailsTexts.trip.summary.followTripInMap.label
               : TripDetailsTexts.trip.summary.showTripInMap.label,
           )}
-          onExpand={() => {
-            shouldShowRequestReview.current = true;
-            onPressDetailsMap({
-              serviceJourneyPolylines: mapLegs,
-              fromPlace: tripPatternLegs[0]?.fromPlace,
-              toPlace: tripPatternLegs[tripPatternLegs.length - 1].toPlace,
-              vehicles: vehiclePositions?.map((vehicleWithPosition) => {
-                const leg = tripPatternLegs.find(
-                  (l) =>
-                    l.serviceJourney?.id ===
-                    vehicleWithPosition.serviceJourney?.id,
-                );
-                return {
-                  vehicleWithPosition,
-                  mode: leg?.mode,
-                  subMode: leg?.transportSubmode,
-                  lineNumber: leg && getPublicCodeFromLeg(leg),
-                  destination: leg && getLineDestinationName(t, leg),
-                };
-              }),
-              followVehicle: hasLiveVehicle,
-              mapFilter,
-              stopIds: getStopIdsFromLegs(tripPatternLegs),
-            });
-          }}
+          onExpand={() => openDetailsMap(serviceJourneyIdToFollow)}
         />
       )}
       {shouldShowDate && (
@@ -237,6 +253,14 @@ export const Trip: React.FC<TripProps> = ({
                 leg={leg}
                 nextLegStartTime={nextDisplayedDeparture(filteredLegs, index)}
                 testID={'leg' + index}
+                onPressFollowVehicle={
+                  !isScreenReaderEnabled &&
+                  leg.serviceJourney?.id &&
+                  leg.serviceJourney.id !== serviceJourneyIdToFollow &&
+                  vehicleServiceJourneyIds.includes(leg.serviceJourney.id)
+                    ? () => openDetailsMap(leg.serviceJourney?.id)
+                    : undefined
+                }
                 onPressDeparture={onPressDeparture}
                 onPressQuay={onPressQuay}
               />
