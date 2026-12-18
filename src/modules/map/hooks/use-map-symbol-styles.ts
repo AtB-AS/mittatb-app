@@ -35,7 +35,7 @@ const labelledPinTextScale = 0.72;
 // the fixed parts of the stretched pins with a label, so they would distort. They keep
 // their normal size instead. Needs the iconSizeScaleRange/textSizeScaleRange support
 // added in the @rnmapbox/maps patch.
-const noSymbolScaling = [1, 1];
+const ignoreFontScale = [1, 1];
 
 type MapSymbolStylesProps = {
   selectedFeaturePropertyId: SelectedMapItemProperties['id'];
@@ -309,7 +309,7 @@ export const useMapSymbolStyles = ({
     iconAllowOverlap: true,
     iconOpacity,
     iconSize,
-    iconSizeScaleRange: noSymbolScaling,
+    iconSizeScaleRange: ignoreFontScale,
     symbolSortKey,
     iconEmissiveStrength: 1,
   };
@@ -334,7 +334,7 @@ export const useMapSymbolStyles = ({
     textOpacity: iconOpacity, // Text opacity should follow same rules as icon opacity
     textColor: isDarkMode ? '#ffffff' : '#000000',
     textSize,
-    textSizeScaleRange: noSymbolScaling,
+    textSizeScaleRange: ignoreFontScale,
     textFont: ['Open Sans Bold'],
     textAnchor: 'left',
     textAllowOverlap: true,
