@@ -1,7 +1,7 @@
 import {StyleSheet, useThemeContext} from '@atb/theme';
 import {DatePickerSheetTexts, useTranslation} from '@atb/translations';
 import {useKeyboardHeight} from '@atb/utils/use-keyboard-height';
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {View} from 'react-native';
 import {RadioSegments} from '@atb/components/radio';
 import {animateNextChange} from '@atb/utils/animation';
@@ -20,7 +20,7 @@ import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 
 type Props<T extends string> = {
   initialDate?: string;
-  initialOption?: T;
+  initialOption: T;
   options: DateOptionAndText<T>[];
   heading?: string;
   onSave: (optionAndValue: DateOptionAndValue<T>) => void;
@@ -57,18 +57,7 @@ export const DatePickerSheet = <T extends string>({
 
   const [isSpinning, setIsSpinning] = useState(false);
   const [date, setDate] = useState(initialDate ?? new Date().toISOString());
-  const [selectedOptionId, setSelectedOptionId] = useState<T>(
-    initialOption ||
-      options.find((o) => o.selected)?.option ||
-      options[0].option,
-  );
-
-  useEffect(() => {
-    initialDate && setDate(initialDate);
-  }, [initialDate]);
-  useEffect(() => {
-    initialOption && setSelectedOptionId(initialOption);
-  }, [initialOption]);
+  const [selectedOptionId, setSelectedOptionId] = useState<T>(initialOption);
 
   const nativeGesture = Gesture.Native().disallowInterruption(true);
 
@@ -77,6 +66,18 @@ export const DatePickerSheet = <T extends string>({
       bottomSheetModalRef={bottomSheetModalRef}
       heading={heading ?? t(DatePickerSheetTexts.heading)}
       bottomSheetHeaderType={BottomSheetHeaderType.Confirm}
+      openCallback={() => {
+        const firstNonNowOption = options.find(
+          (o) => o.option !== 'now',
+        )?.option;
+        const switchFromNow = initialOption === 'now' && firstNonNowOption;
+        setSelectedOptionId(switchFromNow ? firstNonNowOption : initialOption);
+        if (switchFromNow) {
+          setDate(new Date().toISOString());
+        } else if (initialDate) {
+          setDate(initialDate);
+        }
+      }}
       closeCallback={() => {
         onSave({option: selectedOptionId, date});
         giveFocus(onCloseFocusRef);

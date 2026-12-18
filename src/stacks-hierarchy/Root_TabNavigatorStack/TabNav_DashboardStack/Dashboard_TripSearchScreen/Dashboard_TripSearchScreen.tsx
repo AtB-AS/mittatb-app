@@ -473,7 +473,6 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
         options={TripDateOptions.map((option) => ({
           option,
           text: t(TripSearchTexts.dateInput.options[option]),
-          selected: searchTime.option === option,
         }))}
         onCloseFocusRef={timePickerCloseRef}
         bottomSheetModalRef={timePickerBottomSheetModalRef}
