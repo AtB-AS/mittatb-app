@@ -32,6 +32,8 @@ import {
 } from '@atb/utils/bugsnag-utils';
 import {useIntercomMetadata} from '@atb/modules/chat';
 import {storage} from '@atb/modules/storage';
+import {getServerNowGlobal} from '@atb/modules/time';
+import {useAppStateStatus} from '@atb/utils/use-app-state-status';
 import {removeTokenAndLogout} from './remove-token-and-logout';
 import {setAttestationRequirementReporter} from './attestation-requirement';
 import {useTokenLifecycle} from './use-token-lifecycle';
@@ -196,9 +198,14 @@ export const MobileTokenContextProvider = ({children}: Props) => {
 
   useAutomaticTokenReset({enabled, isMissingFromTokenList, tokenId});
 
+  // Re-render when the app comes back to the foreground, so a token that
+  // expired while the app was in the background is noticed, also offline
+  useAppStateStatus();
+
   const tokenStatus = getMobileTokenStatus({
     lifecycleStatus,
     tokenDetails,
+    now: getServerNowGlobal(),
     hasError: hasError || isStartFailed,
     tokenListStatus: remoteTokensStatus,
     thisDeviceRemoteToken,

@@ -4,7 +4,9 @@ import {LifecycleStatus} from './use-token-lifecycle';
 
 type Args = {
   lifecycleStatus: LifecycleStatus;
-  tokenDetails: {hasInspectionRight: boolean} | null;
+  tokenDetails: {hasInspectionRight: boolean; validityEnd: Date} | null;
+  /** Current server time, in milliseconds */
+  now: number;
   /** Starting the SDK failed, or the SDK reports an error */
   hasError: boolean;
   tokenListStatus: QueryStatus;
@@ -28,6 +30,7 @@ type Args = {
 export const getMobileTokenStatus = ({
   lifecycleStatus,
   tokenDetails,
+  now,
   hasError,
   tokenListStatus,
   thisDeviceRemoteToken,
@@ -42,6 +45,9 @@ export const getMobileTokenStatus = ({
   if (lifecycleStatus !== 'done') return 'loading';
   // The token details may arrive shortly after `start` resolves
   if (!tokenDetails) return hasError ? unknown : 'loading';
+  // The SDK renews an expired token, so it is only still expired when renewing
+  // failed. Its barcode would not pass inspection.
+  if (now >= tokenDetails.validityEnd.getTime()) return unknown;
 
   if (thisDeviceRemoteToken) {
     return thisDeviceRemoteToken.isInspectable

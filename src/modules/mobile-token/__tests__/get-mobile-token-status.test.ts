@@ -2,10 +2,15 @@ import {getMobileTokenStatus} from '../get-mobile-token-status';
 
 type Args = Parameters<typeof getMobileTokenStatus>[0];
 
+const now = new Date('2026-12-18T12:00:00Z').getTime();
+/** A token that is still valid */
+const validityEnd = new Date(now + 60 * 60 * 1000);
+
 /** A started token with the inspection right, confirmed by the list */
 const inspectable: Args = {
   lifecycleStatus: 'done',
-  tokenDetails: {hasInspectionRight: true},
+  tokenDetails: {hasInspectionRight: true, validityEnd},
+  now,
   hasError: false,
   tokenListStatus: 'success',
   thisDeviceRemoteToken: {isInspectable: true},
@@ -37,7 +42,7 @@ describe('getMobileTokenStatus', () => {
     expect(status({})).toBe('success-and-inspectable');
     expect(
       status({
-        tokenDetails: {hasInspectionRight: true},
+        tokenDetails: {hasInspectionRight: true, validityEnd},
         thisDeviceRemoteToken: {isInspectable: false},
       }),
     ).toBe('success-not-inspectable');
@@ -62,7 +67,7 @@ describe('getMobileTokenStatus', () => {
   it('waits for the list without the local inspection right, as the list can give it', () => {
     expect(
       status({
-        tokenDetails: {hasInspectionRight: false},
+        tokenDetails: {hasInspectionRight: false, validityEnd},
         tokenListStatus: 'pending',
         thisDeviceRemoteToken: undefined,
       }),
@@ -72,7 +77,7 @@ describe('getMobileTokenStatus', () => {
   it('falls back when the list failed without the local inspection right', () => {
     expect(
       status({
-        tokenDetails: {hasInspectionRight: false},
+        tokenDetails: {hasInspectionRight: false, validityEnd},
         tokenListStatus: 'error',
         thisDeviceRemoteToken: undefined,
       }),
@@ -83,7 +88,7 @@ describe('getMobileTokenStatus', () => {
     for (const tokenListStatus of ['pending', 'error', 'success'] as const) {
       expect(
         status({
-          tokenDetails: {hasInspectionRight: false},
+          tokenDetails: {hasInspectionRight: false, validityEnd},
           tokenListStatus,
           thisDeviceRemoteToken: undefined,
           allTokenInspectable: true,
@@ -97,5 +102,47 @@ describe('getMobileTokenStatus', () => {
         }),
       ).toBe('success-not-inspectable');
     }
+  });
+
+  describe('with an expired token, as renewing it failed', () => {
+    const expired = {hasInspectionRight: true, validityEnd: new Date(now)};
+
+    it('falls back instead of showing its barcode, whatever the list says', () => {
+      for (const tokenListStatus of ['pending', 'error', 'success'] as const) {
+        expect(status({tokenDetails: expired, tokenListStatus})).toBe(
+          'fallback',
+        );
+        expect(
+          status({
+            tokenDetails: expired,
+            tokenListStatus,
+            thisDeviceRemoteToken: undefined,
+          }),
+        ).toBe('fallback');
+      }
+    });
+
+    it('falls back also without the inspection right', () => {
+      expect(
+        status({
+          tokenDetails: {...expired, hasInspectionRight: false},
+          thisDeviceRemoteToken: {isInspectable: false},
+        }),
+      ).toBe('fallback');
+    });
+
+    it('shows the error when the fallback is turned off', () => {
+      expect(status({tokenDetails: expired, enableFallback: false})).toBe(
+        'error',
+      );
+    });
+
+    it('is valid until the moment it ends', () => {
+      expect(
+        status({
+          tokenDetails: {...expired, validityEnd: new Date(now + 1)},
+        }),
+      ).toBe('success-and-inspectable');
+    });
   });
 });
