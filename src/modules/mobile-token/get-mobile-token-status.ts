@@ -21,11 +21,25 @@ type Args = {
 };
 
 /**
+ * Whether this device has the inspection right, if known. The token list can
+ * grant or move it before the SDK's token details know about it, so the list
+ * is preferred when it has this device's token. Otherwise, for example
+ * offline, the token details are used.
+ */
+export const getHasInspectionRight = ({
+  tokenDetails,
+  thisDeviceRemoteToken,
+  allTokenInspectable,
+}: Pick<
+  Args,
+  'tokenDetails' | 'thisDeviceRemoteToken' | 'allTokenInspectable'
+>): boolean | undefined =>
+  thisDeviceRemoteToken?.isInspectable ??
+  allTokenInspectable ??
+  tokenDetails?.hasInspectionRight;
+
+/**
  * The mobile token status shown to the user, before the loading timeout.
- *
- * Whether this device has the inspection right: the token list can grant or
- * move it before the SDK's token details know about it, so the list is
- * preferred when it has answered.
  */
 export const getMobileTokenStatus = ({
   lifecycleStatus,
@@ -45,24 +59,28 @@ export const getMobileTokenStatus = ({
   if (lifecycleStatus !== 'done') return 'loading';
   // The token details may arrive shortly after `start` resolves
   if (!tokenDetails) return hasError ? unknown : 'loading';
+
+  const hasInspectionRight = getHasInspectionRight({
+    tokenDetails,
+    thisDeviceRemoteToken,
+    allTokenInspectable,
+  });
+  // Never show a barcode without the inspection right, not even the fallback.
+  // Otherwise a phone without it, e.g. started offline, could be used alongside
+  // the one that has it.
+  if (!hasInspectionRight) return 'success-not-inspectable';
+
   // The SDK renews an expired token, so it is only still expired when renewing
   // failed. Its barcode would not pass inspection.
   if (now >= tokenDetails.validityEnd.getTime()) return unknown;
-
-  if (thisDeviceRemoteToken) {
-    return thisDeviceRemoteToken.isInspectable
-      ? inspectable
-      : 'success-not-inspectable';
-  }
-  if (allTokenInspectable !== undefined) {
-    return allTokenInspectable ? inspectable : 'success-not-inspectable';
-  }
   // Missing from the list: the token was probably removed on the server and
   // is being replaced. If no new token comes, the loading timeout falls back.
-  if (tokenListStatus === 'success') return 'loading';
-  if (tokenDetails.hasInspectionRight) return inspectable;
-  // The list can give this device the inspection right
-  return tokenListStatus === 'pending' ? 'loading' : unknown;
+  const isMissingFromList =
+    tokenListStatus === 'success' &&
+    !thisDeviceRemoteToken &&
+    allTokenInspectable === undefined;
+  if (isMissingFromList) return 'loading';
+  return inspectable;
 };
 
 export const getFallbackStatus = (useStaticQr: boolean): MobileTokenStatus =>

@@ -1,4 +1,7 @@
-import {getMobileTokenStatus} from '../get-mobile-token-status';
+import {
+  getHasInspectionRight,
+  getMobileTokenStatus,
+} from '../get-mobile-token-status';
 
 type Args = Parameters<typeof getMobileTokenStatus>[0];
 
@@ -21,6 +24,51 @@ const inspectable: Args = {
 
 const status = (args: Partial<Args>) =>
   getMobileTokenStatus({...inspectable, ...args});
+
+describe('getHasInspectionRight', () => {
+  const withoutRight = {hasInspectionRight: false, validityEnd};
+  const noOverride = {allTokenInspectable: undefined};
+
+  it("prefers this device's token in the list over the token details", () => {
+    expect(
+      getHasInspectionRight({
+        ...noOverride,
+        tokenDetails: withoutRight,
+        thisDeviceRemoteToken: {isInspectable: true},
+      }),
+    ).toBe(true);
+  });
+
+  it('uses the token details when the list has no token for this device, e.g. offline', () => {
+    expect(
+      getHasInspectionRight({
+        ...noOverride,
+        tokenDetails: withoutRight,
+        thisDeviceRemoteToken: undefined,
+      }),
+    ).toBe(false);
+  });
+
+  it('uses the debug override when the list has no token for this device', () => {
+    expect(
+      getHasInspectionRight({
+        tokenDetails: withoutRight,
+        thisDeviceRemoteToken: undefined,
+        allTokenInspectable: true,
+      }),
+    ).toBe(true);
+  });
+
+  it('is unknown without a token', () => {
+    expect(
+      getHasInspectionRight({
+        ...noOverride,
+        tokenDetails: null,
+        thisDeviceRemoteToken: undefined,
+      }),
+    ).toBeUndefined();
+  });
+});
 
 describe('getMobileTokenStatus', () => {
   it('is loading while the SDK has not started, also while auth is not ready', () => {
@@ -64,24 +112,22 @@ describe('getMobileTokenStatus', () => {
     }
   });
 
-  it('waits for the list without the local inspection right, as the list can give it', () => {
-    expect(
-      status({
-        tokenDetails: {hasInspectionRight: false, validityEnd},
-        tokenListStatus: 'pending',
-        thisDeviceRemoteToken: undefined,
-      }),
-    ).toBe('loading');
+  it('never falls back without the local inspection right until the list has answered, e.g. offline', () => {
+    for (const tokenListStatus of ['pending', 'error'] as const) {
+      expect(
+        status({
+          tokenDetails: {hasInspectionRight: false, validityEnd},
+          tokenListStatus,
+          thisDeviceRemoteToken: undefined,
+        }),
+      ).toBe('success-not-inspectable');
+    }
   });
 
-  it('falls back when the list failed without the local inspection right', () => {
+  it('uses the inspection right the list gives, without the local inspection right', () => {
     expect(
-      status({
-        tokenDetails: {hasInspectionRight: false, validityEnd},
-        tokenListStatus: 'error',
-        thisDeviceRemoteToken: undefined,
-      }),
-    ).toBe('fallback');
+      status({tokenDetails: {hasInspectionRight: false, validityEnd}}),
+    ).toBe('success-and-inspectable');
   });
 
   it('uses the debug override when the list has no token for this device', () => {
@@ -122,13 +168,21 @@ describe('getMobileTokenStatus', () => {
       }
     });
 
-    it('falls back also without the inspection right', () => {
+    it('never falls back without the inspection right', () => {
       expect(
         status({
           tokenDetails: {...expired, hasInspectionRight: false},
           thisDeviceRemoteToken: {isInspectable: false},
         }),
-      ).toBe('fallback');
+      ).toBe('success-not-inspectable');
+      // Offline, with only the local inspection right
+      expect(
+        status({
+          tokenDetails: {...expired, hasInspectionRight: false},
+          tokenListStatus: 'error',
+          thisDeviceRemoteToken: undefined,
+        }),
+      ).toBe('success-not-inspectable');
     });
 
     it('shows the error when the fallback is turned off', () => {

@@ -40,6 +40,7 @@ import {useTokenLifecycle} from './use-token-lifecycle';
 import {useAutomaticTokenReset} from './use-automatic-token-reset';
 import {
   getFallbackStatus,
+  getHasInspectionRight,
   getMobileTokenStatus,
 } from './get-mobile-token-status';
 
@@ -248,13 +249,22 @@ export const MobileTokenContextProvider = ({children}: Props) => {
     if (remoteInspectable !== localInspectable) refreshTokenDetails();
   }, [remoteInspectable, localInspectable, allTokenInspectable]);
 
-  // After the loading timeout, or when forced from the debug screen
+  const hasInspectionRight = getHasInspectionRight({
+    tokenDetails,
+    thisDeviceRemoteToken,
+    allTokenInspectable,
+  });
+
+  // After the loading timeout, or when forced from the debug screen. Like
+  // getMobileTokenStatus, never fall back without the inspection right.
   const mobileTokenStatus =
-    isTimeout || alwaysFallback
-      ? enable_token_fallback_on_timeout
-        ? getFallbackStatus(use_trygg_overgang_qr_code)
-        : 'loading'
-      : tokenStatus;
+    isTimeout && hasInspectionRight === false
+      ? 'success-not-inspectable'
+      : isTimeout || alwaysFallback
+        ? enable_token_fallback_on_timeout
+          ? getFallbackStatus(use_trygg_overgang_qr_code)
+          : 'loading'
+        : tokenStatus;
 
   const isInspectable = getIsInspectableFromStatus(mobileTokenStatus);
 
