@@ -107,7 +107,7 @@ export const getGeofencingZoneCodeIconColor = (
 ): ContrastColor => {
   switch (code) {
     case 'allowed':
-      return theme.color.status.valid.primary;
+      return theme.color.surface.valid.strong;
     case 'slow':
       return theme.color.geofencingZone.slow.color;
     case 'noEntry':

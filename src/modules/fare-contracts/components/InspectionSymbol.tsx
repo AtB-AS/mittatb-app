@@ -137,7 +137,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     overflow: 'hidden',
     alignSelf: 'center',
     borderRadius: 1000,
-    borderColor: theme.color.status.warning.primary.background,
+    borderColor: theme.color.surface.warning.strong.background,
     borderWidth: 2,
   },
   symbolContent: {
