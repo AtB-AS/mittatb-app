@@ -197,37 +197,41 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
             testID="nameInput"
           />
         </Section>
-
-        <Section style={[styles.emojiContainer, styles.section]}>
-          <ButtonSectionItem
-            onPress={openEmojiPopup}
-            accessibilityLabel={t(AddEditFavoriteTexts.fields.icon.a11yLabel)}
-            accessibilityHint={t(AddEditFavoriteTexts.fields.icon.a11yHint)}
-            label={t(AddEditFavoriteTexts.fields.icon.label)}
-            icon="expand-more"
-            value={
-              !emoji ? (
-                <ThemeIcon svg={Pin} />
-              ) : (
-                <ThemeText typography="body__m">{emoji}</ThemeText>
-              )
-            }
-            testID="iconButton"
-            focusRef={onCloseFocusRef}
-          />
-        </Section>
-        {emoji && (
-          <Button
-            surfaceColor="accent"
-            expanded={false}
-            text={t(AddEditFavoriteTexts.emojiSheet.rightButton)}
-            type="small"
-            mode="tertiary"
-            onPress={() => {
-              setEmoji(undefined);
-            }}
-          />
-        )}
+        <View style={styles.emojiRow}>
+          <Section style={styles.emojiSection}>
+            <ButtonSectionItem
+              onPress={openEmojiPopup}
+              accessibilityLabel={t(AddEditFavoriteTexts.fields.icon.a11yLabel)}
+              accessibilityHint={t(AddEditFavoriteTexts.fields.icon.a11yHint)}
+              label={t(AddEditFavoriteTexts.fields.icon.label)}
+              icon="expand-more"
+              value={
+                !emoji ? (
+                  <ThemeIcon svg={Pin} />
+                ) : (
+                  <ThemeText typography="body__m">{emoji}</ThemeText>
+                )
+              }
+              testID="iconButton"
+              focusRef={onCloseFocusRef}
+            />
+          </Section>
+          {emoji && (
+            <Button
+              surfaceColor="accent"
+              expanded={false}
+              text={t(AddEditFavoriteTexts.emojiSheet.rightButton)}
+              type="small"
+              mode="secondary"
+              onPress={() => {
+                setEmoji(undefined);
+              }}
+              style={{
+                alignSelf: 'center',
+              }}
+            />
+          )}
+        </View>
       </ScrollView>
 
       <FullScreenFooter avoidKeyboard={true}>
@@ -289,9 +293,14 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     marginBottom: theme.spacing.large,
     rowGap: theme.spacing.medium,
   },
-  emojiContainer: {
-    width: '50%',
+  emojiRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    columnGap: theme.spacing.medium,
+    marginHorizontal: theme.spacing.medium,
+    marginBottom: theme.spacing.small,
   },
+  emojiSection: {width: '50%'},
   section: {
     marginHorizontal: theme.spacing.medium,
     marginBottom: theme.spacing.small,
