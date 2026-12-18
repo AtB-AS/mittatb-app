@@ -14,27 +14,20 @@ type ExpressionField = Expression[1];
 import {SelectedMapItemProperties} from '../types';
 import {PropulsionType} from '@atb/api/types/generated/mobility-types_v2';
 
-// Symbols without a label appear at smallSymbolsStartScale (12px of 28px) and reach
-// full size across scaleTransitionZoomRange, on an exponential curve: they stay small
-// for a while, then grow quickly.
-// Keep this a single segment (no stops in between). Mapbox evaluates zoom-based sizes
-// per whole zoom level of tiles, and live vehicle tiles load after the zoom changes, so
-// with more stops the icons jump in size when the next zoom level's tiles arrive.
+// Symbols without a label grow from smallSymbolsStartScale to full size across
+// scaleTransitionZoomRange, slowly at first. Keep it one segment: Mapbox evaluates sizes
+// per whole tile zoom level, so more stops make icons jump when new tiles load.
 export const scaleTransitionZoomRange = 2.4;
 const scaleTransitionCurveBase = 16;
 const smallSymbolsStartScale = 12 / 28;
 const opacityTransitionExtraZoomRange = 0.05;
 const smallestAllowedSizeFactor = 0.3;
 const baseTextSizePx = 12.6;
-// Text scale of station and cluster pins (the ones with a number). Their sprites in
-// map-sprites are drawn at this scale, so the pins themselves keep icon size 1: Mapbox
-// keeps the fixed parts of stretched sprites at full size, so iconSize can't shrink them.
+// Text scale of pins with a number. Their sprites are drawn at this scale in map-sprites,
+// since iconSize doesn't scale the fixed parts of stretched sprites.
 const labelledPinTextScale = 0.72;
-// Turns off the map's scaling of icons and text by the phone's text size
-// (symbolScaleBehavior in use-map-view-config) for these layers. Mapbox doesn't scale
-// the fixed parts of the stretched pins with a label, so they would distort. They keep
-// their normal size instead. Needs the iconSizeScaleRange/textSizeScaleRange support
-// added in the @rnmapbox/maps patch.
+// These layers ignore the phone's text size (symbolScaleBehavior), as Mapbox would distort
+// the stretched pins. Uses scale range support from the @rnmapbox/maps patch.
 const ignoreFontScale = [1, 1];
 
 type MapSymbolStylesProps = {
@@ -281,8 +274,7 @@ export const useMapSymbolStyles = ({
   // content box (`content` in the sprite index). They always have the same size and only
   // fade in: Mapbox can't scale a stretchable sprite
   const hasLabel: Expression = ['!=', textField, ''];
-  // The selected pin (SelectedFeatureIcon) sets its own size and places its number by
-  // the unscaled text size, so its sprite and text keep full size.
+  // The selected pin (SelectedFeatureIcon) sets its own sizes, so it isn't scaled here.
   const isScaledLabelledPin: Expression = ['all', hasLabel, ['!', isSelected]];
   const labelledTextScale: Expression = [
     'case',
