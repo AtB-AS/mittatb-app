@@ -14,10 +14,21 @@ type ExpressionField = Expression[1];
 import {SelectedMapItemProperties} from '../types';
 import {PropulsionType} from '@atb/api/types/generated/mobility-types_v2';
 
-export const scaleTransitionZoomRange = 0.4;
-const opacityTransitionExtraZoomRange = scaleTransitionZoomRange / 8;
+// Symbols without a label grow from smallSymbolsStartScale to full size across
+// scaleTransitionZoomRange, slowly at first. Keep it one segment: Mapbox evaluates sizes
+// per whole tile zoom level, so more stops make icons jump when new tiles load.
+export const scaleTransitionZoomRange = 2.4;
+const scaleTransitionCurveBase = 16;
+const smallSymbolsStartScale = 12 / 28;
+const opacityTransitionExtraZoomRange = 0.05;
 const smallestAllowedSizeFactor = 0.3;
 const baseTextSizePx = 12.6;
+// Text scale of pins with a number. Their sprites are drawn at this scale in map-sprites,
+// since iconSize doesn't scale the fixed parts of stretched sprites.
+const labelledPinTextScale = 0.72;
+// These layers ignore the phone's text size (symbolScaleBehavior), as Mapbox would distort
+// the stretched pins. Uses scale range support from the @rnmapbox/maps patch.
+const ignoreFontScale = [1, 1];
 
 type MapSymbolStylesProps = {
   selectedFeaturePropertyId: SelectedMapItemProperties['id'];
@@ -263,14 +274,22 @@ export const useMapSymbolStyles = ({
   // content box (`content` in the sprite index). They always have the same size and only
   // fade in: Mapbox can't scale a stretchable sprite
   const hasLabel: Expression = ['!=', textField, ''];
+  // The selected pin (SelectedFeatureIcon) sets its own sizes, so it isn't scaled here.
+  const isScaledLabelledPin: Expression = ['all', hasLabel, ['!', isSelected]];
+  const labelledTextScale: Expression = [
+    'case',
+    isScaledLabelledPin,
+    labelledPinTextScale,
+    1,
+  ];
   const startOfScaleTransition =
     reachFullScaleAtZoomLevel - scaleTransitionZoomRange;
   const iconSize: Expression = [
     'interpolate',
-    ['linear'],
+    ['exponential', scaleTransitionCurveBase],
     ['zoom'],
     startOfScaleTransition,
-    ['case', hasLabel, iconFullSize, smallestAllowedSizeFactor],
+    ['case', hasLabel, iconFullSize, smallSymbolsStartScale],
     reachFullScaleAtZoomLevel,
     iconFullSize,
   ];
@@ -282,6 +301,7 @@ export const useMapSymbolStyles = ({
     iconAllowOverlap: true,
     iconOpacity,
     iconSize,
+    iconSizeScaleRange: ignoreFontScale,
     symbolSortKey,
     iconEmissiveStrength: 1,
   };
@@ -291,9 +311,14 @@ export const useMapSymbolStyles = ({
     ['linear'],
     ['zoom'],
     startOfScaleTransition,
-    ['case', hasLabel, textSizePx, smallestAllowedSizeFactor * textSizePx],
+    [
+      'case',
+      hasLabel,
+      ['*', labelledTextScale, textSizePx],
+      smallestAllowedSizeFactor * textSizePx,
+    ],
     reachFullScaleAtZoomLevel,
-    textSizePx,
+    ['*', labelledTextScale, textSizePx],
   ];
 
   const textStyle: SymbolLayerStyleProps = {
@@ -301,6 +326,7 @@ export const useMapSymbolStyles = ({
     textOpacity: iconOpacity, // Text opacity should follow same rules as icon opacity
     textColor: isDarkMode ? '#ffffff' : '#000000',
     textSize,
+    textSizeScaleRange: ignoreFontScale,
     textFont: ['Open Sans Bold'],
     textAnchor: 'left',
     textAllowOverlap: true,
