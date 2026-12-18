@@ -53,13 +53,6 @@ export const Profile_FavoriteListScreen = ({navigation}: Props) => {
       )}
     >
       <View style={style.container}>
-        {!items?.length && (
-          <MessageInfoBox
-            message={t(FavoriteListTexts.noFavorites)}
-            type="info"
-          />
-        )}
-
         <Section>
           {items.map((favorite, i) => (
             <FavoriteSectionItem
