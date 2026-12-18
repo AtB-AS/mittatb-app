@@ -32,12 +32,15 @@ import {
 } from '@atb/utils/bugsnag-utils';
 import {useIntercomMetadata} from '@atb/modules/chat';
 import {storage} from '@atb/modules/storage';
+import {getServerNowGlobal} from '@atb/modules/time';
+import {useAppStateStatus} from '@atb/utils/use-app-state-status';
 import {removeTokenAndLogout} from './remove-token-and-logout';
 import {setAttestationRequirementReporter} from './attestation-requirement';
 import {useTokenLifecycle} from './use-token-lifecycle';
 import {useAutomaticTokenReset} from './use-automatic-token-reset';
 import {
   getFallbackStatus,
+  getHasInspectionRight,
   getMobileTokenStatus,
 } from './get-mobile-token-status';
 
@@ -196,9 +199,14 @@ export const MobileTokenContextProvider = ({children}: Props) => {
 
   useAutomaticTokenReset({enabled, isMissingFromTokenList, tokenId});
 
+  // Re-render when the app comes back to the foreground, so a token that
+  // expired while the app was in the background is noticed, also offline
+  useAppStateStatus();
+
   const tokenStatus = getMobileTokenStatus({
     lifecycleStatus,
     tokenDetails,
+    now: getServerNowGlobal(),
     hasError: hasError || isStartFailed,
     tokenListStatus: remoteTokensStatus,
     thisDeviceRemoteToken,
@@ -241,13 +249,22 @@ export const MobileTokenContextProvider = ({children}: Props) => {
     if (remoteInspectable !== localInspectable) refreshTokenDetails();
   }, [remoteInspectable, localInspectable, allTokenInspectable]);
 
-  // After the loading timeout, or when forced from the debug screen
+  const hasInspectionRight = getHasInspectionRight({
+    tokenDetails,
+    thisDeviceRemoteToken,
+    allTokenInspectable,
+  });
+
+  // After the loading timeout, or when forced from the debug screen. Like
+  // getMobileTokenStatus, never fall back without the inspection right.
   const mobileTokenStatus =
-    isTimeout || alwaysFallback
-      ? enable_token_fallback_on_timeout
-        ? getFallbackStatus(use_trygg_overgang_qr_code)
-        : 'loading'
-      : tokenStatus;
+    isTimeout && hasInspectionRight === false
+      ? 'success-not-inspectable'
+      : isTimeout || alwaysFallback
+        ? enable_token_fallback_on_timeout
+          ? getFallbackStatus(use_trygg_overgang_qr_code)
+          : 'loading'
+        : tokenStatus;
 
   const isInspectable = getIsInspectableFromStatus(mobileTokenStatus);
 

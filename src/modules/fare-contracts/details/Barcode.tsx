@@ -161,14 +161,15 @@ const BarcodeError = () => {
 const DeviceNotInspectable = () => {
   const {t} = useTranslation();
   const {tokens} = useMobileTokenContext();
+  // Without the token list, e.g. offline, the device with the inspection right
+  // isn't known, so it is shown as an unnamed device
   const inspectableToken = tokens.find((t) => t.isInspectable);
-  if (!inspectableToken) return null;
   const message =
-    inspectableToken.type === 'travel-card'
+    inspectableToken?.type === 'travel-card'
       ? t(FareContractTexts.details.barcodeErrors.notInspectableDevice.tCard)
       : t(
           FareContractTexts.details.barcodeErrors.notInspectableDevice.wrongDevice(
-            inspectableToken.name ||
+            inspectableToken?.name ||
               t(
                 FareContractTexts.details.barcodeErrors.notInspectableDevice
                   .unnamedDevice,
