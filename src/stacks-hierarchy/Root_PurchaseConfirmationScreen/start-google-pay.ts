@@ -25,6 +25,9 @@ export async function startGooglePayPayment({
   try {
     // Resolves to null when the user cancels the payment sheet
     const paymentData = await createGooglePayPaymentRequest(totalPrice).show();
+
+    if (!paymentData) return;
+
     setPaymentData(Buffer.from(JSON.stringify(paymentData)).toString('base64'));
   } catch (error: any) {
     // Ignore payments started while the payment sheet is active, e.g. on double tap
