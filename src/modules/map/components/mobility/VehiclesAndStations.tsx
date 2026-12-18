@@ -30,6 +30,7 @@ const vehiclesAndStationsVectorSourceId =
 // vehicle data is loaded before vehicles are shown.
 const vehiclesMinZoomLevel = 14;
 const stationsMinZoomLevel = 13;
+const stationTextSizeFactor = 0.8 / 0.72;
 
 export const VehiclesWithClusters = ({
   selectedFeatureId,
@@ -121,6 +122,7 @@ export const StationsWithClusters = ({
     pinType: 'station',
     reachFullScaleAtZoomLevel: minZoomLevel + scaleTransitionZoomRange,
     showBikeStationParkingInfo,
+    textSizeFactor: stationTextSizeFactor,
   });
 
   const filter: {filter: FilterExpression} | undefined = useMemo(() => {
