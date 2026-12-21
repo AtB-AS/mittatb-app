@@ -1,6 +1,5 @@
 import {Add} from '@atb/assets/svg/mono-icons/actions';
 import SvgReorder from '@atb/assets/svg/mono-icons/actions/Reorder';
-import {MessageInfoBox} from '@atb/components/message-info-box';
 import {
   StoredLocationFavorite,
   useFavoritesContext,
