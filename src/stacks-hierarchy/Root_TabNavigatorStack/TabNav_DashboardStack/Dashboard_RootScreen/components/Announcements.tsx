@@ -16,6 +16,7 @@ import {findZoneInLocation} from '@atb/utils/use-find-zone-in-location';
 import {useMemo} from 'react';
 import Animated, {LinearTransition} from 'react-native-reanimated';
 import {ONE_MINUTE_MS} from '@atb/utils/durations';
+import {useFullWidthScrollStyles} from '@atb/components/screen-view';
 
 type Props = {
   style?: StyleProp<ViewStyle>;
@@ -38,6 +39,7 @@ export const Announcements = ({style, isFocused}: Props) => {
   const enrollmentIds = useGetEnrollments().map((e) => e.programId);
 
   const styles = useStyle();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {isScreenReaderEnabled} = useAccessibilityContext();
 
   const {fareZone, cityZone, carPoolingZone} = useZones();
@@ -69,7 +71,11 @@ export const Announcements = ({style, isFocused}: Props) => {
         <ContentHeading text={t(DashboardTexts.announcements.header)} />
       </View>
       <ScrollView
-        contentContainerStyle={styles.scrollView}
+        style={fullWidthScrollStyles.scrollView}
+        contentContainerStyle={[
+          styles.scrollView,
+          fullWidthScrollStyles.scrollViewContent,
+        ]}
         horizontal={showHorizontally}
         showsHorizontalScrollIndicator={false}
       >

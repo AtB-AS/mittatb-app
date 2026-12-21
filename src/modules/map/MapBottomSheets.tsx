@@ -1,8 +1,7 @@
 import {useAnalyticsContext} from '@atb/modules/analytics';
 import {
   ActiveShmoSheet,
-  BikeStationBottomSheet,
-  CarSharingStationBottomSheet,
+  StationSheet,
   CityBikeStartTripOverlay,
   FinishedShmoSheet,
   FinishingScooterSheet,
@@ -38,7 +37,6 @@ import {MapStateActionType} from './mapStateReducer';
 import {getSlightlyRaisedMapPadding} from './MapConfig';
 import {useWindowDimensions} from 'react-native';
 import {useBottomNavigationStyles} from '@atb/utils/navigation';
-import {useBottomSheetContext} from '@atb/components/bottom-sheet';
 import {MapBottomSheetType, useMapContext} from './MapContext';
 import {useFinishedBookingDetection} from './hooks/use-finished-booking-detection';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
@@ -80,16 +78,9 @@ export const MapBottomSheets = ({
   navigateToPricingDetails,
 }: MapBottomSheetsProps) => {
   const [openPaymentType, setOpenPaymentType] = useState<boolean>(false);
-  const {
-    mapState,
-    dispatchMapState,
-    setCurrentBottomSheet,
-    currentBottomSheet,
-  } = useMapContext();
+  const {mapState, dispatchMapState} = useMapContext();
   const isFocusedAndActive = useIsFocusedAndActive();
   const {data: activeBooking} = useActiveShmoBookingQuery(isFocusedAndActive);
-
-  const {bottomSheetMapRef} = useBottomSheetContext();
 
   useFinishedBookingDetection(isFocusedAndActive, dispatchMapState);
 
@@ -140,29 +131,8 @@ export const MapBottomSheets = ({
     if (mapState.feature) {
       mapAnalytics.logMapSelection(mapState.feature);
       flyToWithPadding();
-      //if same sheet but different feature, expand sheet
-      if (
-        currentBottomSheet?.bottomSheetType === mapState.bottomSheetType &&
-        currentBottomSheet?.feature?.properties?.id !==
-          mapState.feature.properties?.id
-      ) {
-        bottomSheetMapRef.current?.expand();
-        setCurrentBottomSheet({
-          bottomSheetType: mapState.bottomSheetType,
-          feature: mapState.feature,
-        });
-      }
     }
-  }, [
-    bottomSheetMapRef,
-    currentBottomSheet?.bottomSheetType,
-    currentBottomSheet?.feature?.properties?.id,
-    flyToWithPadding,
-    mapAnalytics,
-    mapState.bottomSheetType,
-    mapState.feature,
-    setCurrentBottomSheet,
-  ]);
+  }, [flyToWithPadding, mapAnalytics, mapState.feature]);
 
   if (
     mapState.bottomSheetType === MapBottomSheetType.FinishedBooking &&
@@ -223,6 +193,9 @@ export const MapBottomSheets = ({
                   type: MapStateActionType.Vehicle,
                   feature: feature,
                   customZoomLevel: CUSTOM_SCAN_ZOOM_LEVEL,
+                  isStationBasedBooking: mapState.isStationBasedBooking,
+                  vehicleTypeId: mapState.vehicleTypeId,
+                  stationId: mapState.stationId,
                 });
               }
             }}
@@ -287,10 +260,9 @@ export const MapBottomSheets = ({
             navigateToScanQrCode={navigateToScanQrCode}
           />
         )}
-      {mapState.bottomSheetType === MapBottomSheetType.BikeStation && (
-        <BikeStationBottomSheet
+      {mapState.bottomSheetType === MapBottomSheetType.Station && (
+        <StationSheet
           stationId={mapState.feature?.properties?.id ?? mapState.assetId ?? ''}
-          distance={undefined}
           onClose={handleCloseSheet}
           onStationReceived={(station) => {
             if (mapState.assetIsScanned) {
@@ -300,7 +272,7 @@ export const MapBottomSheets = ({
                 });
 
               dispatchMapState({
-                type: MapStateActionType.BikeStation,
+                type: MapStateActionType.Station,
                 feature: feature,
                 customZoomLevel: CUSTOM_SCAN_ZOOM_LEVEL,
               });
@@ -323,29 +295,6 @@ export const MapBottomSheets = ({
               stationId,
             });
           }}
-        />
-      )}
-      {mapState.bottomSheetType === MapBottomSheetType.CarStation && (
-        <CarSharingStationBottomSheet
-          stationId={mapState.feature?.properties?.id ?? mapState.assetId ?? ''}
-          distance={undefined}
-          onClose={handleCloseSheet}
-          onStationReceived={(station) => {
-            if (mapState.assetIsScanned) {
-              const feature: Feature<Point, GeoJsonProperties> =
-                getFeatureFromScan({
-                  station,
-                });
-
-              dispatchMapState({
-                type: MapStateActionType.CarStation,
-                feature: feature,
-                customZoomLevel: CUSTOM_SCAN_ZOOM_LEVEL,
-              });
-            }
-          }}
-          locationArrowOnPress={locationArrowOnPress}
-          navigateToScanQrCode={navigateToScanQrCode}
         />
       )}
 

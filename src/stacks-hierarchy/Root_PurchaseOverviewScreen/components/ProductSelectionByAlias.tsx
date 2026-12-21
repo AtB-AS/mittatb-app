@@ -89,15 +89,15 @@ export function ProductSelectionByAlias({
   );
 }
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   durationScrollView: {
-    marginLeft: -theme.spacing.medium,
-    marginRight: -theme.spacing.medium,
+    marginLeft: -left,
+    marginRight: -right,
   },
   durationContentContainer: {
     flexDirection: 'row',
     gap: theme.spacing.small,
-    marginLeft: theme.spacing.medium,
-    paddingRight: theme.spacing.medium,
+    paddingLeft: left,
+    paddingRight: right,
   },
 }));

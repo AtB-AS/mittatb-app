@@ -45,7 +45,6 @@ import {
   isScooter,
   useMapVehicle,
   isStation,
-  isCarStation,
   isBikeStation,
   isVehicle,
   isVirtualStation,
@@ -61,7 +60,8 @@ import {ThemedParkingIcon} from '@atb/theme/ThemedAssets';
 import {useMapContext} from '@atb/modules/map';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
 import {useIsBonusBalanceButtonVisible} from '@atb/modules/bonus';
-import {useThemeContext} from '@atb/theme';
+import {useSafeAreaPadding, useThemeContext} from '@atb/theme';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {NationalStopRegistryFeatures} from './components/national-stop-registry-features';
 import {OnPressEvent} from 'node_modules/@rnmapbox/maps/src/types/OnPressEvent';
 import {
@@ -188,8 +188,12 @@ export const Map = (props: MapProps) => {
   const {isVisible: isBonusBalanceButtonVisible} =
     useIsBonusBalanceButtonVisible();
   const [bonusButtonHeight, setBonusButtonHeight] = useState(44);
+  const {top: safeAreaTop} = useSafeAreaInsets();
+  const {top: paddingTop} = useSafeAreaPadding();
+  // The compass offset is relative to the safe area, so the safe area inset
+  // is subtracted to avoid applying it twice
   const compassOffsetTop = isBonusBalanceButtonVisible
-    ? theme.spacing.xSmall + bonusButtonHeight + theme.spacing.small
+    ? paddingTop - safeAreaTop + bonusButtonHeight + theme.spacing.small
     : 0;
   // Always including the vector sources avoids laggy transitions for iOS (but buggy on Android, so skipped there),
   // and tile requests are only sent when they are used anyway.
@@ -242,7 +246,7 @@ export const Map = (props: MapProps) => {
     [showSnackbar, getGeofencingZoneContent],
   );
 
-  const showBikeStationParkingSnackbar = useCallback(
+  const showStationParkingSnackbar = useCallback(
     (stationName: string | undefined, parkingSpacesAvailable: number) => {
       // Both come from the map item, which the vector source keeps refreshed, so they are
       // never stale and the count always matches the number rendered on the icon.
@@ -251,7 +255,7 @@ export const Map = (props: MapProps) => {
           iconNode: <ThemeIcon svg={ThemedParkingIcon} size="large" />,
           title: stationName,
           description: t(
-            MobilityTexts.freeBikeParkingSpaces(parkingSpacesAvailable),
+            MobilityTexts.freeParkingSpaces(parkingSpacesAvailable),
           ),
         },
         position: 'top',
@@ -397,7 +401,7 @@ export const Map = (props: MapProps) => {
           if (isActiveBikeTrip && isBikeStation(featureToSelect)) {
             const {name, num_docks_available} = featureToSelect.properties;
             // Matches the fallback used for the icon in useMapSymbolStyles.
-            showBikeStationParkingSnackbar(name, num_docks_available ?? 0);
+            showStationParkingSnackbar(name, num_docks_available ?? 0);
           }
           return;
         }
@@ -405,11 +409,6 @@ export const Map = (props: MapProps) => {
         if (isVehicle(featureToSelect)) {
           dispatchMapState({
             type: MapStateActionType.Vehicle,
-            feature: featureToSelect,
-          });
-        } else if (isCarStation(featureToSelect)) {
-          dispatchMapState({
-            type: MapStateActionType.CarStation,
             feature: featureToSelect,
           });
         } else if (isParkAndRide(featureToSelect)) {
@@ -420,11 +419,6 @@ export const Map = (props: MapProps) => {
         } else if (isStopPlace(featureToSelect)) {
           dispatchMapState({
             type: MapStateActionType.StopPlace,
-            feature: featureToSelect,
-          });
-        } else if (isBikeStation(featureToSelect)) {
-          dispatchMapState({
-            type: MapStateActionType.BikeStation,
             feature: featureToSelect,
           });
         } else if (isStation(featureToSelect)) {
@@ -438,7 +432,7 @@ export const Map = (props: MapProps) => {
     [
       isActiveTrip,
       isActiveBikeTrip,
-      showBikeStationParkingSnackbar,
+      showStationParkingSnackbar,
       handleBreakFollow,
       paddingBottomMap,
       dispatchMapState,

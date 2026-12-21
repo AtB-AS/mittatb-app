@@ -16,7 +16,12 @@ import {Results} from '@atb/stacks-hierarchy/Root_TabNavigatorStack/TabNav_Dashb
 
 import {TripsProps, useTrips} from './use-trips';
 import {StyleSheet, Theme} from '@atb/theme';
-import {Language, TripSearchTexts, useTranslation} from '@atb/translations';
+import {
+  Language,
+  LocationSearchTexts,
+  TripSearchTexts,
+  useTranslation,
+} from '@atb/translations';
 import {isInThePast} from '@atb/utils/date';
 import {
   coordinatesAreEqual,
@@ -120,11 +125,19 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
     }
   }, [pendingResult, clearPendingResult, navigation]);
 
-  const {from, to} = useLocations(currentLocation);
-  const tripSearchEnabled = isValidTripLocations(from, to);
-  const hasLocations = !!from && !!to;
+  const {from: searchedFrom, to: searchedTo} = useLocations(currentLocation);
 
   const filtersState = useTravelSearchFiltersState(route.params.initialFilters);
+
+  const currentLocationSnapshot = useMemo(
+    () => currentLocation,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [searchedFrom, searchedTo, searchTime, filtersState.filtersSelection],
+  );
+  const from = withCurrentLocation(searchedFrom, currentLocationSnapshot);
+  const to = withCurrentLocation(searchedTo, currentLocationSnapshot);
+  const tripSearchEnabled = isValidTripLocations(from, to);
+  const hasLocations = !!from && !!to;
 
   const arriveBy = searchTime.option === 'arrival';
   const sanitizedSearchTime = useMemo(
@@ -183,6 +196,10 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
     clearPendingResult();
     navigation.navigate('Root_LocationSearchByTextScreen', {
       resultKey,
+      title:
+        resultKey === RESULT_KEY_FROM
+          ? t(LocationSearchTexts.header.title.from)
+          : t(LocationSearchTexts.header.title.to),
       label:
         resultKey === RESULT_KEY_FROM ? t(SharedTexts.from) : t(SharedTexts.to),
       initialLocation,
@@ -456,7 +473,6 @@ export const Dashboard_TripSearchScreen: React.FC<RootProps> = ({
         options={TripDateOptions.map((option) => ({
           option,
           text: t(TripSearchTexts.dateInput.options[option]),
-          selected: searchTime.option === option,
         }))}
         onCloseFocusRef={timePickerCloseRef}
         bottomSheetModalRef={timePickerBottomSheetModalRef}
@@ -553,6 +569,14 @@ function useUpdatedLocation(
   }, [searchedToLocation, setLocation]);
 
   return useMemo(() => ({from, to}), [from, to]);
+}
+
+function withCurrentLocation(
+  location: Location | undefined,
+  currentLocation: GeoLocation | undefined,
+): Location | undefined {
+  if (location?.resultType !== 'geolocation') return location;
+  return currentLocation ?? location;
 }
 
 function log(message: string, metadata?: {[key: string]: string}) {

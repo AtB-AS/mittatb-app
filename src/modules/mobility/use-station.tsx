@@ -1,0 +1,17 @@
+import {useSystem} from './use-system';
+import {useTextForLanguage} from '@atb/translations/utils';
+import {useStationQuery} from './queries/use-station-query';
+
+export const useStation = (id: string) => {
+  const {data: station, isLoading, isError} = useStationQuery(id);
+  const {operatorId, operatorName} = useSystem(station);
+
+  return {
+    station,
+    isLoading,
+    isError,
+    operatorId,
+    operatorName,
+    stationName: useTextForLanguage(station?.name.translation),
+  };
+};

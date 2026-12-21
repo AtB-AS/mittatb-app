@@ -4,11 +4,13 @@ import {insets} from '@atb/utils/insets';
 import React from 'react';
 import {AccessibilityProps} from 'react-native';
 import {Button} from '@atb/components/button';
+import {MapTexts, useTranslation} from '@atb/translations';
 
 export const LocationArrow: React.FC<
   {onPress(): void} & AccessibilityProps
-> = ({onPress}) => {
+> = ({onPress, ...props}) => {
   const styles = useStyles();
+  const {t} = useTranslation();
 
   return (
     <Button
@@ -19,6 +21,8 @@ export const LocationArrow: React.FC<
       leftIcon={{svg: Location}}
       style={styles.flyToButton}
       hasShadow={true}
+      accessibilityLabel={t(MapTexts.locationArrow.a11yLabel)}
+      {...props}
     />
   );
 };

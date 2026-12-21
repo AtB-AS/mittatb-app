@@ -18,7 +18,10 @@ import {ScreenHeaderProps} from '@atb/components/screen-header';
 import {ThemedOnBehalfOf} from '@atb/theme/ThemedAssets';
 import {EmptyState} from '@atb/components/empty-state';
 import SharedTexts from '@atb/translations/shared';
-import {FullScreenView} from '@atb/components/screen-view';
+import {
+  FullScreenView,
+  useFullWidthScrollStyles,
+} from '@atb/components/screen-view';
 import {ScreenHeading} from '@atb/components/heading';
 import {useNearestStopPlaceNodesQuery} from './use-nearest-stop-place-nodes-query';
 import {useManualRefreshControlProps} from '@atb/utils/use-manual-refresh-props';
@@ -195,6 +198,7 @@ const Header = React.memo(function Header({
 }: HeaderProps) {
   const {t} = useTranslation();
   const styles = useStyles();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {location: geolocation, requestLocationPermission} =
     useGeolocationContext();
   const analytics = useAnalyticsContext();
@@ -236,7 +240,11 @@ const Header = React.memo(function Header({
             setLocation(location);
           }}
           chipTypes={['favorites', 'edit-favorites']}
-          style={styles.favoriteChips}
+          style={[
+            styles.favoriteChips,
+            fullWidthScrollStyles.scrollViewContent,
+          ]}
+          scrollViewStyle={fullWidthScrollStyles.scrollView}
           onEditFavoritePlaces={onEditFavoritePlaces}
         />
       )}

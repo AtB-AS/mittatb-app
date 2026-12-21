@@ -72,15 +72,15 @@ export const EstimatedCallItem = memo(
             departure={departure}
             messageType={getMsgTypeForEstimatedCall(departure)}
           />
-          <DepartureTime departure={departure} now={now} />
+          <DepartureTime departure={departure} now={now} showClockForPast />
         </View>
       </GenericClickableSectionItem>
     );
   },
   (prev, next) => {
     if (
-      getClockOrRelativeMinutes(prev.secondsUntilDeparture) !==
-      getClockOrRelativeMinutes(next.secondsUntilDeparture)
+      getClockOrRelativeMinutes(prev.secondsUntilDeparture, undefined, true) !==
+      getClockOrRelativeMinutes(next.secondsUntilDeparture, undefined, true)
     ) {
       // Rerender the item if the relative departure time is changed
       return false;
@@ -133,6 +133,7 @@ export function getLineAndTimeA11yLabel(
       language,
       t(dictionary.date.units.now),
       9,
+      true,
     ),
     isMoreThanOneMinuteDelayed(departure)
       ? t(dictionary.a11yRouteTimePrefix) +

@@ -40,47 +40,44 @@ export const CameraScreenContainer = ({
 
   return (
     <View style={styles.root}>
-      <View style={StyleSheet.absoluteFill} pointerEvents="auto">
-        {isAuthorized && children}
-      </View>
-
-      <View style={styles.overlay} pointerEvents="box-none">
-        <View style={styles.container}>
-          <StatusBar
-            barStyle="light-content"
-            translucent
-            backgroundColor="transparent"
-          />
-          <View style={styles.header} ref={focusRef}>
-            <NativeTouchable
-              variant="borderless"
-              onPress={onGoBack}
-              style={styles.back}
-            >
-              <ThemeIcon svg={SvgChevronLeft} color="#ffffff" />
-              <ThemeText typography="body__s__strong" color="#ffffff">
-                {t(ScreenHeaderTexts.headerButton.back.text)}
-              </ThemeText>
-            </NativeTouchable>
-          </View>
-          <View style={styles.content}>
-            <ThemeText typography="heading__l" color="#ffffff">
-              {title}
+      <View style={styles.container}>
+        <StatusBar
+          barStyle="light-content"
+          translucent
+          backgroundColor="transparent"
+        />
+        <View style={styles.header} ref={focusRef}>
+          <NativeTouchable
+            variant="borderless"
+            onPress={onGoBack}
+            style={styles.back}
+          >
+            <ThemeIcon svg={SvgChevronLeft} color="#ffffff" />
+            <ThemeText typography="body__s__strong" color="#ffffff">
+              {t(ScreenHeaderTexts.headerButton.back.text)}
             </ThemeText>
-            {!!secondaryText && (
-              <ThemeText typography="body__s" color="#ffffff">
-                {secondaryText}
-              </ThemeText>
-            )}
-            {!!errorMessage && (
-              <MessageInfoBox
-                type="error"
-                message={errorMessage}
-                a11yLiveRegion="polite"
-              />
-            )}
-          </View>
+          </NativeTouchable>
         </View>
+        <View style={styles.content}>
+          <ThemeText typography="heading__l" color="#ffffff">
+            {title}
+          </ThemeText>
+          {!!secondaryText && (
+            <ThemeText typography="body__s" color="#ffffff">
+              {secondaryText}
+            </ThemeText>
+          )}
+          {!!errorMessage && (
+            <MessageInfoBox
+              type="error"
+              message={errorMessage}
+              a11yLiveRegion="polite"
+            />
+          )}
+        </View>
+      </View>
+      <View style={styles.cameraArea}>
+        {isAuthorized && children}
         {isAuthorized === undefined && (
           <View style={[styles.cameraFallback, styles.cameraFallbackContent]}>
             <Processing message={t(CameraTexts.loading)} />
@@ -107,43 +104,49 @@ export const CameraScreenContainer = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme, {top, bottom}) => {
-  return {
-    root: {
-      flex: 1,
-      backgroundColor: 'black',
-    },
-    overlay: {
-      ...StyleSheet.absoluteFill,
-    },
-    container: {
-      gap: theme.spacing.medium,
-      backgroundColor: 'black',
-      paddingTop: top + theme.spacing.medium,
-      paddingBottom: theme.spacing.medium,
-    },
-    header: {
-      flexDirection: 'row',
-      gap: theme.spacing.xSmall,
-      paddingHorizontal: theme.spacing.medium,
-    },
-    content: {
-      paddingHorizontal: theme.spacing.medium,
-      gap: theme.spacing.medium,
-    },
-    back: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: theme.spacing.small,
-    },
-    cameraFallback: {
-      flex: 1,
-    },
-    cameraFallbackContent: {
-      flexGrow: 1,
-      justifyContent: 'center',
-      padding: theme.spacing.medium,
-      paddingBottom: bottom + theme.spacing.medium,
-    },
-  };
-});
+const useStyles = StyleSheet.createThemeHook(
+  (theme, {top, bottom, left, right}) => {
+    return {
+      root: {
+        flex: 1,
+        backgroundColor: 'black',
+      },
+      cameraArea: {
+        flex: 1,
+      },
+      container: {
+        gap: theme.spacing.medium,
+        backgroundColor: 'black',
+        paddingTop: top,
+        paddingBottom: theme.spacing.medium,
+        paddingLeft: left - theme.spacing.medium,
+        paddingRight: right - theme.spacing.medium,
+      },
+      header: {
+        flexDirection: 'row',
+        gap: theme.spacing.xSmall,
+        paddingHorizontal: theme.spacing.medium,
+      },
+      content: {
+        paddingHorizontal: theme.spacing.medium,
+        gap: theme.spacing.medium,
+      },
+      back: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.spacing.small,
+      },
+      cameraFallback: {
+        flex: 1,
+      },
+      cameraFallbackContent: {
+        flexGrow: 1,
+        justifyContent: 'center',
+        padding: theme.spacing.medium,
+        paddingBottom: bottom,
+        paddingLeft: left,
+        paddingRight: right,
+      },
+    };
+  },
+);

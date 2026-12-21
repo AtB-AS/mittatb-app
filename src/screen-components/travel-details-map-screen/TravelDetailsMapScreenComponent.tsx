@@ -36,7 +36,13 @@ import {Platform, View} from 'react-native';
 import {MapLabel} from './components/MapLabel';
 import {MapRoute} from './components/MapRoute';
 import {FollowedVehicleCard} from './components/FollowedVehicleCard';
-import {createMapLines, getMapBounds, pointOf} from './utils';
+import {
+  createMapLines,
+  getMapBounds,
+  getRouteStartAndEnd,
+  getWalkTransferPositions,
+  pointOf,
+} from './utils';
 
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import {RegionPayload} from 'node_modules/@rnmapbox/maps/src/components/MapView';
@@ -118,6 +124,16 @@ export const TravelDetailsMapScreenComponent = ({
   const features = useMemo(
     () => createMapLines(serviceJourneyPolylines),
     [serviceJourneyPolylines],
+  );
+  const routeStartAndEnd = useMemo(
+    () => getRouteStartAndEnd(features),
+    [features],
+  );
+  const startPlace = routeStartAndEnd.start ?? fromPlace;
+  const endPlace = routeStartAndEnd.end ?? toPlace;
+  const walkTransferPositions = useMemo(
+    () => getWalkTransferPositions(features),
+    [features],
   );
 
   const followSeedLocation = followVehicle
@@ -216,18 +232,29 @@ export const TravelDetailsMapScreenComponent = ({
         />
         <FareZoneLinesAndLabels polygonCollection={fareZonePolygons} />
         <MapRoute lines={features} />
-        {toPlace && (
+        {walkTransferPositions.map((position, index) => (
           <MapLabel
-            point={pointOf(toPlace)}
+            key={'transfer-' + index}
+            point={pointOf(position)}
+            id={'transfer-' + index}
+            text={t(MapTexts.transferPoint.label)}
+            pointsAt="line"
+          />
+        ))}
+        {endPlace && (
+          <MapLabel
+            point={pointOf(endPlace)}
             id="end"
             text={t(MapTexts.endPoint.label)}
+            pointsAt="dot"
           />
         )}
-        {fromPlace && (
+        {startPlace && (
           <MapLabel
-            point={pointOf(fromPlace)}
+            point={pointOf(startPlace)}
             id="start"
             text={t(MapTexts.startPoint.label)}
+            pointsAt="dot"
           />
         )}
         {vehicles?.map((vehicle, index) => {
@@ -459,7 +486,7 @@ const LiveVehicleMarker = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {right}) => ({
   mapView: {
     flex: 1,
   },
@@ -467,7 +494,7 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     flex: 1,
   },
   topControls: {
-    right: theme.spacing.medium,
+    right,
     alignItems: 'flex-start',
     gap: theme.spacing.medium,
   },

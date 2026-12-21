@@ -1,10 +1,11 @@
 import {getFareContractInfo, hasShmoBookingId} from './utils';
+import {getSingleUserProfileRef} from './get-single-user-profile-ref';
 import {
   GenericSectionItem,
   LinkSectionItem,
   Section,
 } from '@atb/components/sections';
-import {MobilityBenefitsInfoSectionItem} from '@atb/modules/mobility';
+import {MobilityBenefitSectionItem} from '@atb/modules/mobility';
 import {FareContractTexts, useTranslation} from '@atb/translations';
 import {useAuthContext} from '@atb/modules/auth';
 import {useMobileTokenContext} from '@atb/modules/mobile-token';
@@ -35,6 +36,7 @@ import {useFareContractBookingSegments} from './use-fare-contract-booking-segmen
 import {BookingSummary} from '@atb/components/booking-summary';
 import {CarnetFooter} from './carnet/CarnetFooter';
 import type {PurchaseSelectionType} from '@atb/modules/purchase-selection';
+import type {MapFilterType} from '@atb/modules/map';
 
 type Props = {
   now: number;
@@ -45,6 +47,7 @@ type Props = {
   onNavigateToPurchaseFlow?: (
     supplementProductSelection: PurchaseSelectionType,
   ) => void;
+  onNavigateToMap?: (initialFilters: MapFilterType) => void;
   testID?: string;
 };
 
@@ -55,6 +58,7 @@ export const FareContractView: React.FC<Props> = ({
   onPressDetails,
   onNavigateToBonusScreen,
   onNavigateToPurchaseFlow,
+  onNavigateToMap,
   testID,
 }) => {
   const {abtCustomerId: currentUserId} = useAuthContext();
@@ -78,6 +82,7 @@ export const FareContractView: React.FC<Props> = ({
   );
   const {benefits} = useOperatorBenefitsForFareProduct(
     firstTravelRight.fareProductRef,
+    getSingleUserProfileRef(fareContract.travelRights),
   );
   const bookingSegments = useFareContractBookingSegments(
     firstTravelRight?.datedServiceJourneys?.[0],
@@ -157,9 +162,15 @@ export const FareContractView: React.FC<Props> = ({
         </GenericSectionItem>
       )}
 
-      {shouldShowBundlingInfo && (
-        <MobilityBenefitsInfoSectionItem benefits={benefits} />
-      )}
+      {shouldShowBundlingInfo &&
+        benefits.map((b) => (
+          <MobilityBenefitSectionItem
+            benefit={b}
+            key={b.operatorId}
+            onNavigateToMap={onNavigateToMap}
+            showDescription={false}
+          />
+        ))}
 
       {shouldGetBonusAmountEarned && !!bonusAmountEarned?.amount && (
         <EarnedBonusPointsSectionItem

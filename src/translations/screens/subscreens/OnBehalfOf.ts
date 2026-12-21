@@ -33,6 +33,8 @@ const OnBehalfOfTexts = {
     'Save this recipient for later',
     'Lagre denne mottakaren til seinare',
   ),
+  deleteRecipientA11yLabel: (name: string) =>
+    _(`Fjern ${name}`, `Remove ${name}`, `Fjern ${name}`),
   deleteAlert: {
     title: (name: string) =>
       _(`Fjern ${name}?`, `Remove ${name}?`, `Fjern ${name}?`),

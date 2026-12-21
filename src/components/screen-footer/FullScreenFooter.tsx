@@ -28,11 +28,12 @@ export function FullScreenFooter({
   );
 }
 
-const useStyles = StyleSheet.createThemeHook((theme: Theme, {bottom}) => {
-  return {
+const useStyles = StyleSheet.createThemeHook(
+  (_theme: Theme, {bottom, left, right}) => ({
     container: {
-      paddingBottom: bottom + theme.spacing.medium,
-      paddingHorizontal: theme.spacing.medium,
+      paddingBottom: bottom,
+      paddingLeft: left,
+      paddingRight: right,
     },
-  };
-});
+  }),
+);

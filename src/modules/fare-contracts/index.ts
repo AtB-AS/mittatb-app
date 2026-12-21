@@ -11,6 +11,7 @@ export {
   getTravellersText,
 } from './utils';
 export {getBaggageProducts} from './get-baggage-products';
+export {getSingleUserProfileRef} from './get-single-user-profile-ref';
 export type {
   UserProfileWithCount,
   BaggageProductWithCount,

@@ -90,8 +90,8 @@ export const AnnouncementSection = ({announcement, style}: Props) => {
                   style={styles.close}
                   role="button"
                   hitSlop={insets.all(theme.spacing.medium)}
-                  accessibilityHint={t(
-                    DashboardTexts.announcements.announcement.closeA11yHint,
+                  accessibilityLabel={t(
+                    DashboardTexts.announcements.announcement.closeA11yLabel,
                   )}
                   onPress={() => handleDismiss()}
                   testID="closeAnnouncement"

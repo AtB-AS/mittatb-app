@@ -16,6 +16,7 @@ import {TripPatternFragment} from '@atb/api/types/generated/fragments/trips';
 import {Mode} from '@atb/api/types/generated/journey_planner_v3_types';
 import {useNonTransitTripsQuery} from '../use-non-transit-trips-query';
 import {TripsProps} from '../use-trips';
+import {useFullWidthScrollStyles} from '@atb/components/screen-view';
 
 type OnPressedOptions = {
   analyticsMetadata?: {[key: string]: any};
@@ -29,6 +30,7 @@ type Props = {
 export const NonTransitResults = ({tripsProps, onDetailsPressed}: Props) => {
   const {t, language} = useTranslation();
   const style = useStyle();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {data: tripPatterns, isLoading} = useNonTransitTripsQuery(tripsProps);
 
   if (isLoading) {
@@ -45,7 +47,11 @@ export const NonTransitResults = ({tripsProps, onDetailsPressed}: Props) => {
   return (
     <ScrollView
       horizontal={true}
-      contentContainerStyle={style.container}
+      style={fullWidthScrollStyles.scrollView}
+      contentContainerStyle={[
+        style.container,
+        fullWidthScrollStyles.scrollViewContent,
+      ]}
       showsHorizontalScrollIndicator={false}
     >
       {tripPatterns.map((tripPattern) => {

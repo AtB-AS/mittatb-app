@@ -21,7 +21,10 @@ import {useAnalyticsContext} from '@atb/modules/analytics';
 import {MapFilterType} from '@atb/modules/map';
 import {useAuthContext} from '@atb/modules/auth';
 import {ErrorBoundary} from '@atb/screen-components/error-boundary';
-import {hasShmoBookingId} from '@atb/modules/fare-contracts';
+import {
+  getSingleUserProfileRef,
+  hasShmoBookingId,
+} from '@atb/modules/fare-contracts';
 import SvgInfo from '@atb/assets/svg/mono-icons/status/Info';
 import {useNestedProfileScreenParams} from '@atb/utils/use-nested-profile-screen-params';
 import type {PurchaseSelectionType} from '@atb/modules/purchase-selection';
@@ -65,6 +68,9 @@ export function Root_FareContractDetailsScreen({navigation, route}: Props) {
       });
       navigation.navigate('Root_TicketInformationScreen', {
         preassignedFareProductId: preassignedFareProduct.id,
+        userProfileId: fareContract
+          ? getSingleUserProfileRef(fareContract.travelRights)
+          : undefined,
         transitionOverride: 'slide-from-right',
       });
     }

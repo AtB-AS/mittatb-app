@@ -1,7 +1,6 @@
 import React from 'react';
 import {RadioSectionItem} from './items/RadioSectionItem.tsx';
 import {Section, SectionProps} from './Section';
-import {HeaderSectionItem} from './items/HeaderSectionItem';
 
 type Props<T> = Omit<SectionProps, 'children'> & {
   items: T[];
@@ -11,7 +10,6 @@ type Props<T> = Omit<SectionProps, 'children'> & {
   itemToSubtext?(item: T, index: number): string | undefined;
   itemToA11yLabel?(item: T): string | undefined;
   onSelect?(item: T, index: number): void;
-  headerText?: string;
   itemToRightAction?: (
     item: T,
   ) => React.ComponentProps<typeof RadioSectionItem>['rightAction'];
@@ -25,14 +23,12 @@ export function RadioGroupSection<T>({
   items,
   selected,
   onSelect,
-  headerText,
   accessibilityHint,
   itemToRightAction,
   ...props
 }: Props<T>) {
   return (
     <Section {...props} accessibilityRole="radiogroup">
-      {headerText && <HeaderSectionItem text={headerText} mode="subheading" />}
       {items.map((item: T, index) => {
         const thisItemSelected =
           !!selected &&

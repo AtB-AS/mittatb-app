@@ -18,8 +18,14 @@ type DepartureTimeProps = {
   color?: ContrastColor;
   departure: EstimatedCall | EstimatedCallWithQuayFragment;
   now?: number;
+  showClockForPast?: boolean;
 };
-export const DepartureTime = ({departure, color, now}: DepartureTimeProps) => {
+export const DepartureTime = ({
+  departure,
+  color,
+  now,
+  showClockForPast,
+}: DepartureTimeProps) => {
   const {t, language} = useTranslation();
   const styles = useStyles();
   const {themeName} = useThemeContext();
@@ -46,6 +52,8 @@ export const DepartureTime = ({departure, color, now}: DepartureTimeProps) => {
             language,
             t(dictionary.date.units.now),
             now,
+            undefined,
+            showClockForPast,
           )}
         </ThemeText>
       </View>

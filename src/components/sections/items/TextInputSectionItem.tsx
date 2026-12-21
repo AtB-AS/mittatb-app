@@ -129,6 +129,8 @@ export const TextInputSectionItem = forwardRef<InternalTextInput, TextProps>(
       paddingHorizontal: theme.spacing.medium,
     };
 
+    const labelText = required ? `${label} (${t(dictionary.required)})` : label;
+
     return (
       <View
         style={[
@@ -141,8 +143,13 @@ export const TextInputSectionItem = forwardRef<InternalTextInput, TextProps>(
         ]}
         onAccessibilityEscape={accessibilityEscapeKeyboard}
       >
-        <ThemeText typography="body__s" style={styles.label}>
-          {required ? `${label} (${t(dictionary.required)})` : label}
+        <ThemeText
+          typography="body__s"
+          style={styles.label}
+          accessibilityElementsHidden={true}
+          importantForAccessibility="no-hide-descendants"
+        >
+          {labelText}
         </ThemeText>
         <View
           style={[
@@ -166,6 +173,7 @@ export const TextInputSectionItem = forwardRef<InternalTextInput, TextProps>(
             onFocus={onFocusEvent}
             onBlur={onBlurEvent}
             maxFontSizeMultiplier={MAX_FONT_SCALE}
+            accessibilityLabel={labelText}
             {...props}
           />
           {showClear ? (

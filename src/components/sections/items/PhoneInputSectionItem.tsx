@@ -128,6 +128,8 @@ export const PhoneInputSectionItem = forwardRef<InternalTextInput, Props>(
     const androidRowGapOverwrite =
       Platform.OS === 'android' ? {rowGap: 3} : undefined;
 
+    const labelText = required ? `${label} (${t(dictionary.required)})` : label;
+
     const onSelectPrefix = (country_code: string) => {
       setIsSelectingPrefix(false);
       onChangePrefix(country_code);
@@ -170,8 +172,13 @@ export const PhoneInputSectionItem = forwardRef<InternalTextInput, Props>(
             style={styles.inputMainContent}
           >
             {label && (
-              <ThemeText typography="body__s" style={styles.label}>
-                {required ? `${label} (${t(dictionary.required)})` : label}
+              <ThemeText
+                typography="body__s"
+                style={styles.label}
+                accessibilityElementsHidden={true}
+                importantForAccessibility="no-hide-descendants"
+              >
+                {labelText}
               </ThemeText>
             )}
             <View style={styles.inputRow}>
@@ -204,6 +211,7 @@ export const PhoneInputSectionItem = forwardRef<InternalTextInput, Props>(
                 maxFontSizeMultiplier={MAX_FONT_SCALE}
                 testID="loginPhoneInput"
                 keyboardType="number-pad"
+                accessibilityLabel={labelText}
                 {...props}
               />
             </View>

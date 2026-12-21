@@ -38,7 +38,6 @@ export type RemoteConfig = {
   enable_map_tile_preloading: boolean;
   enable_non_transit_trip_search: boolean;
   enable_nynorsk: boolean;
-  enable_new_token_barcode: boolean;
   enable_new_token_barcode_base64: boolean;
   enable_on_behalf_of: boolean;
   enable_onboarding_login: boolean;
@@ -51,6 +50,7 @@ export type RemoteConfig = {
   enable_push_notifications: boolean;
   enable_refunds: boolean;
   enable_save_trips: boolean;
+  enable_save_trips_on_purchase: boolean;
   enable_server_time: boolean;
   enable_shmo_deep_integration_citybike: boolean;
   enable_shmo_pause_button: boolean;
@@ -120,7 +120,6 @@ export const defaultRemoteConfig: RemoteConfig = {
   enable_map_pitch: false,
   enable_map_tile_preloading: false,
   enable_non_transit_trip_search: true,
-  enable_new_token_barcode: false,
   enable_new_token_barcode_base64: false,
   enable_nynorsk: true,
   enable_on_behalf_of: false,
@@ -134,6 +133,7 @@ export const defaultRemoteConfig: RemoteConfig = {
   enable_push_notifications: false,
   enable_refunds: true,
   enable_save_trips: true,
+  enable_save_trips_on_purchase: false,
   enable_server_time: true,
   enable_shmo_deep_integration_citybike: false,
   enable_shmo_pause_button: false,
@@ -248,9 +248,6 @@ export function getConfig(): RemoteConfig {
   const enable_non_transit_trip_search =
     values['enable_non_transit_trip_search']?.asBoolean() ??
     defaultRemoteConfig.enable_non_transit_trip_search;
-  const enable_new_token_barcode =
-    values['enable_new_token_barcode']?.asBoolean() ??
-    defaultRemoteConfig.enable_new_token_barcode;
   const enable_new_token_barcode_base64 =
     values['enable_new_token_barcode_base64']?.asBoolean() ??
     defaultRemoteConfig.enable_new_token_barcode_base64;
@@ -287,6 +284,9 @@ export function getConfig(): RemoteConfig {
   const enable_save_trips =
     values['enable_save_trips']?.asBoolean() ??
     defaultRemoteConfig.enable_save_trips;
+  const enable_save_trips_on_purchase =
+    values['enable_save_trips_on_purchase']?.asBoolean() ??
+    defaultRemoteConfig.enable_save_trips_on_purchase;
   const enable_server_time =
     values['enable_server_time']?.asBoolean() ??
     defaultRemoteConfig.enable_server_time;
@@ -429,7 +429,6 @@ export function getConfig(): RemoteConfig {
     enable_map_pitch,
     enable_map_tile_preloading,
     enable_non_transit_trip_search,
-    enable_new_token_barcode,
     enable_new_token_barcode_base64,
     enable_nynorsk,
     enable_on_behalf_of,
@@ -443,6 +442,7 @@ export function getConfig(): RemoteConfig {
     enable_push_notifications,
     enable_refunds,
     enable_save_trips,
+    enable_save_trips_on_purchase,
     enable_server_time,
     enable_shmo_deep_integration_citybike,
     enable_shmo_pause_button,

@@ -12,6 +12,7 @@ import {ScrollView, View} from 'react-native';
 import {isEqual, omit} from 'lodash';
 import {ProductSelection} from './components/ProductSelection';
 import {StartTimeSelection} from './components/StartTimeSelection';
+import {DepartureTimeInfo} from './components/DepartureTimeInfo';
 import {Summary} from './components/Summary';
 import {TravellerSelection} from './components/TravellerSelection';
 import {type OfferError, useOfferState} from './use-offer-state';
@@ -24,7 +25,10 @@ import {FromToSelection} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen
 import {GlobalMessage} from '@atb/modules/global-messages';
 import {GlobalMessageContextEnum} from '@atb/modules/global-messages';
 import {useFocusRefs} from '@atb/utils/use-focus-refs';
-import {FullScreenView} from '@atb/components/screen-view';
+import {
+  FullScreenView,
+  useFullWidthScrollStyles,
+} from '@atb/components/screen-view';
 import {Snackbar, useSnackbar} from '@atb/components/snackbar';
 import {ThemeIcon} from '@atb/components/theme-icon';
 import {FareProductHeader} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen/components/FareProductHeader';
@@ -45,12 +49,17 @@ import {useBookingTrips} from '@atb/modules/booking';
 import {isValidSelection} from '@atb/modules/booking';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
 import {statusTypeToIcon} from '@atb/utils/status-type-to-icon';
+import {getNonFreeLegs} from '@atb/screen-components/travel-details-screens';
 
 type PurchaseOverviewError = OfferError | {type: 'booking-error'};
 type Props = RootStackScreenProps<'Root_PurchaseOverviewScreen'>;
 
 const sameTrip = (selection: PurchaseSelectionType) =>
-  omit(selection, ['userProfilesWithCount', 'supplementProductsWithCount']);
+  omit(selection, [
+    'userProfilesWithCount',
+    'supplementProductsWithCount',
+    'isOnBehalfOf',
+  ]);
 
 export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
   navigation,
@@ -58,6 +67,7 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
 }) => {
   const focusRef = useFocusOnLoad(navigation);
   const styles = useStyles();
+  const fullWidthScrollStyles = useFullWidthScrollStyles();
   const {t, language} = useTranslation();
   const {themeName} = useThemeContext();
 
@@ -82,6 +92,20 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
   const analytics = useAnalyticsContext();
 
   const {zoneSelectionMode} = selection.fareProductTypeConfig.configuration;
+
+  // Boat tickets bought from a trip in travel search have a fixed departure,
+  // which is shown (read-only) as long as the trip itself is not edited. A
+  // booking product without preselected legs still lets the user choose the
+  // departure in the next step, so it's not fixed and not shown.
+  const tripDepartureTime =
+    params.mode === 'TravelSearch' &&
+    zoneSelectionMode === 'multiple-stop-harbor' &&
+    !isTripSelectionEdited &&
+    (!selection.preassignedFareProduct.isBookingEnabled ||
+      selection.legs.length > 0) &&
+    params.tripPattern
+      ? getNonFreeLegs(params.tripPattern.legs)[0]?.aimedStartTime
+      : undefined;
 
   const {
     isSearchingOffer,
@@ -265,7 +289,10 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
           />
         )}
       >
-        <ScrollView testID="purchaseOverviewScrollView">
+        <ScrollView
+          style={fullWidthScrollStyles.scrollView}
+          testID="purchaseOverviewScrollView"
+        >
           <View style={styles.contentContainer}>
             {params.mode === 'TravelSearch' && (
               <MessageInfoBox
@@ -348,7 +375,12 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
               ref={focusRefs}
             />
 
-            {
+            {tripDepartureTime ? (
+              <DepartureTimeInfo
+                departureTime={tripDepartureTime}
+                style={styles.selectionComponent}
+              />
+            ) : (
               // When booking is enabled, the next step is selecting the departure (implicitly the time)
               !selection.preassignedFareProduct.isBookingEnabled && (
                 <StartTimeSelection
@@ -357,7 +389,7 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
                   style={styles.selectionComponent}
                 />
               )
-            }
+            )}
 
             {isFree ? (
               <MessageInfoBox
@@ -444,7 +476,7 @@ export const Root_PurchaseOverviewScreen: React.FC<Props> = ({
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => {
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => {
   return {
     header: {
       marginHorizontal: theme.spacing.medium,
@@ -452,6 +484,8 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     contentContainer: {
       rowGap: theme.spacing.medium,
       margin: theme.spacing.medium,
+      marginLeft: left,
+      marginRight: right,
     },
     isFreeMessage: {
       marginTop: theme.spacing.medium,

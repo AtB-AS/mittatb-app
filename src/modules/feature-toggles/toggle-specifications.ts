@@ -134,12 +134,12 @@ export const toggleSpecifications = [
     remoteConfigKey: 'enable_save_trips',
   },
   {
-    name: 'isServerTimeEnabled',
-    remoteConfigKey: 'enable_server_time',
+    name: 'isSaveTripsOnPurchaseEnabled',
+    remoteConfigKey: 'enable_save_trips_on_purchase',
   },
   {
-    name: 'isShmoDeepIntegrationCitybikeEnabled',
-    remoteConfigKey: 'enable_shmo_deep_integration_citybike',
+    name: 'isServerTimeEnabled',
+    remoteConfigKey: 'enable_server_time',
   },
   {
     name: 'isShmoPauseButtonEnabled',

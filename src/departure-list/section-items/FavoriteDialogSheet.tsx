@@ -1,7 +1,6 @@
 import {DeparturesTexts, useTranslation} from '@atb/translations';
 import {View} from 'react-native';
 import {ThemeText} from '@atb/components/text';
-import {FullScreenFooter} from '@atb/components/screen-footer';
 import {Button} from '@atb/components/button';
 import SvgFavoriteSemi from '@atb/assets/svg/mono-icons/places/FavoriteSemi';
 import SvgFavoriteFill from '@atb/assets/svg/mono-icons/places/FavoriteFill';
@@ -40,37 +39,35 @@ export const FavoriteDialogSheet = ({
   const lineName = formatDestinationDisplay(t, destinationDisplay) || '';
 
   const Footer = () => (
-    <FullScreenFooter>
-      <View style={styles.buttonContainer}>
-        <Button
-          surfaceColor="accent"
-          expanded={true}
-          onPress={() => {
-            bottomSheetModalRef.current?.dismiss();
-            addFavorite(true);
-          }}
-          text={t(
-            DeparturesTexts.favoriteDialogSheet.buttons.specific(
-              lineNumber,
-              lineName,
-            ),
-          )}
-          rightIcon={{svg: SvgFavoriteSemi}}
-          testID="onlySelectedDeparture"
-        />
-        <Button
-          surfaceColor="accent"
-          expanded={true}
-          onPress={() => {
-            bottomSheetModalRef.current?.dismiss();
-            addFavorite(false);
-          }}
-          text={t(DeparturesTexts.favoriteDialogSheet.buttons.all(lineNumber))}
-          rightIcon={{svg: SvgFavoriteFill}}
-          testID="allVariationsOfDeparture"
-        />
-      </View>
-    </FullScreenFooter>
+    <View style={styles.buttonContainer}>
+      <Button
+        surfaceColor="accent"
+        expanded={true}
+        onPress={() => {
+          bottomSheetModalRef.current?.dismiss();
+          addFavorite(true);
+        }}
+        text={t(
+          DeparturesTexts.favoriteDialogSheet.buttons.specific(
+            lineNumber,
+            lineName,
+          ),
+        )}
+        rightIcon={{svg: SvgFavoriteSemi}}
+        testID="onlySelectedDeparture"
+      />
+      <Button
+        surfaceColor="accent"
+        expanded={true}
+        onPress={() => {
+          bottomSheetModalRef.current?.dismiss();
+          addFavorite(false);
+        }}
+        text={t(DeparturesTexts.favoriteDialogSheet.buttons.all(lineNumber))}
+        rightIcon={{svg: SvgFavoriteFill}}
+        testID="allVariationsOfDeparture"
+      />
+    </View>
   );
 
   return (

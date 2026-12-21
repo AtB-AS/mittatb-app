@@ -8,15 +8,15 @@ import {
 } from 'react-native';
 import {Theme} from './colors';
 import {useThemeContext} from './ThemeContext';
-import {useSafeAreaInsets, EdgeInsets} from 'react-native-safe-area-context';
 import {MAX_FONT_SCALE} from '@atb/components/text';
+import {SafeAreaPadding, useSafeAreaPadding} from './use-safe-area-padding';
 
 export type NamedStyles<T> = {
   [P in keyof T]: ViewStyle | TextStyle | ImageStyle;
 };
 export type ThemedStyles<T> = (
   theme: Theme,
-  insets: EdgeInsets,
+  safeAreaPadding: SafeAreaPadding,
   dimensions: ScaledSize,
 ) => T;
 
@@ -37,7 +37,7 @@ export function useStyle<T extends NamedStyles<T>>(
   style: ThemedStyles<T> | T,
 ): T {
   const {theme} = useThemeContext();
-  const insets = useSafeAreaInsets();
+  const safeAreaPadding = useSafeAreaPadding();
   const rawDimensions = useWindowDimensions();
   const dimensions = {
     ...rawDimensions,
@@ -46,7 +46,7 @@ export function useStyle<T extends NamedStyles<T>>(
   if (!isThemedStyles<T>(style)) {
     return style;
   }
-  return style(theme, insets, dimensions);
+  return style(theme, safeAreaPadding, dimensions);
 }
 
 function isThemedStyles<T>(style: any): style is ThemedStyles<T> {

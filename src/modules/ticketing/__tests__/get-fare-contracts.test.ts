@@ -20,7 +20,7 @@ describe('getFareContracts', () => {
     mockGet.mockReset();
   });
 
-  it('does not send If-Modified-Since without a previous response', async () => {
+  it('does not send If-None-Match without a previous response', async () => {
     mockGet.mockResolvedValue({
       status: 200,
       data: {fareContracts: [fareContract]},
@@ -32,7 +32,7 @@ describe('getFareContracts', () => {
     expect(mockGet.mock.lastCall[1].headers).toBeUndefined();
   });
 
-  it('sends If-Modified-Since from the previous response', async () => {
+  it('sends If-None-Match from the previous response', async () => {
     mockGet.mockResolvedValue({
       status: 200,
       data: {fareContracts: [fareContract]},
@@ -41,11 +41,11 @@ describe('getFareContracts', () => {
 
     await getFareContracts({
       fareContracts: [],
-      lastModified: 'Fri, 20 Nov 2026 08:30:43 GMT',
+      etag: 'W/"abc123"',
     });
 
     expect(mockGet.mock.lastCall[1].headers).toEqual({
-      'If-Modified-Since': 'Fri, 20 Nov 2026 08:30:43 GMT',
+      'If-None-Match': 'W/"abc123"',
     });
   });
 
@@ -68,7 +68,7 @@ describe('getFareContracts', () => {
     mockGet.mockResolvedValue({status: 304, data: '', headers: {}});
     const previousResponse = {
       fareContracts: [fareContract],
-      lastModified: 'Fri, 20 Nov 2026 08:30:43 GMT',
+      etag: 'W/"abc123"',
     } as any;
 
     const result = await getFareContracts(previousResponse);
@@ -76,25 +76,25 @@ describe('getFareContracts', () => {
     expect(result).toBe(previousResponse);
   });
 
-  it('returns the fare contracts and Last-Modified on 200', async () => {
+  it('returns the fare contracts and ETag on 200', async () => {
     mockGet.mockResolvedValue({
       status: 200,
       data: {fareContracts: [fareContract]},
-      headers: {'last-modified': 'Fri, 20 Nov 2026 09:00:00 GMT'},
+      headers: {etag: 'W/"def456"'},
     });
 
     const result = await getFareContracts({
       fareContracts: [],
-      lastModified: 'Fri, 20 Nov 2026 08:30:43 GMT',
+      etag: 'W/"abc123"',
     });
 
     expect(result).toEqual({
       fareContracts: [fareContract],
-      lastModified: 'Fri, 20 Nov 2026 09:00:00 GMT',
+      etag: 'W/"def456"',
     });
   });
 
-  it('returns no Last-Modified if the header is missing', async () => {
+  it('returns no ETag if the header is missing', async () => {
     mockGet.mockResolvedValue({
       status: 200,
       data: {fareContracts: [fareContract]},
@@ -103,6 +103,6 @@ describe('getFareContracts', () => {
 
     const result = await getFareContracts();
 
-    expect(result.lastModified).toBeUndefined();
+    expect(result.etag).toBeUndefined();
   });
 });

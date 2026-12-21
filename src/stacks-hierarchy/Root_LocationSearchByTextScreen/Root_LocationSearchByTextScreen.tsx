@@ -17,6 +17,7 @@ export const Root_LocationSearchByTextScreen = ({
   route: {
     params: {
       resultKey,
+      title,
       label,
       favoriteChipTypes,
       initialLocation,
@@ -42,6 +43,7 @@ export const Root_LocationSearchByTextScreen = ({
       name: 'Root_LocationSearchByMapScreen',
       params: {
         resultKey,
+        title,
         initialLocation,
       },
       merge: true,
@@ -58,7 +60,7 @@ export const Root_LocationSearchByTextScreen = ({
   return (
     <View style={styles.container}>
       <FullScreenHeader
-        title={t(LocationSearchTexts.header.title)}
+        title={title}
         rightButton={{type: 'close'}}
         focusRef={focusRef}
         showBorder={false}

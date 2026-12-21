@@ -1,0 +1,14 @@
+{
+  "name": "atb-e2e",
+  "version": "1.94.0",
+  "private": true,
+  "license": "EUPL-1.2",
+  "packageManager": "pnpm@12.3.4",
+  "type": "module",
+  "devDependencies": {
+    "@perf-profiler/reporter": "0.11.0",
+    "@perf-profiler/types": "0.9.0",
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

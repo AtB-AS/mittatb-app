@@ -52,11 +52,13 @@ export const SelectFavoriteDeparturesScreenComponent = ({
     return (
       <View style={styles.container}>
         <FullScreenHeader title={stopPlace.name} leftButton={{type: 'back'}} />
-        <MessageInfoBox
-          style={styles.messageBox}
-          type="error"
-          message={t(DeparturesTexts.message.resultNotFound)}
-        />
+        <View style={styles.content}>
+          <MessageInfoBox
+            style={styles.messageBox}
+            type="error"
+            message={t(DeparturesTexts.message.resultNotFound)}
+          />
+        </View>
       </View>
     );
   }
@@ -78,13 +80,14 @@ export const SelectFavoriteDeparturesScreenComponent = ({
           onNavigateToQuay={onNavigateToQuay}
           onComplete={onComplete}
           onScroll={onScroll}
+          contentContainerStyle={styles.quayDataContent}
         />
       </View>
     </View>
   );
 };
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     flex: 1,
   },
@@ -97,6 +100,15 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     paddingBottom: theme.spacing.medium,
   },
   quayData: {flex: 1},
+  quayDataContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
+  content: {
+    flex: 1,
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
+  },
   messageBox: {
     margin: theme.spacing.medium,
   },

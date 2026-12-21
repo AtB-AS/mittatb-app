@@ -2,6 +2,9 @@ import {translation as _} from '../commons';
 import {orgSpecificTranslations} from '../orgSpecificTranslations';
 
 const MapTexts = {
+  locationArrow: {
+    a11yLabel: _('Vis min posisjon', 'Show my position', 'Vis min posisjon'),
+  },
   qr: {
     scan: _('Skann', 'Scan', 'Skann'),
     scannableOperators: (operators: string) =>
@@ -44,6 +47,9 @@ const MapTexts = {
   },
   endPoint: {
     label: _('Slutt', 'End', 'Slutt'),
+  },
+  transferPoint: {
+    label: _('Overgang', 'Transfer', 'Overgang'),
   },
   disabledForScreenReader: {
     title: _(

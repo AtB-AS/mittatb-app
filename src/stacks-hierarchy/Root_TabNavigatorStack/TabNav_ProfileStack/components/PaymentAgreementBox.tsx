@@ -80,19 +80,12 @@ export const PaymentAgreementBox = ({
             {agreement && (
               <ThemeText typography="body__s" type="secondary">
                 {t(
-                  agreement.updatedAt
-                    ? PaymentMethodsTexts.agreements.vipps.active.updated(
-                        formatToShortDateWithFullYear(
-                          agreement.updatedAt,
-                          language,
-                        ),
-                      )
-                    : PaymentMethodsTexts.agreements.vipps.active.created(
-                        formatToShortDateWithFullYear(
-                          agreement.createdAt,
-                          language,
-                        ),
-                      ),
+                  PaymentMethodsTexts.agreements.vipps.active.created(
+                    formatToShortDateWithFullYear(
+                      agreement.createdAt,
+                      language,
+                    ),
+                  ),
                 )}
               </ThemeText>
             )}

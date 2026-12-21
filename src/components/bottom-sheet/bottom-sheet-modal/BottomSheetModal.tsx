@@ -18,7 +18,7 @@ import {Platform, useWindowDimensions, View} from 'react-native';
 import {useBottomSheetStyles} from '../use-bottom-sheet-styles';
 import {ReduceMotion} from 'react-native-reanimated';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useThemeContext} from '@atb/theme';
+import {useSafeAreaPadding, useThemeContext} from '@atb/theme';
 import {useBottomSheetContext} from '../BottomSheetContext';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
 import {giveFocus} from '@atb/utils/use-focus-on-load';
@@ -42,6 +42,7 @@ type BottomSheetModalProps = {
   enableDynamicSizing?: boolean;
   keyboardBehavior?: 'extend' | 'interactive' | 'fillParent';
   keyboardBlurBehavior?: 'none' | 'restore';
+  openCallback?: () => void;
   closeCallback?: () => void;
   fullyDismissedCallback?: () => void;
   Footer?: React.FC;
@@ -62,6 +63,7 @@ export const BottomSheetModal = ({
   enableDynamicSizing = true,
   keyboardBehavior = Platform.OS === 'ios' ? 'interactive' : 'extend',
   keyboardBlurBehavior,
+  openCallback,
   closeCallback,
   fullyDismissedCallback,
   Footer,
@@ -120,12 +122,20 @@ export const BottomSheetModal = ({
             paddingTop: theme.spacing.large,
           }}
         >
-          <View onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}>
+          <View
+            style={styles.footer}
+            onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}
+          >
             {Footer && <Footer />}
           </View>
         </GorhomBottomSheetFooter>
       ),
-    [Footer, theme.color.background.neutral, theme.spacing.large],
+    [
+      Footer,
+      theme.color.background.neutral,
+      theme.spacing.large,
+      styles.footer,
+    ],
   );
 
   const canRunCallbacksRef = useRef<boolean>(isOpen);
@@ -142,8 +152,9 @@ export const BottomSheetModal = ({
     if (canRunCallbacksRef.current) return;
 
     canRunCallbacksRef.current = true;
+    openCallback?.();
     setIsOpen(true);
-  }, [setIsOpen]);
+  }, [openCallback, setIsOpen]);
 
   const {internalRef} = useInternalBottomSheetModalRef(
     bottomSheetModalRef,
@@ -216,15 +227,20 @@ const useBottomSheetContent = (
 ) => {
   const {theme} = useThemeContext();
   const {bottom: safeAreaBottom} = useSafeAreaInsets();
+  const safeAreaPadding = useSafeAreaPadding();
+  const paddingLeft = safeAreaPadding.left - theme.spacing.medium;
+  const paddingRight = safeAreaPadding.right - theme.spacing.medium;
 
   const contentContainerStyle = useMemo(
     () => ({
       paddingTop: theme.spacing.medium,
+      paddingLeft,
+      paddingRight,
       paddingBottom:
         Math.max(safeAreaBottom, footerHeight) +
         (footerHeight > 0 ? theme.spacing.large : theme.spacing.medium),
     }),
-    [safeAreaBottom, theme, footerHeight],
+    [safeAreaBottom, paddingLeft, paddingRight, theme, footerHeight],
   );
 
   return useMemo(

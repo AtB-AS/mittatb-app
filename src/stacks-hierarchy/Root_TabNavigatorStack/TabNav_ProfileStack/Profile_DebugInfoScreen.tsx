@@ -43,6 +43,7 @@ import {
   DebugSabotage,
   DebugTokenServerAddress,
 } from '@atb/modules/mobile-token';
+import {useAbtSabotage} from '@entur-private/react-native-abt';
 import {useMapContext} from '@atb/modules/map';
 import {useEventStreamContext} from '@atb/modules/event-stream';
 import {format} from 'date-fns';
@@ -55,6 +56,8 @@ import {
 } from '@atb/modules/debug';
 import {useScrollBorder} from '@atb/utils/use-scroll-border';
 import MapboxGL from '@rnmapbox/maps';
+import {useNavigation} from '@react-navigation/native';
+import {RootNavigationProps} from '@atb/stacks-hierarchy';
 
 function setClipboard(content: string) {
   Clipboard.setString(content);
@@ -63,6 +66,7 @@ function setClipboard(content: string) {
 
 export const Profile_DebugInfoScreen = () => {
   const styles = useStyles();
+  const navigation = useNavigation<RootNavigationProps>();
   const {theme} = useThemeContext();
   const serverOverrides = useDebugServerOverrides();
 
@@ -94,24 +98,22 @@ export const Profile_DebugInfoScreen = () => {
     retry,
     mobileTokenStatus,
     isInspectable,
-    nativeToken,
+    tokenDetails,
+    refreshTokenDetails,
     debug: {
-      nativeTokenStatus,
+      errorDetails,
       remoteTokensStatus,
-      createToken: initToken,
       removeRemoteToken,
-      renewToken,
+      createToken,
       wipeToken,
-      nativeTokenError,
       remoteTokenError,
-      setSabotage,
-      sabotage,
       setAlwaysFallback,
       alwaysFallback,
       setAllTokenInspectable,
       allTokenInspectable,
     },
   } = useMobileTokenContext();
+  const {attestationSabotage, setAttestationSabotage} = useAbtSabotage();
   const {serverNow} = useTimeContext();
   const serverTimeOffset = useMemo(() => Date.now() - serverNow, [serverNow]);
   const {setGivenScooterConsent, setGivenBicycleConsent} = useMapContext();
@@ -170,6 +172,7 @@ export const Profile_DebugInfoScreen = () => {
       />
       <ScrollView
         testID="debugInfoScrollView"
+        contentContainerStyle={styles.scrollContent}
         onScroll={onScroll}
         scrollEventThrottle={16}
       >
@@ -266,6 +269,12 @@ export const Profile_DebugInfoScreen = () => {
               }
             }}
             subtitle="TypeError: ''.DEBUG_TEST_ERROR is not a function (it is undefined)"
+          />
+          <LinkSectionItem
+            text="Open photo capture"
+            onPress={() =>
+              navigation.navigate('Root_SupportPhotoScreen', {debug: true})
+            }
           />
           <LinkSectionItem
             text="Reset dismissed Global messages"
@@ -546,24 +555,19 @@ export const Profile_DebugInfoScreen = () => {
             testID="mobileTokenDebug"
             expandContent={
               <View>
-                {nativeToken && (
+                {tokenDetails && (
                   <View>
-                    <ThemeText testID="tokenId">{`Token id: ${nativeToken.getTokenId()}`}</ThemeText>
-                    <ThemeText>{`Token start: ${new Date(
-                      nativeToken.getValidityStart(),
-                    ).toISOString()}`}</ThemeText>
-                    <ThemeText>{`Token end: ${new Date(
-                      nativeToken.getValidityEnd(),
-                    ).toISOString()}`}</ThemeText>
-                    <ThemeText>{`Is native token attested: ${nativeToken.isAttested()}`}</ThemeText>
-                    <ThemeText>{`Is attestation required: ${nativeToken.isAttestRequired()}`}</ThemeText>
+                    <ThemeText testID="tokenId">{`Token id: ${tokenDetails.tokenId}`}</ThemeText>
+                    <ThemeText>{`Token start: ${tokenDetails.validityStart.toISOString()}`}</ThemeText>
+                    <ThemeText>{`Token end: ${tokenDetails.validityEnd.toISOString()}`}</ThemeText>
+                    <ThemeText>{`Is token attested: ${tokenDetails.attested}`}</ThemeText>
+                    <ThemeText>{`Has inspection right: ${tokenDetails.hasInspectionRight}`}</ThemeText>
                   </View>
                 )}
                 <ThemeText testID="tokenStatus">{`Mobile token status: ${mobileTokenStatus}`}</ThemeText>
                 <ThemeText>{`IsInspectable: ${isInspectable}`}</ThemeText>
                 <ThemeText>{`Override remote token inspectable: ${allTokenInspectable}`}</ThemeText>
-                <ThemeText>{`Native token status: ${nativeTokenStatus}`}</ThemeText>
-                <ThemeText>{`Native token error: ${nativeTokenError}`}</ThemeText>
+                <ThemeText>{`SDK error: ${errorDetails ? `${errorDetails.type} / ${errorDetails.resolution}: ${errorDetails.message}` : 'none'}`}</ThemeText>
                 <ThemeText>{`Remote tokens status: ${remoteTokensStatus}`}</ThemeText>
                 <ThemeText>{`Remote tokens error: ${remoteTokenError}`}</ThemeText>
                 <ThemeText>{`Now: ${new Date(
@@ -574,7 +578,7 @@ export const Profile_DebugInfoScreen = () => {
                   expanded={true}
                   style={styles.button}
                   text="Create new token"
-                  onPress={initToken}
+                  onPress={createToken}
                 />
                 <Button
                   surfaceColor="accent"
@@ -583,7 +587,7 @@ export const Profile_DebugInfoScreen = () => {
                   text="Reload token(s)"
                   onPress={retry}
                 />
-                {nativeToken && (
+                {tokenDetails && (
                   <Button
                     surfaceColor="accent"
                     expanded={true}
@@ -592,13 +596,13 @@ export const Profile_DebugInfoScreen = () => {
                     onPress={wipeToken}
                   />
                 )}
-                {nativeToken && (
+                {tokenDetails && (
                   <Button
                     surfaceColor="accent"
                     expanded={true}
                     style={styles.button}
-                    text="Renew token"
-                    onPress={renewToken}
+                    text="Update token from remote"
+                    onPress={refreshTokenDetails}
                   />
                 )}
                 <ToggleSectionItem
@@ -635,8 +639,8 @@ export const Profile_DebugInfoScreen = () => {
                   expandContent={
                     <View>
                       <DebugSabotage
-                        sabotage={sabotage}
-                        setSabotage={setSabotage}
+                        sabotage={attestationSabotage}
+                        setSabotage={setAttestationSabotage}
                       />
                     </View>
                   }
@@ -792,10 +796,14 @@ function MapEntry({title, value}: {title: string; value: any}) {
   }
 }
 
-const useStyles = StyleSheet.createThemeHook((theme) => ({
+const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
   container: {
     backgroundColor: theme.color.background.neutral[1].background,
     flex: 1,
+  },
+  scrollContent: {
+    paddingLeft: left - theme.spacing.medium,
+    paddingRight: right - theme.spacing.medium,
   },
   icons: {
     flexDirection: 'row',

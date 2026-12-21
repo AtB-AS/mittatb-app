@@ -37,6 +37,7 @@ export type Root_PurchaseFareZonesSearchByMapScreenParams = {
 
 export type Root_LocationSearchByMapScreenParams = {
   resultKey: string;
+  title: string;
   initialLocation?: Location;
 };
 
@@ -58,6 +59,7 @@ type Root_RefundConfirmationScreenParams = {
 type TicketInformationScreenParams = {
   preassignedFareProductId: string | undefined;
   userProfilesWithCountAndOffer?: UserProfileWithCountAndOffer[];
+  userProfileId?: string;
 };
 
 export type Root_LoginOptionsScreenParams = {
@@ -183,7 +185,7 @@ export type RootStackParamList = StackParams<{
   Root_ChooseTicketRecipientScreen: Root_ChooseTicketRecipientScreenParams;
   Root_ConfirmationScreen: Root_ConfirmationScreenParams;
   Root_ParkingPhotoScreen: Root_ParkingPhotoScreenParams;
-  Root_SupportPhotoScreen: undefined;
+  Root_SupportPhotoScreen: {debug?: boolean};
   Root_TripSelectionScreen: Root_TripSearchScreenParams;
   Root_SmartParkAndRideAddScreen: undefined;
   Root_SmartParkAndRideEditScreen: Root_SmartParkAndRideEditScreenParams;
