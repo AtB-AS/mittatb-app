@@ -201,12 +201,22 @@ export const MobileTokenContextProvider = ({children}: Props) => {
 
   // Re-render when the app comes back to the foreground, so a token that
   // expired while the app was in the background is noticed, also offline
-  useAppStateStatus();
+  const appState = useAppStateStatus();
+  const now = getServerNowGlobal();
+  const isExpired = !!tokenDetails && now >= tokenDetails.validityEnd.getTime();
+
+  // The SDK renews an expired token when it starts, but not when the app comes
+  // back to the foreground, so renew it here. If that fails, e.g. offline, it
+  // is tried again the next time the app comes back.
+  useEffect(() => {
+    if (!enabled || lifecycleStatus !== 'done') return;
+    if (appState === 'active' && isExpired) refreshTokenDetails();
+  }, [enabled, lifecycleStatus, appState, isExpired]);
 
   const tokenStatus = getMobileTokenStatus({
     lifecycleStatus,
     tokenDetails,
-    now: getServerNowGlobal(),
+    now,
     hasError: hasError || isStartFailed,
     tokenListStatus: remoteTokensStatus,
     thisDeviceRemoteToken,
