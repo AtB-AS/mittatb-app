@@ -19,7 +19,8 @@ import {ThemedTicketTilted} from '@atb/theme/ThemedAssets';
 import {FareContractType} from '@atb-as/utils';
 import {ONE_MINUTE_MS, ONE_SECOND_MS} from '@atb/utils/durations';
 import {FullScreenHeader} from '@atb/components/screen-header';
-import {ContentHeading} from '@atb/components/heading';
+import {ContentHeading, ScreenHeading} from '@atb/components/heading';
+import {useScrollTitleOpacity} from '@atb/components/screen-view';
 
 type Props = {
   onPressFareContract: (fareContractId: string) => void;
@@ -42,6 +43,8 @@ export const PurchaseHistoryScreenComponent = ({
   );
 
   const sections = useSectionsByYear(serverNow);
+  const {onHeaderContentLayout, onScroll, textOpacity, isScrolled} =
+    useScrollTitleOpacity(true);
 
   const renderItem = useCallback(
     ({item, index}: {item: Reservation | FareContractType; index: number}) => (
@@ -66,11 +69,20 @@ export const PurchaseHistoryScreenComponent = ({
       <FullScreenHeader
         title={t(TicketingTexts.purchaseHistory.title)}
         leftButton={{type: 'back'}}
-        focusRef={focusRef}
+        textOpacity={textOpacity}
+        showBorder={isScrolled}
       />
       <SectionList
         contentContainerStyle={styles.sectionListContent}
         sections={sections}
+        ListHeaderComponent={
+          <View onLayout={onHeaderContentLayout} style={styles.headerContent}>
+            <ScreenHeading
+              ref={focusRef}
+              text={t(TicketingTexts.purchaseHistory.title)}
+            />
+          </View>
+        }
         keyExtractor={(item) => `${item.created.getTime()}-${item.orderId}`}
         renderItem={renderItem}
         renderSectionHeader={({section}) => (
@@ -81,6 +93,7 @@ export const PurchaseHistoryScreenComponent = ({
         windowSize={7}
         maxToRenderPerBatch={3}
         scrollEventThrottle={16}
+        onScroll={(event) => onScroll(event.nativeEvent.contentOffset.y)}
         testID="ticketHistoryScrollView"
         ListEmptyComponent={
           <EmptyState
@@ -152,5 +165,8 @@ const useStyles = StyleSheet.createThemeHook((theme, {left, right}) => ({
     gap: theme.spacing.medium,
     paddingLeft: left,
     paddingRight: right,
+  },
+  headerContent: {
+    marginHorizontal: -theme.spacing.medium,
   },
 }));
