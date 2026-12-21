@@ -1,5 +1,4 @@
 import {RefObject, useEffect, useRef, useState} from 'react';
-import {Dimensions} from 'react-native';
 import {MapView} from '@rnmapbox/maps';
 import {useGeolocationContext} from '@atb/modules/geolocation';
 import {
@@ -29,6 +28,7 @@ export const useGeofencingZoneWarning = (
   vehicleId?: string,
   mapViewRef?: RefObject<MapView | null>,
   onMapIdleRef?: RefObject<(() => void) | null>,
+  mapViewSizeRef?: RefObject<{width: number; height: number} | null>,
 ) => {
   const {isGeofencingZonesAsTilesEnabled} = useFeatureTogglesContext();
   const [geofencingZoneWarning, setGeofencingZoneWarning] =
@@ -57,6 +57,7 @@ export const useGeofencingZoneWarning = (
       // warning instead of clearing it.
       const canQueryZones = await areZonesRenderedAtPoint(
         mapViewRef.current,
+        mapViewSizeRef?.current ?? null,
         coordinates,
         isGeofencingZonesAsTilesEnabled,
       );
@@ -146,9 +147,11 @@ export const useGeofencingZoneWarning = (
 
 const areZonesRenderedAtPoint = async (
   mapView: MapView,
+  mapViewSize: {width: number; height: number} | null,
   coordinates: Coordinates,
   isGeofencingZonesAsTilesEnabled: boolean,
 ) => {
+  if (!mapViewSize) return false;
   try {
     if (isGeofencingZonesAsTilesEnabled) {
       const zoom = await mapView.getZoom();
@@ -158,9 +161,9 @@ const areZonesRenderedAtPoint = async (
       coordinates.longitude,
       coordinates.latitude,
     ]);
-    // The map fills the window, so use the window size as the map view size.
-    const {width, height} = Dimensions.get('window');
-    return x >= 0 && x <= width && y >= 0 && y <= height;
+    return (
+      x >= 0 && x <= mapViewSize.width && y >= 0 && y <= mapViewSize.height
+    );
   } catch {
     return false;
   }

@@ -52,6 +52,7 @@ type Props = {
   onForceClose: () => void;
   mapViewRef: RefObject<MapView | null>;
   onMapIdleRef?: RefObject<(() => void) | null>;
+  mapViewSizeRef?: RefObject<{width: number; height: number} | null>;
   locationArrowOnPress: () => void;
   navigateToScanQrCode: () => void;
   navigateToPricingDetails: NavigateToPricingDetails;
@@ -63,6 +64,7 @@ export const ActiveShmoSheet = ({
   onForceClose,
   mapViewRef,
   onMapIdleRef,
+  mapViewSizeRef,
   locationArrowOnPress,
   navigateToScanQrCode,
   navigateToPricingDetails,
@@ -91,6 +93,7 @@ export const ActiveShmoSheet = ({
     activeBooking?.asset.id ?? '',
     mapViewRef,
     onMapIdleRef,
+    mapViewSizeRef,
   );
 
   const {isShmoPauseButtonEnabled} = useFeatureTogglesContext();

@@ -122,6 +122,7 @@ export const Map = (props: MapProps) => {
   // Registered by the active trip sheet to re-check geofencing zone warnings
   // when the map is idle. Kept in a ref to avoid re-rendering on every idle.
   const onMapIdleRef = useRef<(() => void) | null>(null);
+  const mapViewSizeRef = useRef<{width: number; height: number} | null>(null);
   const {bottomSheetMapRef} = useBottomSheetContext();
   const onPressStartRef = useRef<boolean>(false);
 
@@ -451,6 +452,10 @@ export const Map = (props: MapProps) => {
           pitchEnabled={isMapPitchEnabled}
           onPress={onFeatureClick}
           testID="mapView"
+          onLayout={(event) => {
+            const {width, height} = event.nativeEvent.layout;
+            mapViewSizeRef.current = {width, height};
+          }}
           onTouchStart={() => {
             onPressStartRef.current = true;
           }}
@@ -580,6 +585,7 @@ export const Map = (props: MapProps) => {
         mapViewRef={mapViewRef}
         mapCameraRef={mapCameraRef}
         onMapIdleRef={onMapIdleRef}
+        mapViewSizeRef={mapViewSizeRef}
         mapProps={props}
         tabBarHeight={tabBarHeight}
         navigateToShmoSupport={navigateToShmoSupport}
