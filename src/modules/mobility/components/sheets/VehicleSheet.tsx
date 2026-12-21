@@ -9,6 +9,7 @@ import {
   formatReopensAt,
   getVehicleTypeName,
   isBicycleFormFactor,
+  isVehicleNotAvailableError,
 } from '../../utils';
 import {useMapVehicle} from '../../use-map-vehicle';
 import {Linking, View} from 'react-native';
@@ -98,6 +99,7 @@ export const VehicleSheet = ({
     vehicle,
     isLoading,
     isError,
+    error,
     operatorId,
     operatorName,
     rentalAppUri,
@@ -166,7 +168,7 @@ export const VehicleSheet = ({
   const {
     mutateAsync: getVehicleAppSwitch,
     isPending: isAppSwitchPending,
-    isError: isAppSwitchError,
+    error: appSwitchError,
   } = useVehicleAppSwitchMutation();
 
   const actionButton = vehicle?.actionButton ?? undefined;
@@ -275,7 +277,11 @@ export const VehicleSheet = ({
         <View style={styles.messageInfo}>
           <MessageInfoBox
             type="error"
-            message={t(MobilityTexts.loadingFailed)}
+            message={t(
+              isVehicleNotAvailableError(error)
+                ? ShmoWarnings.vehicleUnavailable
+                : MobilityTexts.loadingFailed,
+            )}
           />
         </View>
       )}
@@ -395,7 +401,7 @@ export const VehicleSheet = ({
                     }
                     onPress={onAppSwitchPress}
                     isLoading={isAppSwitchPending}
-                    hasError={isAppSwitchError}
+                    error={appSwitchError}
                   />
                 )}
                 {showParkingViolation && (

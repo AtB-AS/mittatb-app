@@ -2,7 +2,7 @@ import {useQuery} from '@tanstack/react-query';
 import {ONE_MINUTE_MS} from '@atb/utils/durations';
 import {getVehicle} from '@atb/api/mobility';
 import {useActiveShmoBookingQuery} from './use-active-shmo-booking-query';
-import {isActiveTripBooking} from '../utils';
+import {isActiveTripBooking, isVehicleNotAvailableError} from '../utils';
 
 export const getVehicleQueryKey = (
   vehicleId?: string,
@@ -30,7 +30,11 @@ export const useVehicleQuery = (
     gcTime: ONE_MINUTE_MS,
     refetchOnMount: 'always',
     refetchInterval: ONE_MINUTE_MS,
-    retry: 5,
+    // A vehicle that is gone (usually rented) stays gone, so retrying only keeps
+    // showing a vehicle that can't be used. It shows up on the map again once it is
+    // back in the feed.
+    retry: (failureCount, error) =>
+      !isVehicleNotAvailableError(error) && failureCount < 5,
     enabled: !hasActiveBooking,
   });
 };

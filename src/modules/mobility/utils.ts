@@ -68,6 +68,7 @@ import {
 import {FormattedRatePerUnit} from './types';
 import {ThemedElectricCityBike, ThemedScooter} from '@atb/theme/ThemedAssets';
 import {getCurrencySymbol} from '@atb/translations/currency';
+import {isErrorResponse} from '@atb/api/utils';
 
 export const isStationCluster = (
   feature: Feature<Point> | undefined,
@@ -438,6 +439,11 @@ export const getNewFilterState = (
     showAll: false,
   };
 };
+
+export const isVehicleNotAvailableError = (error: unknown) =>
+  isErrorResponse(error) &&
+  error.http.code === 404 &&
+  error.kind === 'NOT_FOUND';
 
 export const formatFriendlyShmoErrorMessage = (
   errorResponse: ErrorResponse,
