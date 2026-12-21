@@ -10,7 +10,7 @@ import {
   SelectionInlineSectionItem,
 } from '@atb/components/sections';
 import {Add, Edit} from '@atb/assets/svg/mono-icons/actions';
-import {ContentHeading} from '@atb/components/heading';
+import {ContentHeading, ScreenHeading} from '@atb/components/heading';
 import {ThemeIcon} from '@atb/components/theme-icon';
 import {ThemeText} from '@atb/components/text';
 import {CarFill} from '@atb/assets/svg/mono-icons/transportation';
@@ -87,11 +87,18 @@ export const Profile_SmartParkAndRideScreen = ({route, navigation}: Props) => {
         title: t(SmartParkAndRideTexts.header.title),
         leftButton: {type: 'back'},
       }}
+      headerContent={(focusRef) => (
+        <ScreenHeading
+          ref={focusRef}
+          text={t(SmartParkAndRideTexts.header.title)}
+        />
+      )}
       refreshControlProps={refreshControlProps}
     >
       <View style={styles.container}>
         {vehicleRegistrationsIsLoading && <Loading />}
         <ContentHeading
+          style={{marginTop: 0}}
           text={t(
             SmartParkAndRideTexts.content.heading(
               vehicleRegistrations?.length ?? 0,
@@ -259,7 +266,6 @@ const getAccessibilityLabel = (
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
     rowGap: theme.spacing.small,
-    marginTop: theme.spacing.large,
     margin: theme.spacing.medium,
   },
   text: {
