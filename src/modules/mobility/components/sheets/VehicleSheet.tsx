@@ -169,11 +169,15 @@ export const VehicleSheet = ({
     mutateAsync: getVehicleAppSwitch,
     isPending: isAppSwitchPending,
     error: appSwitchError,
-  } = useVehicleAppSwitchMutation(
-    vehicleId,
-    mapState.vehicleTypeId,
-    mapState.stationId,
-  );
+    variables: appSwitchVariables,
+  } = useVehicleAppSwitchMutation();
+  // The sheet stays open when another vehicle is selected on the map. Only show an
+  // app-switch error for the selected vehicle, but keep the pending state across
+  // vehicles so a second app switch can't start while the first is running.
+  const isAppSwitchForSelectedVehicle =
+    appSwitchVariables?.vehicleId === vehicleId &&
+    appSwitchVariables?.vehicleTypeId === mapState.vehicleTypeId &&
+    appSwitchVariables?.stationId === mapState.stationId;
 
   const actionButton = vehicle?.actionButton ?? undefined;
   const actionButtonUrl =
@@ -405,7 +409,9 @@ export const VehicleSheet = ({
                     }
                     onPress={onAppSwitchPress}
                     isLoading={isAppSwitchPending}
-                    error={appSwitchError}
+                    error={
+                      isAppSwitchForSelectedVehicle ? appSwitchError : null
+                    }
                   />
                 )}
                 {showParkingViolation && (

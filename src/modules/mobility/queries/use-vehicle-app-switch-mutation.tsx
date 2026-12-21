@@ -10,21 +10,11 @@ export type VehicleAppSwitchVariables = {
   bonusProductId?: string;
 };
 
-export const useVehicleAppSwitchMutation = (
-  vehicleId?: string,
-  vehicleTypeId?: string,
-  stationId?: string,
-) => {
+export const useVehicleAppSwitchMutation = () => {
   const queryClient = useQueryClient();
   const {userId} = useAuthContext();
   return useMutation({
-    mutationKey: [
-      'GET_VEHICLE_APP_SWITCH',
-      userId,
-      vehicleId,
-      vehicleTypeId,
-      stationId,
-    ],
+    mutationKey: ['GET_VEHICLE_APP_SWITCH', userId],
     mutationFn: ({
       vehicleId,
       vehicleTypeId,
