@@ -169,7 +169,11 @@ export const VehicleSheet = ({
     mutateAsync: getVehicleAppSwitch,
     isPending: isAppSwitchPending,
     error: appSwitchError,
-  } = useVehicleAppSwitchMutation();
+  } = useVehicleAppSwitchMutation(
+    vehicleId,
+    mapState.vehicleTypeId,
+    mapState.stationId,
+  );
 
   const actionButton = vehicle?.actionButton ?? undefined;
   const actionButtonUrl =

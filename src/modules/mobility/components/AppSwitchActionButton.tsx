@@ -19,6 +19,14 @@ type AppSwitchActionButtonProps = {
   error: unknown;
 };
 
+// Error kinds the mobility service returns when claiming the value code
+// (benefit or bonus voucher) failed.
+const valueCodeErrorKinds = [
+  'BENEFIT_ERROR',
+  'BONUS_ERROR',
+  'BONUS_UNAVAILABLE',
+];
+
 const getAppSwitchErrorMessage = (
   error: unknown,
   t: TFunc<typeof Language>,
@@ -26,7 +34,7 @@ const getAppSwitchErrorMessage = (
   if (isVehicleNotAvailableError(error)) {
     return t(ShmoWarnings.vehicleUnavailable);
   }
-  if (isErrorResponse(error) && error.http.code === 500) {
+  if (isErrorResponse(error) && valueCodeErrorKinds.includes(error.kind)) {
     return t(MobilityTexts.errorLoadingValueCode.message);
   }
   return t(ShmoWarnings.somethingWentWrong);

@@ -29,10 +29,11 @@ export const useVehicleQuery = (
       getVehicle(vehicleId, vehicleTypeId, stationId, {signal}),
     gcTime: ONE_MINUTE_MS,
     refetchOnMount: 'always',
-    refetchInterval: ONE_MINUTE_MS,
-    // A vehicle that is gone (usually rented) stays gone, so retrying only keeps
-    // showing a vehicle that can't be used. It shows up on the map again once it is
-    // back in the feed.
+    // A vehicle that is gone (usually rented) stays gone, so neither polling nor
+    // retrying helps. It shows up on the map again once it is back in the feed,
+    // and reopening the sheet fetches it again.
+    refetchInterval: (query) =>
+      isVehicleNotAvailableError(query.state.error) ? false : ONE_MINUTE_MS,
     retry: (failureCount, error) =>
       !isVehicleNotAvailableError(error) && failureCount < 5,
     enabled: !hasActiveBooking,
