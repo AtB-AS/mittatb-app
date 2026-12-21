@@ -46,6 +46,7 @@ import {debugProgressBetweenStopsText} from '../travel-details-screens/utils';
 import {EstimatedCallWithQuayFragment} from '@atb/api/types/generated/fragments/estimated-calls';
 import {usePreferencesContext} from '@atb/modules/preferences';
 import {TRANSPORT_SUB_MODES_BOAT} from '@atb/components/icon-box';
+import {VehicleStatusEnumeration} from '@atb/api/types/generated/vehicles-types_v1';
 
 export type MapVehicleWithPosition = {
   vehicleWithPosition: VehicleWithPosition;
@@ -335,7 +336,10 @@ const LiveVehicle = ({
       onPress={() => onPress(liveVehicle)}
       mode={mode}
       subMode={subMode}
-      isError={isLiveConnected}
+      isError={
+        isLiveConnected ||
+        liveVehicle.vehicleStatus === VehicleStatusEnumeration.Cancelled
+      }
     />
   );
 };
