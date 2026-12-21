@@ -18,7 +18,12 @@ import {Coordinates} from '@atb/utils/coordinates';
 import {GeofencingZoneCode} from '@atb-as/theme';
 import {useFeatureTogglesContext} from '@atb/modules/feature-toggles';
 import {useAppStateStatus} from '@atb/utils/use-app-state-status';
-import {geofencingZonesAsTilesMinZoomLevel} from '../components/mobility/GeofencingZonesAsTiles';
+import {
+  geofencingZonesAsTilesFillLayerId,
+  geofencingZonesAsTilesMinZoomLevel,
+  virtualStationAreaFillLayerId,
+} from '../components/mobility/GeofencingZonesAsTiles';
+import {geofencingZoneFillLayerId} from '../components/mobility/GeofencingZones';
 
 export const useGeofencingZoneWarning = (
   vehicleId?: string,
@@ -60,6 +65,10 @@ export const useGeofencingZoneWarning = (
       const featuresAtLocation = await getFeaturesAtPoint(
         [coordinates.longitude, coordinates.latitude],
         mapViewRef,
+        undefined,
+        isGeofencingZonesAsTilesEnabled
+          ? [geofencingZonesAsTilesFillLayerId, virtualStationAreaFillLayerId]
+          : [geofencingZoneFillLayerId],
       );
 
       const geofencingZoneFeatures = featuresAtLocation?.filter((feature) =>
