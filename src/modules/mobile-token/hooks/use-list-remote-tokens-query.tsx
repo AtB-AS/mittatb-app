@@ -1,4 +1,4 @@
-import {useQuery} from '@tanstack/react-query';
+import {onlineManager, useQuery} from '@tanstack/react-query';
 import {TokenAction} from '@entur-private/react-native-abt';
 import {tokenService} from '../tokenService';
 import {takeAttestationRequirement} from '../attestation-requirement';
@@ -12,6 +12,7 @@ import {
 import {Token} from '../types';
 
 import {useAuthContext} from '@atb/modules/auth';
+import {defaultRetry} from '@atb/queries/default-retry';
 import {logToBugsnag} from '@atb/utils/bugsnag-utils';
 
 export const LIST_REMOTE_TOKENS_QUERY_KEY = 'listRemoteTokens';
@@ -57,6 +58,10 @@ export const useListRemoteTokensQuery = (
       });
     },
     enabled: enabled && !!tokenId,
+    // Offline, retrying only keeps the list loading. It is fetched again when
+    // the phone is back online.
+    retry: (failureCount, error) =>
+      onlineManager.isOnline() && defaultRetry(failureCount, error),
     select: (tokens) =>
       tokens.map(
         (t): Token => ({

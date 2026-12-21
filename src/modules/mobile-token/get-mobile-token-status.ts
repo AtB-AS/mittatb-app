@@ -67,8 +67,14 @@ export const getMobileTokenStatus = ({
   });
   // Never show a barcode without the inspection right, not even the fallback.
   // Otherwise a phone without it, e.g. started offline, could be used alongside
-  // the one that has it.
-  if (!hasInspectionRight) return 'success-not-inspectable';
+  // the one that has it. A list that is still loading can give the right
+  // that the token details lack; if it never answers, the loading timeout
+  // shows the phone as not inspectable.
+  if (!hasInspectionRight) {
+    const canListGiveRight =
+      tokenListStatus === 'pending' && allTokenInspectable === undefined;
+    return canListGiveRight ? 'loading' : 'success-not-inspectable';
+  }
 
   // The SDK renews an expired token, so it is only still expired when renewing
   // failed. Its barcode would not pass inspection.

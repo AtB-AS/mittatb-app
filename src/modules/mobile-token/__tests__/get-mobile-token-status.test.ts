@@ -112,16 +112,24 @@ describe('getMobileTokenStatus', () => {
     }
   });
 
-  it('never falls back without the local inspection right until the list has answered, e.g. offline', () => {
-    for (const tokenListStatus of ['pending', 'error'] as const) {
-      expect(
-        status({
-          tokenDetails: {hasInspectionRight: false, validityEnd},
-          tokenListStatus,
-          thisDeviceRemoteToken: undefined,
-        }),
-      ).toBe('success-not-inspectable');
-    }
+  it('waits for the list without the local inspection right, as the list can give it', () => {
+    expect(
+      status({
+        tokenDetails: {hasInspectionRight: false, validityEnd},
+        tokenListStatus: 'pending',
+        thisDeviceRemoteToken: undefined,
+      }),
+    ).toBe('loading');
+  });
+
+  it('never falls back without the local inspection right when the list failed, e.g. offline', () => {
+    expect(
+      status({
+        tokenDetails: {hasInspectionRight: false, validityEnd},
+        tokenListStatus: 'error',
+        thisDeviceRemoteToken: undefined,
+      }),
+    ).toBe('success-not-inspectable');
   });
 
   it('uses the inspection right the list gives, without the local inspection right', () => {
