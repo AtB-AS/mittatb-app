@@ -4,8 +4,6 @@ import {RootStackParamList} from '@atb/stacks-hierarchy';
 import type {NavigationState, PartialState} from '@react-navigation/routers';
 import {
   // eslint-disable-next-line rulesdir/navigation-only-in-screens
-  getStateFromPath,
-  // eslint-disable-next-line rulesdir/navigation-only-in-screens
   LinkingOptions,
   Route,
   PartialRoute,
@@ -95,25 +93,7 @@ export function useDeepLinks() {
       return url;
     },
     subscribe,
-    config: {
-      screens: {
-        Root_TabNavigatorStack: {
-          screens: {
-            TabNav_ProfileStack: 'profile',
-            TabNav_TicketingStack: {
-              screens: {
-                Ticketing_RootScreen: {
-                  screens: {
-                    TicketTabNav_AvailableFareContractsTabScreen: 'ticketing',
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-    getStateFromPath(pathAndQuery, config) {
+    getStateFromPath(pathAndQuery) {
       const {path, params} = parseDeepLink(pathAndQuery);
 
       const stopId = path.match(/^departures\/(NSR:[^/]+)$/)?.[1];
@@ -131,6 +111,10 @@ export function useDeepLinks() {
         return routeForDepartureDetails(serviceJourneyId, params);
 
       switch (path) {
+        case 'profile':
+          return routeForProfile();
+        case 'ticketing':
+          return routeForTicketing();
         case 'map':
           return routeForMap(params, enableFormFactorsInMapFilter);
         case 'points':
@@ -169,11 +153,57 @@ export function useDeepLinks() {
           });
         }
         default:
-          return getStateFromPath(pathAndQuery, config);
+          return undefined;
       }
     },
   };
   return linkingOptions;
+}
+
+/**
+ * `atb://profile`
+ */
+function routeForProfile(): ResultState | undefined {
+  return {
+    routes: [
+      {
+        name: 'Root_TabNavigatorStack',
+        state: {routes: [{name: 'TabNav_ProfileStack'}]},
+      },
+    ],
+  } as ResultState;
+}
+
+/**
+ * `atb://ticketing`
+ */
+function routeForTicketing(): ResultState | undefined {
+  return {
+    routes: [
+      {
+        name: 'Root_TabNavigatorStack',
+        state: {
+          routes: [
+            {
+              name: 'TabNav_TicketingStack',
+              state: {
+                routes: [
+                  {
+                    name: 'Ticketing_RootScreen',
+                    state: {
+                      routes: [
+                        {name: 'TicketTabNav_AvailableFareContractsTabScreen'},
+                      ],
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    ],
+  } as ResultState;
 }
 
 /**
