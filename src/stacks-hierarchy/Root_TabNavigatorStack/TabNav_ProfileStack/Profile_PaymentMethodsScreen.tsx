@@ -33,6 +33,7 @@ import {ContentHeading, ScreenHeading} from '@atb/components/heading';
 import {
   ExpiryMessage,
   PaymentBrand,
+  useIsGooglePayReadyQuery,
   usePaymentAgreementAnalyticsProperties,
   usePaymentAgreementsNotification,
 } from '@atb/modules/payment';
@@ -73,8 +74,9 @@ export const Profile_PaymentMethodsScreen = ({navigation}: Props) => {
     isGooglePayEnabled,
     isVippsPaymentAgreementEnabled,
   } = useFeatureTogglesContext();
+  const isGooglePayReady = useIsGooglePayReadyQuery();
   const isApplePayAvailable = Platform.OS === 'ios' && isApplePayEnabled;
-  const isGooglePayAvailable = Platform.OS === 'android' && isGooglePayEnabled;
+  const isGooglePayAvailable = isGooglePayEnabled && isGooglePayReady;
   const {authenticationType} = useAuthContext();
   const isLoggedIn = authenticationType === 'phone';
   const {enable_vipps_login} = useRemoteConfigContext();
