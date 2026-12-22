@@ -239,7 +239,10 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
       canCreatePaymentAgreement && isCreatePaymentAgreementChecked,
     recipient,
     shouldSavePaymentMethod,
-    paymentData,
+    paymentData:
+      !isFree && isWalletPaymentType(paymentMethod?.paymentType)
+        ? paymentData
+        : undefined,
   });
 
   const isReservingRef = useRef(false);
