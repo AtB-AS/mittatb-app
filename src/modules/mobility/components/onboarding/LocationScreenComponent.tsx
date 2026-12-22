@@ -23,7 +23,7 @@ export const LocationScreenComponent = ({
       description={t(MobilityTexts.shmoRequirements.location.description)}
       footerButton={{
         surfaceColor: 'accent',
-        onPress: () => requestLocationPermission(false),
+        onPress: () => requestLocationPermission(true),
         text: t(MobilityTexts.shmoRequirements.location.button),
         expanded: true,
       }}
