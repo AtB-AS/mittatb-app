@@ -97,8 +97,14 @@ export const Root_AddEditFavoritePlaceScreen = ({navigation, route}: Props) => {
     }
 
     Keyboard.dismiss();
-    navigation.popToTop();
+    const onCompleteRouteName = route.params?.onCompleteRouteName;
+    if (onCompleteRouteName) {
+      navigation.popTo(onCompleteRouteName);
+    } else {
+      navigation.popToTop();
+    }
   };
+
   const deleteItem = async () => {
     Alert.alert(
       t(AddEditFavoriteTexts.delete.label),

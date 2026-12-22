@@ -9,7 +9,7 @@ import {RootStackScreenProps} from './navigation-types';
 
 type Props = RootStackScreenProps<'Root_SearchFavoritePlaceScreen'>;
 
-export const Root_SearchFavoritePlaceScreen = ({navigation}: Props) => {
+export const Root_SearchFavoritePlaceScreen = ({navigation, route}: Props) => {
   const {t} = useTranslation();
   const styles = useThemeStyles();
 
@@ -18,6 +18,7 @@ export const Root_SearchFavoritePlaceScreen = ({navigation}: Props) => {
     navigation.navigate('Root_AddEditFavoritePlaceScreen', {
       searchLocation: location,
       transitionOverride: 'slide-from-right',
+      onCompleteRouteName: route.params.onCompleteRouteName,
     });
   };
 

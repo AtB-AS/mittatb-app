@@ -11,7 +11,6 @@ export const Root_FavoriteListScreen = ({navigation}: Props) => {
   return (
     <FavoriteListScreenComponent
       focusRef={focusRef}
-      headerButton="close"
       onPressFavorite={(item) =>
         navigation.navigate('Root_AddEditFavoritePlaceScreen', {
           editItem: item,

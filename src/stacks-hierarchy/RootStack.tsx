@@ -18,6 +18,8 @@ import {Root_SelectTravelTokenScreen} from './Root_SelectTravelTokenScreen';
 import {Root_ConsiderTravelTokenChangeScreen} from '@atb/stacks-hierarchy/Root_ConsiderTravelTokenChangeScreen';
 import {Root_AddEditFavoritePlaceScreen} from './Root_AddEditFavoritePlaceScreen';
 import {Root_SearchFavoritePlaceScreen} from './Root_SearchFavoritePlaceScreen';
+import {Root_FavoriteListScreen} from './Root_FavoriteListScreen';
+import {Root_SortFavoritesScreen} from './Root_SortFavoritesScreen';
 import {Root_LocationSearchByMapScreen} from '@atb/stacks-hierarchy/Root_LocationSearchByMapScreen';
 import {Root_ScanQrCodeScreen} from '@atb/stacks-hierarchy/Root_ScanQrCodeScreen';
 import {Root_LocationSearchByTextScreen} from '@atb/stacks-hierarchy/Root_LocationSearchByTextScreen';
@@ -244,6 +246,16 @@ export const RootStack = () => {
               <Stack.Screen
                 name="Root_SearchFavoritePlaceScreen"
                 component={Root_SearchFavoritePlaceScreen}
+              />
+              <Stack.Screen
+                name="Root_FavoriteListScreen"
+                component={Root_FavoriteListScreen}
+                options={screenOptions(TransitionPresets.SlideFromRightIOS)}
+              />
+              <Stack.Screen
+                name="Root_SortFavoritesScreen"
+                component={Root_SortFavoritesScreen}
+                options={screenOptions(TransitionPresets.SlideFromRightIOS)}
               />
               <Stack.Screen
                 name="Root_LoginAvailableFareContractWarningScreen"

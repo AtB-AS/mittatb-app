@@ -182,15 +182,9 @@ export const Dashboard_RootScreen: React.FC<RootProps> = ({navigation}) => {
     navigation.navigate('Root_TabNavigatorStack', bonusScreenParams);
   }, [navigation, bonusScreenParams]);
 
-  const favoriteListScreenParams = useNestedProfileScreenParams(
-    'Profile_FavoriteListScreen',
-    undefined,
-    ['Profile_FavoriteScreen'],
-  );
-
   const navigateToFavoriteListScreen = useCallback(() => {
-    navigation.navigate('Root_TabNavigatorStack', favoriteListScreenParams);
-  }, [navigation, favoriteListScreenParams]);
+    navigation.navigate('Root_FavoriteListScreen');
+  }, [navigation]);
 
   const navigateToFavoriteDeparturesScreen = useCallback(() => {
     navigation.navigate('Dashboard_FavoriteDeparturesScreen');

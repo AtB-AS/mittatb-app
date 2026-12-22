@@ -14,7 +14,6 @@ import {NearbyStopPlacesScreenComponent} from '@atb/screen-components/nearby-sto
 import {GlobalMessageContextEnum} from '@atb/modules/global-messages';
 import SharedTexts from '@atb/translations/shared';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
-import {useNestedProfileScreenParams} from '@atb/utils/use-nested-profile-screen-params';
 
 const RESULT_KEY = 'Departures_NearbyStopPlacesScreen--location';
 
@@ -28,11 +27,6 @@ export const Departures_NearbyStopPlacesScreen = ({
   const {t} = useTranslation();
   const focusRef = useFocusOnLoad(navigation);
   const {pendingResult, clearPendingResult} = usePendingLocationSearchStore();
-  const favoriteListScreenParams = useNestedProfileScreenParams(
-    'Profile_FavoriteListScreen',
-    undefined,
-    ['Profile_FavoriteScreen'],
-  );
 
   useEffect(() => {
     if (pendingResult?.key === RESULT_KEY) {
@@ -73,7 +67,7 @@ export const Departures_NearbyStopPlacesScreen = ({
       )}
       onUpdateLocation={(location) => navigation.setParams({location})}
       onEditFavoritePlaces={() =>
-        navigation.navigate('Root_TabNavigatorStack', favoriteListScreenParams)
+        navigation.navigate('Root_FavoriteListScreen')
       }
     />
   );

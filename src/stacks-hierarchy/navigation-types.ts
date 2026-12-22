@@ -26,9 +26,16 @@ import {Root_OnboardingCarouselStackParams} from './Root_OnboardingCarouselStack
 import {UserProfileWithCountAndOffer} from './Root_PurchaseOverviewScreen/use-offer-state';
 import {FareContractState} from '@atb-as/utils';
 import {FormFactor} from '@atb/api/types/generated/mobility-types_v2';
+type FavoritePlaceOnCompleteRouteNames = 'Root_FavoriteListScreen';
+
 export type Root_AddEditFavoritePlaceScreenParams = {
   editItem?: StoredLocationFavorite;
   searchLocation?: SelectableLocationType;
+  onCompleteRouteName?: FavoritePlaceOnCompleteRouteNames;
+};
+
+export type Root_SearchFavoritePlaceScreenParams = {
+  onCompleteRouteName?: FavoritePlaceOnCompleteRouteNames;
 };
 
 export type Root_PurchaseFareZonesSearchByMapScreenParams = {
@@ -154,7 +161,9 @@ export type RootStackParamList = StackParams<{
   Root_LocationSearchByMapScreen: Root_LocationSearchByMapScreenParams;
   Root_ScanQrCodeScreen: undefined;
   Root_AddEditFavoritePlaceScreen: Root_AddEditFavoritePlaceScreenParams;
-  Root_SearchFavoritePlaceScreen: undefined;
+  Root_SearchFavoritePlaceScreen: Root_SearchFavoritePlaceScreenParams;
+  Root_FavoriteListScreen: undefined;
+  Root_SortFavoritesScreen: undefined;
   Root_PurchaseOverviewScreen: Root_PurchaseOverviewScreenParams;
   Root_PurchaseConfirmationScreen: Root_PurchaseConfirmationScreenParams;
   Root_PurchaseFareZonesSearchByMapScreen: Root_PurchaseFareZonesSearchByMapScreenParams;
