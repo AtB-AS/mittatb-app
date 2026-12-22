@@ -5,14 +5,16 @@
  * MIT
  */
 import {ThemeText} from '@atb/components/text';
-import {StyleSheet} from '@atb/theme';
+import {StyleSheet, useSafeAreaPadding} from '@atb/theme';
+import {BottomSheetSectionList} from '@gorhom/bottom-sheet';
 import emoji from 'emoji-datasource';
-import {groupBy, mapValues, orderBy} from 'lodash';
-import React, {useEffect, useState} from 'react';
+import {chunk, groupBy, mapValues, orderBy} from 'lodash';
+import React, {memo, useCallback, useEffect, useState} from 'react';
 import {
   Dimensions,
   Platform,
   ScaledSize,
+  Text,
   TextStyle,
   View,
   ViewStyle,
@@ -99,8 +101,15 @@ const CATEGORIES: LocalizedCategories = [
   // as reactions.
 ];
 
-const DEFAULT_NUM_EMOJI = 8;
+const EMOJIS_PER_ROW = 8;
 const PADDING = 5;
+
+type EmojiSection = {category: string; data: string[][]};
+
+const EMOJI_SECTIONS: EmojiSection[] = CATEGORIES.map((category) => ({
+  category,
+  data: chunk(emojisByCategory[category], EMOJIS_PER_ROW),
+}));
 
 const useStyles = StyleSheet.createThemeHook((theme) => ({
   headerText: {
@@ -110,13 +119,14 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     textAlignVertical: 'center',
   },
 
-  categoryOuter: {
-    margin: theme.spacing.medium,
+  sectionHeader: {
+    paddingTop: theme.spacing.xLarge,
   },
-  categoryInner: {
-    flexWrap: 'wrap',
+  emojiRow: {
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+  },
+  emoji: {
+    color: theme.color.foreground.dynamic.primary,
   },
   clearButton: {
     padding: theme.spacing.medium,
@@ -125,80 +135,73 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
   },
 }));
 
-type EmojiCategory = {
-  value: string | null;
-  category: string;
-  onEmojiSelected: (e: string | null) => void;
-  numEmojis?: number;
-  headerStyle?: TextStyle;
-  localizedCategories?: LocalizedCategories;
-  containerMargin?: number;
+type EmojiRowProps = {
+  emojis: string[];
+  cellWidth: number;
+  onEmojiSelected: (e: string) => void;
 };
-const EmojiCategory: React.FC<EmojiCategory> = ({
-  category,
-  numEmojis = DEFAULT_NUM_EMOJI,
-  localizedCategories,
-  headerStyle,
-  onEmojiSelected,
-  containerMargin = 12,
-}) => {
-  const emojis = emojisByCategory[category];
-  const screenWidth = useScreenWidth();
-  const size =
-    (screenWidth - containerMargin - numEmojis * PADDING * 2) / numEmojis;
+const EmojiRow = memo(({emojis, cellWidth, onEmojiSelected}: EmojiRowProps) => {
+  const styles = useStyles();
+  const fontSize = cellWidth - PADDING * 2;
 
   const style = {
-    fontSize: size,
+    width: cellWidth,
+    fontSize,
     textAlign: 'center' as const,
-    lineHeight: size + PADDING,
-    padding: PADDING,
+    lineHeight: fontSize + PADDING,
+    paddingVertical: PADDING,
   };
-  const categoryText = localizedCategories
-    ? localizedCategories[CATEGORIES.indexOf(category)]
-    : category;
-
-  const styles = useStyles();
 
   return (
-    <View style={styles.categoryOuter}>
-      <ThemeText style={[styles.headerText, headerStyle]}>
-        {categoryText}
-      </ThemeText>
-      <View style={styles.categoryInner}>
-        {emojis?.map((e: string) => (
-          <ThemeText style={style} key={e} onPress={() => onEmojiSelected(e)}>
-            {e}
-          </ThemeText>
-        ))}
-      </View>
+    <View style={styles.emojiRow}>
+      {emojis.map((e) => (
+        <Text
+          style={[styles.emoji, style]}
+          key={e}
+          maxFontSizeMultiplier={1}
+          onPress={() => onEmojiSelected(e)}
+        >
+          {e}
+        </Text>
+      ))}
     </View>
   );
-};
+});
 
-type Props = Omit<EmojiCategory, 'category'> & {
+type Props = {
+  value: string | null;
+  onEmojiSelected: (e: string | null) => void;
+  headerStyle?: TextStyle;
+  localizedCategories?: LocalizedCategories;
   closeOnSelect?: boolean;
   clearButtonStyle?: ViewStyle;
   clearButtonText?: string;
-  value: string | null;
   bottomSheetModalRef: React.RefObject<BottomSheetModalMethods | null>;
   onCloseFocusRef: React.RefObject<View | null>;
 };
 export const EmojiSheet = ({
-  value,
   onEmojiSelected,
+  headerStyle,
+  localizedCategories,
   closeOnSelect,
   bottomSheetModalRef,
   onCloseFocusRef,
-  ...props
 }: Props) => {
   const {t} = useTranslation();
+  const styles = useStyles();
+  const screenWidth = useScreenWidth();
+  const {left, right, bottom} = useSafeAreaPadding();
+  const cellWidth = (screenWidth - left - right) / EMOJIS_PER_ROW;
 
-  const onClick = (emoji: string | null) => {
-    onEmojiSelected(emoji);
-    if (closeOnSelect) {
-      bottomSheetModalRef.current?.dismiss();
-    }
-  };
+  const onClick = useCallback(
+    (emoji: string) => {
+      onEmojiSelected(emoji);
+      if (closeOnSelect) {
+        bottomSheetModalRef.current?.dismiss();
+      }
+    },
+    [onEmojiSelected, closeOnSelect, bottomSheetModalRef],
+  );
 
   return (
     <BottomSheetModal
@@ -206,16 +209,41 @@ export const EmojiSheet = ({
       heading={t(AddEditFavoriteTexts.emojiSheet.title)}
       bottomSheetHeaderType={BottomSheetHeaderType.Close}
       closeCallback={() => giveFocus(onCloseFocusRef)}
+      disableScrollView={true}
+      enableDynamicSizing={false}
+      snapPoints={['90%']}
     >
-      {CATEGORIES.map((category) => (
-        <EmojiCategory
-          onEmojiSelected={onClick}
-          key={category}
-          category={category}
-          value={value}
-          {...props}
-        />
-      ))}
+      <BottomSheetSectionList
+        sections={EMOJI_SECTIONS}
+        keyExtractor={(emojis: string[]) => emojis[0]}
+        renderSectionHeader={({section}: {section: EmojiSection}) => (
+          <View style={styles.sectionHeader}>
+            <ThemeText style={[styles.headerText, headerStyle]}>
+              {localizedCategories
+                ? localizedCategories[CATEGORIES.indexOf(section.category)]
+                : section.category}
+            </ThemeText>
+          </View>
+        )}
+        renderItem={({item}: {item: string[]}) => (
+          <EmojiRow
+            emojis={item}
+            cellWidth={cellWidth}
+            onEmojiSelected={onClick}
+          />
+        )}
+        stickySectionHeadersEnabled={false}
+        initialNumToRender={15}
+        maxToRenderPerBatch={4}
+        windowSize={5}
+        keyboardShouldPersistTaps="handled"
+        alwaysBounceVertical={false}
+        contentContainerStyle={{
+          paddingLeft: left,
+          paddingRight: right,
+          paddingBottom: bottom,
+        }}
+      />
     </BottomSheetModal>
   );
 };
