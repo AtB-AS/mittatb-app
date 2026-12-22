@@ -18,10 +18,6 @@ export function isNonRecurringPaymentType(
   );
 }
 
-/**
- * Wallet payments send the payment data with reserve, so the card may be
- * charged as part of the reserve call.
- */
 export function isWalletPaymentType(
   paymentType: PaymentType | undefined,
 ): boolean {
