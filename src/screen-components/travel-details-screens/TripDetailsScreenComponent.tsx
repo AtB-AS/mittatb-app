@@ -2,6 +2,12 @@ import {StopPlaceFragment} from '@atb/api/types/generated/fragments/stop-places'
 import {Leg, Place, TripPattern} from '@atb/api/types/trips';
 import {Ticket} from '@atb/assets/svg/mono-icons/ticketing';
 import {Button} from '@atb/components/button';
+import {MessageInfoBox} from '@atb/components/message-info-box';
+import {
+  SEAT_TAG_LIMIT,
+  type TripBookingStatus,
+  useTripBookingStatus,
+} from '@atb/modules/booking';
 import {FullScreenView} from '@atb/components/screen-view';
 import {hasLegsWeCantSellTicketsFor} from '@atb/modules/operator-config';
 import {
@@ -14,7 +20,12 @@ import {useRemoteConfigContext} from '@atb/modules/remote-config';
 import {Root_PurchaseOverviewScreenParams} from '@atb/stacks-hierarchy/Root_PurchaseOverviewScreen';
 import {FareZoneWithMetadata} from '@atb/modules/fare-zones-selector';
 import {StyleSheet, useThemeContext} from '@atb/theme';
-import {TripDetailsTexts, useTranslation} from '@atb/translations';
+import {
+  TicketingTexts,
+  TranslateFunction,
+  TripDetailsTexts,
+  useTranslation,
+} from '@atb/translations';
 import {TravelDetailsMapScreenParams} from '@atb/screen-components/travel-details-map-screen';
 import {ServiceJourneyDeparture} from './types';
 import {
@@ -102,11 +113,29 @@ export const TripDetailsScreenComponent = ({
   );
 
   const purchaseSelection = usePurchaseSelectionFromTrip(updatedTripPattern);
+  // Only set for trips with preselected legs (express boat booking trips)
+  const {
+    status: bookingStatus,
+    refetch: refetchBookingStatus,
+    isFetching: isFetchingBookingStatus,
+  } = useTripBookingStatus(purchaseSelection);
+  // Cancelled departures get no purchase footer for now, how to display
+  // them is handled separately
+  const isCancelled = bookingStatus?.type === 'cancelled';
+  const isUnavailable =
+    bookingStatus?.type === 'sold_out' || bookingStatus?.type === 'closed';
+  const availableSeatsByServiceJourneyId = getAvailableSeatsByServiceJourneyId(
+    bookingStatus,
+    purchaseSelection?.legs ?? [],
+  );
   const headerTitle = `${formatToClock(updatedTripPattern.expectedStartTime, language, 'floor')} - ${formatToClock(updatedTripPattern.expectedEndTime, language, 'ceil')}`;
 
   const refreshControlProps = useManualRefreshControlProps({
-    refreshing: isFetching,
-    onRefresh: refetch,
+    refreshing: isFetching || isFetchingBookingStatus,
+    onRefresh: () => {
+      refetch();
+      refetchBookingStatus();
+    },
   });
 
   return (
@@ -151,32 +180,44 @@ export const TripDetailsScreenComponent = ({
                 onPressQuay(stopPlace, selectedQuayId, tripAnalytics)
               }
               now={serverNow}
+              availableSeatsByServiceJourneyId={
+                availableSeatsByServiceJourneyId
+              }
             />
           </View>
         )}
       </FullScreenView>
-      {purchaseSelection && (
+      {purchaseSelection && !isCancelled && (
         <View style={styles.footer}>
-          <Button
-            surfaceColor="accent"
-            expanded={true}
-            accessibilityRole="button"
-            accessibilityLabel={t(TripDetailsTexts.trip.buyTicket.a11yLabel)}
-            accessible={true}
-            onPress={() => {
-              logEvent(getAnalytics(), 'click_trip_purchase_button');
-              onPressBuyTicket(
-                {
-                  selection: purchaseSelection,
-                  mode: 'TravelSearch',
-                },
-                tripAnalytics,
-              );
-            }}
-            text={t(TripDetailsTexts.trip.buyTicket.text)}
-            leftIcon={{svg: Ticket}}
-            style={styles.purchaseButtonAccessible}
-          />
+          {isUnavailable ? (
+            <MessageInfoBox
+              type={bookingStatus.type === 'closed' ? 'warning' : 'error'}
+              message={getUnavailableMessage(bookingStatus.type, t)}
+              style={styles.unavailableMessage}
+            />
+          ) : (
+            <Button
+              surfaceColor="accent"
+              expanded={true}
+              accessibilityRole="button"
+              accessibilityLabel={t(TripDetailsTexts.trip.buyTicket.a11yLabel)}
+              accessible={true}
+              loading={bookingStatus?.type === 'loading'}
+              onPress={() => {
+                logEvent(getAnalytics(), 'click_trip_purchase_button');
+                onPressBuyTicket(
+                  {
+                    selection: purchaseSelection,
+                    mode: 'TravelSearch',
+                  },
+                  tripAnalytics,
+                );
+              }}
+              text={t(TripDetailsTexts.trip.buyTicket.text)}
+              leftIcon={{svg: Ticket}}
+              style={styles.purchaseButtonAccessible}
+            />
+          )}
         </View>
       )}
     </View>
@@ -272,6 +313,42 @@ function usePurchaseSelectionFromTrip(
       .toStopPlace(ticketInfoForBoat.toPlace)
       .date(ticketInfoForBoat.ticketStartTime)
       .build().selection;
+  }
+}
+
+/**
+ * The offer search is made for the whole trip, so the seats left apply to all
+ * of its booked legs. Only set when low enough to be shown.
+ */
+function getAvailableSeatsByServiceJourneyId(
+  bookingStatus: TripBookingStatus | undefined,
+  legs: Leg[],
+): Record<string, number> | undefined {
+  if (
+    bookingStatus?.type !== 'available' ||
+    bookingStatus.availableSeats === undefined ||
+    bookingStatus.availableSeats > SEAT_TAG_LIMIT
+  ) {
+    return undefined;
+  }
+  const availableSeats = bookingStatus.availableSeats;
+  return Object.fromEntries(
+    legs
+      .map((leg) => leg.serviceJourney?.id)
+      .filter((id): id is string => !!id)
+      .map((id) => [id, availableSeats]),
+  );
+}
+
+function getUnavailableMessage(
+  type: 'sold_out' | 'closed',
+  t: TranslateFunction,
+) {
+  switch (type) {
+    case 'sold_out':
+      return t(TicketingTexts.booking.soldOut);
+    case 'closed':
+      return t(TicketingTexts.booking.closed);
   }
 }
 
@@ -468,6 +545,10 @@ const useStyle = StyleSheet.createThemeHook((theme, {left, right}) => ({
   purchaseButtonAccessible: {
     marginHorizontal: theme.spacing.medium,
     marginVertical: theme.spacing.xSmall,
+  },
+  unavailableMessage: {
+    marginHorizontal: theme.spacing.medium,
+    marginVertical: theme.spacing.small,
   },
   footer: {
     borderTopColor: theme.color.border.primary.background,

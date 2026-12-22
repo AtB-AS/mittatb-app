@@ -5,11 +5,14 @@ import type {OfferSearchParams} from '@atb/modules/ticketing';
 
 export const client = createClient(API_BASE_URL);
 
-export async function searchTripPatternOffers(params: OfferSearchParams) {
+export async function searchTripPatternOffers(
+  params: OfferSearchParams,
+  options?: {timeout?: number},
+) {
   const response = await client.post<OfferFromLegsResponse>(
     '/sales/v1/search/trip-pattern',
     params,
-    {authWithIdToken: true},
+    {authWithIdToken: true, timeout: options?.timeout},
   );
 
   if (response.status !== 200) {
