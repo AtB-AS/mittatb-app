@@ -8,6 +8,7 @@ import {useMapContext} from '../../MapContext';
 import {MapStateActionType} from '../../mapStateReducer';
 
 type ExternalRealtimeMapButtonProps = {};
+
 export const ExternalRealtimeMapButton =
   ({}: ExternalRealtimeMapButtonProps) => {
     const style = useStyle();
@@ -29,7 +30,6 @@ export const ExternalRealtimeMapButton =
       <Button
         expanded={false}
         style={style.button}
-        type="small"
         surfaceColor="neutral"
         accessibilityRole="button"
         onPress={() =>

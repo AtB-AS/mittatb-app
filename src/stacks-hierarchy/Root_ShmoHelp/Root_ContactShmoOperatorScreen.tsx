@@ -174,7 +174,7 @@ export const Root_ContactShmoOperatorScreen = ({
           hasImageError={hasImageError}
           onPickFromLibrary={pickFromLibrary}
           onRemoveImage={removeImage}
-          onTakePhoto={() => navigation.navigate('Root_SupportPhotoScreen')}
+          onTakePhoto={() => navigation.navigate('Root_SupportPhotoScreen', {})}
         />
         <ContentHeading
           text={t(ContactShmoOperatorTexts.contactInfo.headerPlain)}

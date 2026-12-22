@@ -48,6 +48,9 @@ const MapTexts = {
   endPoint: {
     label: _('Slutt', 'End', 'Slutt'),
   },
+  transferPoint: {
+    label: _('Overgang', 'Transfer', 'Overgang'),
+  },
   disabledForScreenReader: {
     title: _(
       'Kart kan ikke vises',

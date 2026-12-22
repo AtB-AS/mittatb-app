@@ -64,7 +64,7 @@ IS_NEW_RELEASE_CYCLE=false
 RELEASE_BRANCH=""
 NEXT_MASTER_VERSION=""
 LATEST_RELEASE_BRANCH=""
-MAJOR_MINOR=""
+BRANCH_VERSION=""
 
 # --- Logic for 'master' branch ---
 if [[ "$CURRENT_BRANCH" == "master" ]]; then
@@ -85,10 +85,10 @@ if [[ "$CURRENT_BRANCH" == "master" ]]; then
   MAJOR=$(echo "$LATEST_RELEASE_BRANCH" | cut -d. -f1)
   MINOR=$(echo "$LATEST_RELEASE_BRANCH" | cut -d. -f2)
   NEXT_MINOR=$((MINOR + 1))
-  MAJOR_MINOR="$MAJOR.$NEXT_MINOR"
+  BRANCH_VERSION="$MAJOR.$NEXT_MINOR"
 
-  VERSION="$MAJOR_MINOR-rc1"
-  RELEASE_BRANCH="release/$MAJOR_MINOR"
+  VERSION="$BRANCH_VERSION-rc1"
+  RELEASE_BRANCH="release/$BRANCH_VERSION"
 
   # Get NEXT_MASTER_VERSION from package.json
   PKG_NEXT_MINOR=$((PKG_MINOR + 1))
@@ -96,10 +96,18 @@ if [[ "$CURRENT_BRANCH" == "master" ]]; then
   
 # --- Logic for 'release' branch ---
 elif [[ "$CURRENT_BRANCH" == "release/"* ]]; then
-  MAJOR_MINOR=$(echo "$CURRENT_BRANCH" | sed 's/release\///')
+  BRANCH_VERSION=$(echo "$CURRENT_BRANCH" | sed 's/release\///')
   RELEASE_BRANCH="$CURRENT_BRANCH"
 
-  if [[ "$PKG_MAJOR.$PKG_MINOR" != "$MAJOR_MINOR" ]]; then
+  # Patch release branches (e.g. release/1.94.1) are compared against the full
+  # package.json version, other release branches against major.minor only.
+  if [[ "$BRANCH_VERSION" == *.*.* ]]; then
+    EXPECTED_VERSION="$CURRENT_PACKAGE_VERSION"
+  else
+    EXPECTED_VERSION="$PKG_MAJOR.$PKG_MINOR"
+  fi
+
+  if [[ "$EXPECTED_VERSION" != "$BRANCH_VERSION" ]]; then
     echo "⚠️  package.json version ($CURRENT_PACKAGE_VERSION) does not match release branch '$CURRENT_BRANCH'."
     echo ""
   fi
@@ -107,15 +115,15 @@ elif [[ "$CURRENT_BRANCH" == "release/"* ]]; then
   # Fetch tags to get the latest RC version
   git fetch --tags --prune-tags --quiet 
   # Includes org-specific tags (e.g. v1.80-rc3-nfk), so the next RC number is never reused
-  LATEST_TAG=$(git tag --sort=-v:refname | grep -E "^v${MAJOR_MINOR//./\\.}-rc[0-9]+(-|$)" | head -n1)
+  LATEST_TAG=$(git tag --sort=-v:refname | grep -E "^v${BRANCH_VERSION//./\\.}-rc[0-9]+(-|$)" | head -n1)
 
   if [ -z "$LATEST_TAG" ]; then
-    VERSION="$MAJOR_MINOR-rc1"
+    VERSION="$BRANCH_VERSION-rc1"
   else
     # Extract only the RC number, ignoring any org suffix
     LATEST_RC=$(echo "$LATEST_TAG" | sed -E 's/.*-rc0*([0-9]+).*/\1/')
     NEXT_RC=$((LATEST_RC + 1))
-    VERSION="$MAJOR_MINOR-rc$NEXT_RC"
+    VERSION="$BRANCH_VERSION-rc$NEXT_RC"
   fi
 fi
 

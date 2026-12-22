@@ -138,6 +138,10 @@ export const toggleSpecifications = [
     remoteConfigKey: 'enable_save_trips',
   },
   {
+    name: 'isSaveTripsOnPurchaseEnabled',
+    remoteConfigKey: 'enable_save_trips_on_purchase',
+  },
+  {
     name: 'isServerTimeEnabled',
     remoteConfigKey: 'enable_server_time',
   },

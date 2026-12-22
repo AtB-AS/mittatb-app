@@ -64,11 +64,14 @@ export const useFetchIdTokenWithCustomClaims = (
     retryDelay: (attempt) => (attempt + 1) * 2000,
   });
 
+  // dataUpdatedAt is included so SET_ID_TOKEN is dispatched after every
+  // successful fetch, also when the token is unchanged and structural sharing
+  // keeps the same query.data reference.
   useEffect(() => {
     if (query.data) {
       dispatch({type: 'SET_ID_TOKEN', idTokenResult: query.data});
     }
-  }, [dispatch, query.data]);
+  }, [dispatch, query.data, query.dataUpdatedAt]);
 
   useEffect(() => {
     if (query.error) {
