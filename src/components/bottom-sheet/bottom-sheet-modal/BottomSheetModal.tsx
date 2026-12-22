@@ -49,6 +49,7 @@ type BottomSheetModalProps = {
   closeOnBackdropPress?: boolean;
   overrideClose?: () => boolean;
   bottomSheetHeaderType: BottomSheetHeaderType;
+  disableScrollView?: boolean;
 };
 
 export const BottomSheetModal = ({
@@ -70,6 +71,7 @@ export const BottomSheetModal = ({
   closeOnBackdropPress = true,
   overrideClose = () => false,
   bottomSheetHeaderType,
+  disableScrollView = false,
 }: BottomSheetModalProps) => {
   const styles = useBottomSheetStyles();
   const {height: screenHeight} = useWindowDimensions();
@@ -182,7 +184,11 @@ export const BottomSheetModal = ({
     ],
   );
 
-  const content = useBottomSheetContent(children, footerHeight);
+  const content = useBottomSheetContent(
+    children,
+    footerHeight,
+    disableScrollView,
+  );
 
   return (
     <GorhomBottomSheetModal
@@ -221,6 +227,7 @@ export const BottomSheetModal = ({
 const useBottomSheetContent = (
   children: React.ReactNode,
   footerHeight: number,
+  disableScrollView: boolean,
 ) => {
   const {theme} = useThemeContext();
   const {bottom: safeAreaBottom} = useSafeAreaInsets();
@@ -240,8 +247,11 @@ const useBottomSheetContent = (
     [safeAreaBottom, paddingLeft, paddingRight, theme, footerHeight],
   );
 
-  return useMemo(
-    () => (
+  return useMemo(() => {
+    if (disableScrollView) {
+      return children;
+    }
+    return (
       <BottomSheetScrollView
         keyboardShouldPersistTaps="handled"
         alwaysBounceVertical={false}
@@ -249,9 +259,8 @@ const useBottomSheetContent = (
       >
         {children}
       </BottomSheetScrollView>
-    ),
-    [children, contentContainerStyle],
-  );
+    );
+  }, [children, contentContainerStyle, disableScrollView]);
 };
 
 const useInternalBottomSheetModalRef = (
