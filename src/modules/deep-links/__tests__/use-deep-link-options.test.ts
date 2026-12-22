@@ -129,12 +129,11 @@ describe('prefixes', () => {
   });
 });
 
-describe('linking config', () => {
+describe('tabs', () => {
   it('opens the profile tab', () => {
     const state = getStateFrom('profile');
     expect(findRoute(state, 'TabNav_ProfileStack')).toEqual({
       name: 'TabNav_ProfileStack',
-      path: 'profile',
     });
   });
 
@@ -144,8 +143,18 @@ describe('linking config', () => {
       findRoute(state, 'TicketTabNav_AvailableFareContractsTabScreen'),
     ).toEqual({
       name: 'TicketTabNav_AvailableFareContractsTabScreen',
-      path: 'ticketing',
     });
+  });
+
+  it.each(['profile?foo=bar', 'ticketing?foo=bar'])(
+    'ignores query params in %s',
+    (url) => {
+      expect(getStateFrom(url)).toEqual(getStateFrom(url.split('?')[0]));
+    },
+  );
+
+  it('does not accept an encoded query', () => {
+    expect(getStateFrom('profile%3Ffoo=bar')).toBeUndefined();
   });
 
   it('does not handle unknown paths', () => {
