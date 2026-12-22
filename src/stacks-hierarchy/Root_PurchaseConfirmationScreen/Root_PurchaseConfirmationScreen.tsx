@@ -464,7 +464,11 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
       analytics.logEvent('Ticketing', 'Google Pay selected', {
         paymentMethod: paymentMethod?.paymentType,
       });
-      startGooglePayPayment({totalPrice, setPaymentData});
+      startGooglePayPayment({
+        totalPrice,
+        setPaymentData,
+        onError: () => setPaymentNotCompletedError(true),
+      });
     } else {
       analytics.logEvent('Ticketing', 'Pay with card selected', {
         paymentMethod: paymentMethod?.paymentType,
