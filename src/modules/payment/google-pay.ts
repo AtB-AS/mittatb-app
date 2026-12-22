@@ -14,10 +14,6 @@ import {Platform} from 'react-native';
 const ALLOWED_CARD_NETWORKS = ['AMEX', 'MASTERCARD', 'VISA'];
 const ALLOWED_AUTH_METHODS = ['PAN_ONLY', 'CRYPTOGRAM_3DS'];
 
-/**
- * Google Pay is only available on Android, and only when the build has the
- * merchant and gateway configured.
- */
 export function isGooglePayConfigured(): boolean {
   return (
     Platform.OS === 'android' &&
