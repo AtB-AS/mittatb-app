@@ -4,9 +4,11 @@ import {FareContractType, TravelRightDirection} from '@atb-as/utils';
 import {ZonesFromTo} from './ZonesFromTo';
 import {HarborsFromTo} from './HarborsFromTo';
 import {SchoolFromTo} from './SchoolFromTo';
+import {FareZoneGroupFromTo} from './FareZoneGroupFromTo';
 import {
   findReferenceDataById,
   useFirestoreConfigurationContext,
+  type FareZoneGroup,
 } from '@atb/modules/configuration';
 import {useGetFareProductsQuery} from '@atb/modules/ticketing';
 import {Size} from '../utils';
@@ -43,6 +45,14 @@ export const FareContractFromTo = (props: FareContractFromToProps) => {
           backgroundColor={props.backgroundColor}
         />
       );
+    case FareContractFromToMode.FareZoneGroup:
+      return (
+        <FareZoneGroupFromTo
+          fareZoneGroup={controllerData.fareZoneGroup}
+          size={props.size}
+          backgroundColor={props.backgroundColor}
+        />
+      );
     case FareContractFromToMode.Harbors:
       return (
         <HarborsFromTo
@@ -66,6 +76,7 @@ export const FareContractFromTo = (props: FareContractFromToProps) => {
 
 enum FareContractFromToMode {
   Zones = 'zones',
+  FareZoneGroup = 'fareZoneGroup',
   Harbors = 'harbors',
   School = 'school',
 }
@@ -82,6 +93,11 @@ type ZonesFromToData = {
   fareZoneRefs: string[];
 };
 
+type FareZoneGroupFromToData = {
+  mode: FareContractFromToMode.FareZoneGroup;
+  fareZoneGroup: FareZoneGroup;
+};
+
 type SchoolFromToData = {
   mode: FareContractFromToMode.School;
   schoolName: string;
@@ -90,13 +106,15 @@ type SchoolFromToData = {
 type FareContractFromToControllerDataType =
   | HarborsFromToData
   | ZonesFromToData
+  | FareZoneGroupFromToData
   | SchoolFromToData
   | undefined;
 
 function useFareContractFromToController(
   fcOrRfc: FareContractType | RecentFareContractType,
 ): FareContractFromToControllerDataType {
-  const {fareProductTypeConfigs} = useFirestoreConfigurationContext();
+  const {fareProductTypeConfigs, fareZoneGroups} =
+    useFirestoreConfigurationContext();
   const {data: preassignedFareProducts} = useGetFareProductsQuery();
 
   if (isFareContract(fcOrRfc)) {
@@ -179,12 +197,24 @@ function useFareContractFromToController(
     return {};
   })();
 
+  const fareZoneGroup = (() => {
+    if (!isFareContract(fcOrRfc)) return undefined;
+    const groupOfFareZonesRef = fcOrRfc.travelRights[0].groupOfFareZonesRef;
+    if (!groupOfFareZonesRef) return undefined;
+    return findReferenceDataById(fareZoneGroups, groupOfFareZonesRef);
+  })();
+
   if (!!startPointRef)
     return {
       mode: FareContractFromToMode.Harbors,
       startPointRef,
       endPointRef,
       direction,
+    };
+  else if (fareZoneGroup)
+    return {
+      mode: FareContractFromToMode.FareZoneGroup,
+      fareZoneGroup,
     };
   else if (!!fareZoneRefs.length)
     return {

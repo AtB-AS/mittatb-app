@@ -24,6 +24,7 @@ import {
   CityZone,
   CarPoolingZone,
   FareZone,
+  FareZoneGroup,
   UserProfile,
   MobilityOperatorType,
   ShmoFaqType,
@@ -68,6 +69,7 @@ export type AppTexts = {
 type ConfigurationContextState = {
   fareProductGroups: FareProductGroupType[];
   fareZones: FareZone[];
+  fareZoneGroups: FareZoneGroup[];
   cityZones: CityZone[];
   carPoolingZones: CarPoolingZone[];
   userProfiles: UserProfile[];
@@ -103,6 +105,7 @@ type Props = {
 
 export const FirestoreConfigurationContextProvider = ({children}: Props) => {
   const [fareZones, setFareZones] = useState<FareZone[]>([]);
+  const [fareZoneGroups, setFareZoneGroups] = useState<FareZoneGroup[]>([]);
   const [cityZones, setCityZones] = useState<CityZone[]>([]);
   const [carPoolingZones, setCarPoolingZones] = useState<CarPoolingZone[]>([]);
   const [userProfiles, setUserProfiles] = useState<UserProfile[]>([]);
@@ -159,6 +162,11 @@ export const FirestoreConfigurationContextProvider = ({children}: Props) => {
         const fareZones = getFareZonesFromSnapshot(snapshot);
         if (fareZones) {
           setFareZones(fareZones);
+        }
+
+        const fareZoneGroups = getFareZoneGroupsFromSnapshot(snapshot);
+        if (fareZoneGroups) {
+          setFareZoneGroups(fareZoneGroups);
         }
 
         const cityZones = getCityZonesFromSnapshot(snapshot);
@@ -284,6 +292,7 @@ export const FirestoreConfigurationContextProvider = ({children}: Props) => {
   const clearState = () => {
     setFirestoreConfigStatus('loading');
     setFareZones([]);
+    setFareZoneGroups([]);
     setCityZones([]);
     setCarPoolingZones([]);
     setUserProfiles([]);
@@ -316,6 +325,7 @@ export const FirestoreConfigurationContextProvider = ({children}: Props) => {
     return {
       fareProductGroups,
       fareZones,
+      fareZoneGroups,
       cityZones,
       carPoolingZones,
       userProfiles,
@@ -342,6 +352,7 @@ export const FirestoreConfigurationContextProvider = ({children}: Props) => {
   }, [
     fareProductGroups,
     fareZones,
+    fareZoneGroups,
     cityZones,
     carPoolingZones,
     userProfiles,
@@ -398,6 +409,23 @@ function getFareZonesFromSnapshot(
   try {
     if (fareZonesFromFirestore) {
       return JSON.parse(fareZonesFromFirestore) as FareZone[];
+    }
+  } catch (error: any) {
+    Bugsnag.notify(error);
+  }
+  return undefined;
+}
+
+function getFareZoneGroupsFromSnapshot(
+  snapshot: QuerySnapshot,
+): FareZoneGroup[] | undefined {
+  const fareZoneGroupsFromFirestore = snapshot.docs
+    .find((doc) => doc.id == 'referenceData')
+    ?.get('fareZoneGroups') as string | undefined;
+
+  try {
+    if (fareZoneGroupsFromFirestore) {
+      return JSON.parse(fareZoneGroupsFromFirestore) as FareZoneGroup[];
     }
   } catch (error: any) {
     Bugsnag.notify(error);

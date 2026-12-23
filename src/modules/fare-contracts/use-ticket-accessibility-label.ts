@@ -2,6 +2,7 @@ import {
   BaggageProduct,
   FareProductTypeConfig,
   FareZone,
+  FareZoneGroup,
   UserProfile,
 } from '@atb-as/config-specs';
 import {UniqueWithCount} from '@atb/utils/unique-with-count';
@@ -20,6 +21,7 @@ export function useTicketAccessibilityLabel(
   fareZones: FareZone[],
   fromTo: {fromId: string; toId: string} | undefined,
   direction: TravelRightDirection | undefined,
+  fareZoneGroup?: FareZoneGroup,
 ): string {
   const {t, language} = useTranslation();
 
@@ -82,7 +84,18 @@ export function useTicketAccessibilityLabel(
     }
     return '';
   };
-  const zoneOrHarborInfo = fareZones.length > 0 ? zoneInfo : harborInfo();
+  const zoneOrHarborInfo =
+    fromTo && direction
+      ? harborInfo()
+      : fareZoneGroup
+        ? t(
+            FareContractTexts.details.validIn(
+              getReferenceDataName(fareZoneGroup, language),
+            ),
+          )
+        : fareZones.length > 0
+          ? zoneInfo
+          : '';
 
   return `${modeInfo}. ${screenReaderPause} 
           ${travellerInfo}. ${screenReaderPause} 
