@@ -107,6 +107,7 @@ if (appScheme == null) {
 }
 
 def appLinkHost = System.getProperty('APP_LINK_HOST')
+rootProject.ext.GOOGLE_PAY_ENVIRONMENT = System.getProperty('GOOGLE_PAY_ENVIRONMENT') ?: 'TEST'
 
 def appVersionCode = '1'
 

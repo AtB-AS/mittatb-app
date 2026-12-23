@@ -17,3 +17,12 @@ export function isNonRecurringPaymentType(
     paymentType === PaymentType.GooglePay
   );
 }
+
+export function isWalletPaymentType(
+  paymentType: PaymentType | undefined,
+): boolean {
+  return (
+    paymentType === PaymentType.ApplePay ||
+    paymentType === PaymentType.GooglePay
+  );
+}

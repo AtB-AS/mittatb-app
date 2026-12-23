@@ -61,7 +61,10 @@ import {ScreenHeading} from '@atb/components/heading';
 import {BottomSheetModalMethods} from '@atb/components/bottom-sheet';
 import {useProductAlternatives} from '@atb/modules/ticketing';
 import {useFocusOnLoad} from '@atb/utils/use-focus-on-load';
-import {isNonRecurringPaymentType} from '@atb/modules/payment';
+import {
+  isNonRecurringPaymentType,
+  isWalletPaymentType,
+} from '@atb/modules/payment';
 import {
   PayWithBonusPointsCheckbox,
   useRelevantTicketBonusProduct,
@@ -80,6 +83,7 @@ import {ONE_SECOND_MS} from '@atb/utils/durations';
 import queryString from 'query-string';
 import {ScreenReaderAnnouncement} from '@atb/components/screen-reader-announcement';
 import {usePreventRemove} from '@react-navigation/native';
+import {startGooglePayPayment} from './start-google-pay';
 
 type Props = RootStackScreenProps<'Root_PurchaseConfirmationScreen'>;
 
@@ -235,7 +239,10 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
       canCreatePaymentAgreement && isCreatePaymentAgreementChecked,
     recipient,
     shouldSavePaymentMethod,
-    paymentData,
+    paymentData:
+      !isFree && isWalletPaymentType(paymentMethod?.paymentType)
+        ? paymentData
+        : undefined,
   });
 
   const isReservingRef = useRef(false);
@@ -261,6 +268,7 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
       if (
         !url ||
         (paymentMethod?.paymentType &&
+          paymentMethod.paymentType !== PaymentType.GooglePay &&
           isNonRecurringPaymentType(paymentMethod.paymentType))
       ) {
         // For free and Apple Pay purchases, no futher action is needed here.
@@ -383,18 +391,19 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
     analytics,
   ]);
 
-  // Call reserve when payment data is received from the Apple Pay payment sheet
+  // Call reserve when payment data is received from the Apple Pay or Google Pay payment sheet
   useDoOnceWhen(() => paymentData && reserve(), !!paymentData, false);
 
-  // Apple Pay payment data is sent with reserve, so money may be withdrawn
+  // Wallet payment data is sent with reserve, so money may be withdrawn
   // when reserve fails with an unknown result.
-  const isApplePayResultUnknown =
-    paymentMethod?.paymentType === PaymentType.ApplePay &&
+  const isWalletPaymentResultUnknown =
+    isWalletPaymentType(paymentMethod?.paymentType) &&
     reserveMutation.isError &&
     !['BAD_REQUEST', 'PROFILE_ERROR'].includes(reserveMutation.error.kind);
+
   useDoOnceWhen(
     () => navigateToTickets({refreshTickets: true}),
-    isApplePayResultUnknown,
+    isWalletPaymentResultUnknown,
     false,
   );
 
@@ -449,6 +458,16 @@ export const Root_PurchaseConfirmationScreen: React.FC<Props> = ({
         totalPrice,
         setPaymentData,
         language,
+      });
+    } else if (paymentMethod?.paymentType === PaymentType.GooglePay) {
+      setPaymentData(undefined);
+      analytics.logEvent('Ticketing', 'Google Pay selected', {
+        paymentMethod: paymentMethod?.paymentType,
+      });
+      startGooglePayPayment({
+        totalPrice,
+        setPaymentData,
+        onError: () => setPaymentNotCompletedError(true),
       });
     } else {
       analytics.logEvent('Ticketing', 'Pay with card selected', {
