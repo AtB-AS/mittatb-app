@@ -199,8 +199,56 @@ describe('usePurchaseSelectionFromTrip', () => {
       expect(mockGetDistance).not.toHaveBeenCalled();
     });
 
-    it('does not fetch for trips with transfers', () => {
-      const {result} = render(makeTrip(boatLeg, boatLeg));
+    describe('with transfers', () => {
+      const legs = [
+        makeLeg(TransportSubmode.HighSpeedPassengerService, {
+          hasDatedServiceJourney,
+          toId: 'NSR:StopPlace:3',
+        }),
+        makeLeg(TransportSubmode.HighSpeedPassengerService, {
+          hasDatedServiceJourney,
+          fromId: 'NSR:StopPlace:3',
+        }),
+      ];
+
+      it('returns a selection when the distance for the whole trip is defined', async () => {
+        mockGetDistance.mockResolvedValue({isDefined: true, distance: 40});
+        const {result} = render(makeTrip(...legs));
+
+        await waitFor(() =>
+          expect(result.current).toEqual(
+            expect.objectContaining({
+              fromStopPlace: {id: FROM_ID},
+              toStopPlace: {id: TO_ID},
+              ...(hasDatedServiceJourney && {legs}),
+            }),
+          ),
+        );
+        expect(mockGetDistance).toHaveBeenCalledTimes(1);
+        expect(mockGetDistance).toHaveBeenCalledWith(FROM_ID, TO_ID);
+      });
+
+      it('returns undefined when the distance is not defined', async () => {
+        mockGetDistance.mockResolvedValue({isDefined: false});
+        const {result} = render(makeTrip(...legs));
+
+        await waitForQueryStatus('success');
+        expect(result.current).toBeUndefined();
+      });
+
+      it('returns undefined without fetching when the distances toggle is off', () => {
+        mockToggles.isHarborDistancesApiEnabled = false;
+        const {result} = render(makeTrip(...legs));
+
+        expect(result.current).toBeUndefined();
+        expect(mockGetDistance).not.toHaveBeenCalled();
+      });
+    });
+
+    it('returns undefined without fetching for bus + boat trips', () => {
+      const {result} = render(
+        makeTrip(makeLeg(TransportSubmode.LocalBus), boatLeg),
+      );
 
       expect(result.current).toBeUndefined();
       expect(mockGetDistance).not.toHaveBeenCalled();

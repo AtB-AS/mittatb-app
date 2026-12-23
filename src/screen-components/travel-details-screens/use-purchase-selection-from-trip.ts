@@ -61,6 +61,7 @@ function useTripPurchaseSelection(
   const {
     isFromTravelSearchToTicketEnabled,
     isFromTravelSearchToTicketBoatEnabled,
+    isHarborDistancesApiEnabled,
   } = useFeatureTogglesContext();
   const purchaseSelectionBuilder = usePurchaseSelectionBuilder();
   const {fareProductTypeConfigs} = useFirestoreConfigurationContext();
@@ -107,9 +108,10 @@ function useTripPurchaseSelection(
     return;
   }
 
-  if (nonFreeLegs.length > 1) {
-    // Boat trips with transfers are not supported yet, as only one offer per
-    // traveller is returned from the offer search.
+  if (nonFreeLegs.length > 1 && !isHarborDistancesApiEnabled) {
+    // Boat trips with transfers are only supported when we can check that there
+    // is a defined distance for the whole trip, as only one offer per traveller
+    // is returned from the offer search.
     return;
   }
 
