@@ -30,7 +30,7 @@ export const ConfirmationScreenComponent = ({
   const icon = themeName === 'dark' ? CheckDark : CheckLight;
 
   const iconColorProps = {
-    color: theme.color.status.valid.secondary.foreground.primary,
+    color: theme.color.surface.valid.subtle.foreground.primary,
   };
 
   return (

@@ -245,7 +245,7 @@ function RightActionDelete(
           width: SWIPE_ACTION_WIDTH,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: theme.color.status.error.primary.background,
+          backgroundColor: theme.color.surface.error.strong.background,
         },
         styleAnimation,
       ]}

@@ -2,26 +2,26 @@ import {ContrastColor, resolveColorValue, Theme} from '../colors';
 
 /**
  * Minimal theme subset sufficient for resolveColorValue and the type guards
- * it depends on (isStatusColor, isTextColor).
+ * it depends on (isSurfaceColor, isTextColor).
  */
 const theme = {
   color: {
-    status: {
+    surface: {
       valid: {
-        primary: {background: '#608000'},
-        secondary: {background: '#e4f0c2'},
+        strong: {background: '#608000'},
+        subtle: {background: '#e4f0c2'},
       },
       info: {
-        primary: {background: '#0959aa'},
-        secondary: {background: '#c2d9f0'},
+        strong: {background: '#0959aa'},
+        subtle: {background: '#c2d9f0'},
       },
       warning: {
-        primary: {background: '#e5b21a'},
-        secondary: {background: '#f7e8ba'},
+        strong: {background: '#e5b21a'},
+        subtle: {background: '#f7e8ba'},
       },
       error: {
-        primary: {background: '#a1122a'},
-        secondary: {background: '#f2c0c8'},
+        strong: {background: '#a1122a'},
+        subtle: {background: '#f2c0c8'},
       },
     },
     foreground: {

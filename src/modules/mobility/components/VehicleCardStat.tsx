@@ -26,7 +26,7 @@ export const VehicleCardStat = ({
       style={[
         styles.contentItem,
         hasPriceAdjustment && {
-          backgroundColor: theme.color.status.valid.secondary.background,
+          backgroundColor: theme.color.surface.valid.subtle.background,
         },
       ]}
     >
