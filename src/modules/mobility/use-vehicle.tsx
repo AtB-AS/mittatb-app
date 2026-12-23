@@ -11,6 +11,7 @@ export const useVehicle = (
     data: vehicle,
     isLoading,
     isError,
+    error,
   } = useVehicleQuery(vehicleId, vehicleTypeId, stationId);
   const {appStoreUri, brandLogoUrl, operatorId, operatorName} =
     useSystem(vehicle);
@@ -19,6 +20,7 @@ export const useVehicle = (
     vehicle,
     isLoading,
     isError,
+    error,
     appStoreUri,
     brandLogoUrl,
     operatorId,
