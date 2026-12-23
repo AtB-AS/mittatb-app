@@ -327,9 +327,9 @@ export const MobilityTexts = {
         'Vi treng posisjonen din',
       ),
       description: _(
-        'Du må gi tilgang til posisjonen din for å bruke et kjøretøy',
-        'You need to give access to your location to use a vehicle',
-        'Du må gi tilgang til posisjonen din for å bruke eit køyretøy',
+        'Du må gi tilgang til din nøyaktige posisjon for å bruke et kjøretøy',
+        'You need to give access to your precise location to use a vehicle',
+        'Du må gi tilgang til din nøyaktige posisjon for å bruke eit køyretøy',
       ),
       button: _('Del posisjon', 'Share location', 'Del posisjon'),
     },
