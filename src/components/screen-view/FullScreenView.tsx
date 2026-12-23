@@ -12,11 +12,11 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BottomTabBarHeightContext} from '@react-navigation/bottom-tabs';
 import {ScreenHeader, ScreenHeaderProps} from '../screen-header';
 import * as React from 'react';
-import {Ref, useContext, useState} from 'react';
+import {Ref, useContext} from 'react';
 import {FullScreenFooter} from '../screen-footer';
 import {ContrastColor} from '@atb/theme/colors';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
-import {useLayout} from '@atb/utils/use-layout';
+import {useScrollTitleOpacity} from './use-scroll-title-opacity';
 
 type Props = {
   headerProps: Omit<ScreenHeaderProps, 'showBorder' | 'textOpacity'>;
@@ -55,25 +55,13 @@ export function FullScreenView(props: Props) {
   ).background;
 
   const {isScreenReaderEnabled} = useAccessibilityContext();
-  const {onLayout, height: headerContentHeight} = useLayout();
-
-  const titleShouldAnimate =
-    props.titleAlwaysVisible || isScreenReaderEnabled
-      ? false
-      : !!props.headerContent;
-  const [opacity, setOpacity] = useState(titleShouldAnimate ? 0 : 1);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  const handleScroll = (offsetY: number) => {
-    setIsScrolled(offsetY > 0);
-    if (!titleShouldAnimate || headerContentHeight <= 0) return;
-    const scrolledFraction = offsetY / headerContentHeight;
-    if (scrolledFraction < 0.5) {
-      setOpacity(0);
-    } else {
-      setOpacity(Math.min((scrolledFraction - 0.5) * 2, 1));
-    }
-  };
+  const titleShouldAnimate = !props.titleAlwaysVisible && !!props.headerContent;
+  const {
+    onHeaderContentLayout,
+    onScroll: handleScroll,
+    textOpacity: opacity,
+    isScrolled,
+  } = useScrollTitleOpacity(titleShouldAnimate);
 
   // Checks if there is a bottom tab bar on the current screen. If there isn't,
   // we need to handle safe area inset for the bottom of the screen.
@@ -97,7 +85,7 @@ export function FullScreenView(props: Props) {
       }}
     >
       {props.headerContent && (
-        <View onLayout={onLayout} style={styles.headerContent}>
+        <View onLayout={onHeaderContentLayout} style={styles.headerContent}>
           {props.headerContent(
             !props.titleAlwaysVisible ? props.focusRef : undefined,
           )}
