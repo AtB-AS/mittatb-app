@@ -51,6 +51,8 @@ type Props = {
   photoNavigation: (bookingId: string) => void;
   onForceClose: () => void;
   mapViewRef: RefObject<MapView | null>;
+  onMapIdleRef?: RefObject<(() => void) | null>;
+  mapViewSizeRef?: RefObject<{width: number; height: number} | null>;
   locationArrowOnPress: () => void;
   navigateToScanQrCode: () => void;
   navigateToPricingDetails: NavigateToPricingDetails;
@@ -61,6 +63,8 @@ export const ActiveShmoSheet = ({
   photoNavigation,
   onForceClose,
   mapViewRef,
+  onMapIdleRef,
+  mapViewSizeRef,
   locationArrowOnPress,
   navigateToScanQrCode,
   navigateToPricingDetails,
@@ -88,6 +92,8 @@ export const ActiveShmoSheet = ({
   const {geofencingZoneWarning} = useGeofencingZoneWarning(
     activeBooking?.asset.id ?? '',
     mapViewRef,
+    onMapIdleRef,
+    mapViewSizeRef,
   );
 
   const {isShmoPauseButtonEnabled} = useFeatureTogglesContext();

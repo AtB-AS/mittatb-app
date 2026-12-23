@@ -45,6 +45,8 @@ import {ReportShmoDamageParams, ShmoHelpParams} from '@atb/stacks-hierarchy';
 type MapBottomSheetsProps = {
   mapViewRef: RefObject<MapboxGL.MapView | null>;
   mapCameraRef: RefObject<MapboxGL.Camera | null>;
+  onMapIdleRef?: RefObject<(() => void) | null>;
+  mapViewSizeRef?: RefObject<{width: number; height: number} | null>;
   mapProps: MapProps;
   locationArrowOnPress: () => void;
   tabBarHeight: number;
@@ -62,6 +64,8 @@ type MapBottomSheetsProps = {
 export const MapBottomSheets = ({
   mapViewRef,
   mapCameraRef,
+  onMapIdleRef,
+  mapViewSizeRef,
   mapProps,
   locationArrowOnPress,
   tabBarHeight,
@@ -227,6 +231,8 @@ export const MapBottomSheets = ({
         activeBooking?.state === ShmoBookingState.PAUSED) && (
         <ActiveShmoSheet
           mapViewRef={mapViewRef}
+          onMapIdleRef={onMapIdleRef}
+          mapViewSizeRef={mapViewSizeRef}
           onForceClose={handleCloseSheet}
           navigateSupportCallback={() => {
             navigateToShmoSupport({

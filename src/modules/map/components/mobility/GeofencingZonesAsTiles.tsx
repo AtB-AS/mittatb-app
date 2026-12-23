@@ -22,7 +22,12 @@ const geofencingZonesFeaturesLayerId = 'geofencing_zones_features';
 const geofencingZonesIconSourceLayerId = 'geofencing_zones_icons';
 const virtualStationsSourceLayerId = 'virtual_stations';
 
-const minZoomLevel = 9;
+export const geofencingZonesAsTilesFillLayerId =
+  'GeofencingZones_Fill_Consolidated';
+export const virtualStationAreaFillLayerId = 'virtual-station-area-fill';
+
+export const geofencingZonesAsTilesMinZoomLevel = 9;
+const minZoomLevel = geofencingZonesAsTilesMinZoomLevel;
 const maxZoomLevel = 12;
 
 const code: Expression = ['coalesce', ['get', 'code'], 'allowed'];
@@ -183,7 +188,7 @@ export const GeofencingZonesAsTiles = ({
     >
       <>
         <MapboxGL.FillLayer
-          id="GeofencingZones_Fill_Consolidated"
+          id={geofencingZonesAsTilesFillLayerId}
           sourceID={geofencingZonesVectorSourceId}
           sourceLayerID={geofencingZonesFeaturesLayerId}
           aboveLayerID={MapSlotLayerId.GeofencingZones}
@@ -237,7 +242,7 @@ export const GeofencingZonesAsTiles = ({
         {!!isVirtualStationsEnabled && (
           <>
             <MapboxGL.FillLayer
-              id="virtual-station-area-fill"
+              id={virtualStationAreaFillLayerId}
               sourceID={geofencingZonesVectorSourceId}
               sourceLayerID={virtualStationsSourceLayerId}
               aboveLayerID={MapSlotLayerId.VirtualStationAreas}
