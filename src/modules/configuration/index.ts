@@ -15,6 +15,7 @@ export type {
   ProductTypeTransportModes,
   ConsentLineType,
   FareZone,
+  FareZoneGroup,
   RefundReasonType,
   TimeSelectionMode,
   TransportModeFilterOptionType,

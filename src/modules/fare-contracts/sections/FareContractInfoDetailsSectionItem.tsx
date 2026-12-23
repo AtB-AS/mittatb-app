@@ -1,5 +1,6 @@
 import {
   FareZone,
+  FareZoneGroup,
   useFirestoreConfigurationContext,
   UserProfile,
 } from '@atb/modules/configuration';
@@ -39,6 +40,7 @@ export type FareContractInfoDetailsProps = {
   preassignedFareProduct?: PreassignedFareProduct;
   fromFareZone?: FareZone;
   toFareZone?: FareZone;
+  fareZoneGroup?: FareZoneGroup;
   userProfilesWithCount: UniqueWithCount<UserProfile>[];
   baggageProductsWithCount: UniqueWithCount<BaggageProduct>[];
   status: FareContractInfoProps['status'];

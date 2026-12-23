@@ -1,4 +1,4 @@
-import {FareZone, UserProfile, SupplementProduct} from './types';
+import {FareZone, FareZoneGroup, UserProfile, SupplementProduct} from './types';
 import {
   getTextForLanguage,
   Language,
@@ -27,7 +27,12 @@ export const getReferenceDataName = <T extends ReferenceDataNames>(
   'Unknown';
 
 export const findReferenceDataById = <
-  T extends UserProfile | PreassignedFareProduct | FareZone | SupplementProduct,
+  T extends
+    | UserProfile
+    | PreassignedFareProduct
+    | FareZone
+    | FareZoneGroup
+    | SupplementProduct,
 >(
   elements: T[],
   id: string,
