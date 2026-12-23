@@ -15,6 +15,7 @@ import * as React from 'react';
 import {Ref, useContext} from 'react';
 import {FullScreenFooter} from '../screen-footer';
 import {ContrastColor} from '@atb/theme/colors';
+import {useAccessibilityContext} from '@atb/modules/accessibility';
 import {useScrollTitleOpacity} from './use-scroll-title-opacity';
 
 type Props = {
@@ -53,6 +54,7 @@ export function FullScreenView(props: Props) {
     props.contentColor ?? theme.color.background.neutral[1]
   ).background;
 
+  const {isScreenReaderEnabled} = useAccessibilityContext();
   const titleShouldAnimate = !props.titleAlwaysVisible && !!props.headerContent;
   const {
     onHeaderContentLayout,
@@ -103,7 +105,7 @@ export function FullScreenView(props: Props) {
           {...props.headerProps}
           showBorder={isScrolled}
           textOpacity={opacity}
-          focusRef={titleShouldAnimate ? undefined : props.focusRef}
+          focusRef={isScreenReaderEnabled ? props.focusRef : undefined}
         />
       </View>
 

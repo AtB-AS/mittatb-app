@@ -69,6 +69,7 @@ export const PurchaseHistoryScreenComponent = ({
       <FullScreenHeader
         title={t(TicketingTexts.purchaseHistory.title)}
         leftButton={{type: 'back'}}
+        focusRef={focusRef}
         textOpacity={textOpacity}
         showBorder={isScrolled}
       />
@@ -77,10 +78,7 @@ export const PurchaseHistoryScreenComponent = ({
         sections={sections}
         ListHeaderComponent={
           <View onLayout={onHeaderContentLayout} style={styles.headerContent}>
-            <ScreenHeading
-              ref={focusRef}
-              text={t(TicketingTexts.purchaseHistory.title)}
-            />
+            <ScreenHeading text={t(TicketingTexts.purchaseHistory.title)} />
           </View>
         }
         keyExtractor={(item) => `${item.created.getTime()}-${item.orderId}`}
