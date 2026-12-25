@@ -158,10 +158,7 @@ export const isSelectableSupplementProduct = (
 ) => {
   const supplementProductLimitations =
     product.limitations.supplementProductRefs;
-  if (
-    !supplementProductLimitations ||
-    supplementProductLimitations.length === 0
-  ) {
+  if (!supplementProductLimitations) {
     // There are no limitations, all supplement products are allowed
     return true;
   }
@@ -201,7 +198,11 @@ export const isValidSelection = (
 
   const areSupplementProductsValid =
     selection.supplementProductsWithCount.every((sp) =>
-      isSelectableSupplementProduct(selection.preassignedFareProduct, sp),
+      isSelectableSupplementProduct(
+        selection.originFareContract?.product ??
+          selection.preassignedFareProduct,
+        sp,
+      ),
     );
   if (!areSupplementProductsValid) return false;
 
