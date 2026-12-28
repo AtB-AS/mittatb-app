@@ -243,7 +243,9 @@ export const MapBottomSheet = ({
         onAnimate={(_fromIndex, toIndex, _fromPosition, toPosition) => {
           if (toIndex >= 0) {
             onOpen();
-            setPaddingBottomMap(screenHeight - toPosition + tabBarMinHeight);
+            setPaddingBottomMap(
+              screenHeight - frameTop - toPosition + tabBarMinHeight,
+            );
           } else if (toIndex === -1) {
             onClose();
           }
