@@ -60,7 +60,11 @@ export const NoInternetBannerLayout = ({children}: Props) => {
           <LiveRegionWrapper accessibilityLabel={message}>
             <View style={styles.bannerContent}>
               <ThemeIcon svg={NoInternet} color={color} size="normal" />
-              <ThemeText typography="heading__m" color={color}>
+              <ThemeText
+                typography="heading__m"
+                color={color}
+                style={styles.bannerText}
+              >
                 {message}
               </ThemeText>
             </View>
@@ -84,4 +88,5 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     alignItems: 'center',
     gap: theme.spacing.medium,
   },
+  bannerText: {flexShrink: 1},
 }));
