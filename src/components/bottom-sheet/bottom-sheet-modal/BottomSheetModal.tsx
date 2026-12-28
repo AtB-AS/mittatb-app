@@ -17,7 +17,10 @@ import {BottomSheetHeader} from '../BottomSheetHeader';
 import {Platform, useWindowDimensions, View} from 'react-native';
 import {useBottomSheetStyles} from '../use-bottom-sheet-styles';
 import {ReduceMotion} from 'react-native-reanimated';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import {useSafeAreaPadding, useThemeContext} from '@atb/theme';
 import {useBottomSheetContext} from '../BottomSheetContext';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
@@ -76,6 +79,8 @@ export const BottomSheetModal = ({
   const styles = useBottomSheetStyles();
   const {height: screenHeight} = useWindowDimensions();
   const {top: safeAreaTop} = useSafeAreaInsets();
+  // Space above the nearest SafeAreaProvider, e.g. the no internet banner.
+  const {y: frameTop} = useSafeAreaFrame();
   const [footerHeight, setFooterHeight] = useState(0);
   const {theme} = useThemeContext();
   const focusRef = React.useRef<View>(null);
@@ -214,7 +219,7 @@ export const BottomSheetModal = ({
       }}
       accessible={false}
       overrideReduceMotion={ReduceMotion.Never}
-      maxDynamicContentSize={screenHeight - safeAreaTop}
+      maxDynamicContentSize={screenHeight - frameTop - safeAreaTop}
       footerComponent={renderFooter}
       children={content}
     />

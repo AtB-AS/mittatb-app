@@ -24,7 +24,10 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated';
 import {useBottomNavigationStyles} from '@atb/utils/navigation';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import {BottomSheetHeader} from '../BottomSheetHeader';
 import {useBottomSheetStyles} from '../use-bottom-sheet-styles';
 import {useBottomSheetContext} from '../BottomSheetContext';
@@ -81,6 +84,8 @@ export const MapBottomSheet = ({
   const {height: screenHeight} = useWindowDimensions();
   const {minHeight: tabBarMinHeight} = useBottomNavigationStyles();
   const {top: safeAreaTop} = useSafeAreaInsets();
+  // Space above the nearest SafeAreaProvider, e.g. the no internet banner.
+  const {y: frameTop} = useSafeAreaFrame();
   const [headerHeight, setHeaderHeight] = useState(0);
   const {bottomSheetMapRef} = useBottomSheetContext();
 
@@ -245,7 +250,9 @@ export const MapBottomSheet = ({
         }}
         onClose={onClose}
         accessible={false}
-        maxDynamicContentSize={screenHeight - safeAreaTop - tabBarMinHeight}
+        maxDynamicContentSize={
+          screenHeight - frameTop - safeAreaTop - tabBarMinHeight
+        }
         index={initialIndex}
         overrideReduceMotion={ReduceMotion.Never}
       >
