@@ -62,16 +62,15 @@ export function StartTimeSelection({
         </Section>
       </View>
       <DatePickerSheet
+        initialOption={selection.travelDate ? 'later' : 'now'}
         options={[
           {
             option: 'now',
             text: t(dictionary.date.units.now),
-            selected: !selection.travelDate,
           },
           {
             option: 'later',
             text: t(dictionary.date.units.later),
-            selected: !!selection.travelDate,
           },
         ]}
         onSave={(selectedOption) => {

@@ -52,7 +52,7 @@ export const TravelInfoSectionItem = ({
 
   const {validityStatus} = getFareContractInfo(now, fc, currentUserId);
 
-  const {userProfiles, fareProductTypeConfigs, fareZones} =
+  const {userProfiles, fareProductTypeConfigs, fareZones, fareZoneGroups} =
     useFirestoreConfigurationContext();
   const {data: preassignedFareProducts} = useGetFareProductsQuery();
 
@@ -68,6 +68,12 @@ export const TravelInfoSectionItem = ({
   const travelRightFareZones = firstTravelRight.fareZoneRefs
     ?.map((fz) => findReferenceDataById(fareZones, fz))
     .filter(isDefined);
+  const travelRightFareZoneGroup = firstTravelRight.groupOfFareZonesRef
+    ? findReferenceDataById(
+        fareZoneGroups,
+        firstTravelRight.groupOfFareZonesRef,
+      )
+    : undefined;
   const travelRightFromPlace = firstTravelRight.startPointRef;
   const travelRightToPlace = firstTravelRight.endPointRef;
   const direction = firstTravelRight.direction;
@@ -136,6 +142,7 @@ export const TravelInfoSectionItem = ({
       ? {fromId: travelRightFromPlace, toId: travelRightToPlace}
       : undefined,
     direction,
+    travelRightFareZoneGroup,
   );
 
   return (

@@ -7,6 +7,7 @@ import {
   InitiateNewMobileTokenType,
   isEmulator,
   ReattestMobileTokenType,
+  RemoteTokenStateError,
 } from '@entur-private/react-native-abt';
 import {parseRemoteError} from '@entur-private/abt-token-server-javascript-interface';
 
@@ -24,6 +25,7 @@ import {
   TokenLimitResponse,
 } from './types';
 import {getDeviceName} from 'react-native-device-info';
+import {isNil, omitBy} from 'lodash';
 import {storage} from '@atb/modules/storage';
 import {API_BASE_URL} from '@env';
 import {getCurrentUserIdGlobal} from '@atb/modules/auth';
@@ -82,17 +84,47 @@ const ERROR_NAME_BY_KIND: Record<string, string> = {
   TOKEN_ENCODING_CLOCK_SKEW: 'TokenEncodingClockSkewRemoteTokenStateError',
 };
 
+const ATTESTATION_ERROR_CODE_PREFIX = 'DEVICE_ATTESTATION_ERROR_CODE_';
+
+/**
+ * The SDK can't read codes without this prefix, like Entur's
+ * `DEVICE_ATTESTATION_ERROR_DATA_MISMATCH`. iOS then handles the error as a
+ * generic error, so use `UNSPECIFIED` for those and for missing codes.
+ */
+const getAttestationErrorCode = (errorCode: unknown) =>
+  typeof errorCode === 'string' &&
+  errorCode.startsWith(ATTESTATION_ERROR_CODE_PREFIX)
+    ? errorCode
+    : `${ATTESTATION_ERROR_CODE_PREFIX}UNSPECIFIED`;
+
 /**
  * Some errors carry data the SDK needs, in token-service's error details:
- * `{reattestation_data}` when the token must be re-attested, and
- * `{timestamp, duration}` for clock skew. token-service doesn't send a
- * reattestation deadline, so only `reattestation_data` needs renaming.
+ * `{reattestation_data}` when the token must be re-attested, `{error_code}`
+ * when the attestation was rejected, and `{timestamp, duration}` for clock
+ * skew. token-service doesn't send a reattestation deadline.
  */
 const getErrorDetails = (err: ErrorResponse) => {
-  const details = err.details?.[0];
-  if (!details || typeof details !== 'object') return {};
-  const {reattestation_data, ...rest} = details as Record<string, unknown>;
-  return {...rest, reattestationData: reattestation_data};
+  const {reattestation_data, error_code, ...rest} = (err.details?.[0] ??
+    {}) as Record<string, unknown>;
+  return {
+    ...rest,
+    reattestationData: reattestation_data,
+    ...(err.kind === 'TOKEN_DEVICE_ATTESTATION_VERIFICATION_FAILED' && {
+      code: getAttestationErrorCode(error_code),
+    }),
+  };
+};
+
+/**
+ * The SDK sends the error's `toJSON()` to native, which only accepts strings
+ * and numbers. With an undefined value the native promise is never settled, and
+ * on Android the app crashes when it is garbage collected.
+ */
+const withoutEmptyValues = (error: RemoteTokenStateError) => {
+  const json = error.toJSON();
+  return Object.assign(error, {
+    toJSON: () => ({...omitBy(json, isNil), errorName: json.errorName}),
+  });
 };
 
 /**
@@ -107,7 +139,7 @@ const toSdkError = (err: ErrorResponse) => {
   const errorName = err.kind ? ERROR_NAME_BY_KIND[err.kind] : undefined;
   const remoteError =
     errorName && parseRemoteError({...err, ...getErrorDetails(err), errorName});
-  if (remoteError) return remoteError;
+  if (remoteError) return withoutEmptyValues(remoteError);
   return Object.assign(
     new Error(err.message ?? `Token service error: ${err.kind}`),
     {kind: err.kind, httpStatus: err.http?.code},

@@ -18,6 +18,8 @@ import {
   Expression,
 } from 'node_modules/@rnmapbox/maps/src/utils/MapboxStyles';
 
+export const geofencingZoneFillLayerId = 'geofencingZoneFill';
+
 type GeofencingZonesProps = {
   systemId: string | null;
   vehicleTypeId: string | null;
@@ -110,7 +112,7 @@ const GeofencingZone = ({geofencingZone}: GeofencingZoneProps) => {
       hitbox={hitboxCoveringIconOnly} // to not be able to hit multiple zones with one click
     >
       <MapboxGL.FillLayer
-        id="geofencingZoneFill"
+        id={geofencingZoneFillLayerId}
         slot="middle"
         style={{
           fillAntialias: true,

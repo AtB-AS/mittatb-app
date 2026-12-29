@@ -150,6 +150,7 @@ export const useFareContractInfoTexts = (
     preassignedFareProduct,
     fromFareZone,
     toFareZone,
+    fareZoneGroup,
     validTo,
     now,
   } = props;
@@ -165,6 +166,7 @@ export const useFareContractInfoTexts = (
     preassignedFareProduct,
     fromFareZone,
     toFareZone,
+    fareZoneGroup,
   );
 
   const secondsUntilValid = ((validTo || 0) - (now || 0)) / 1000;

@@ -17,7 +17,10 @@ import {BottomSheetHeader} from '../BottomSheetHeader';
 import {Platform, useWindowDimensions, View} from 'react-native';
 import {useBottomSheetStyles} from '../use-bottom-sheet-styles';
 import {ReduceMotion} from 'react-native-reanimated';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import {useSafeAreaPadding, useThemeContext} from '@atb/theme';
 import {useBottomSheetContext} from '../BottomSheetContext';
 import {useAccessibilityContext} from '@atb/modules/accessibility';
@@ -42,6 +45,7 @@ type BottomSheetModalProps = {
   enableDynamicSizing?: boolean;
   keyboardBehavior?: 'extend' | 'interactive' | 'fillParent';
   keyboardBlurBehavior?: 'none' | 'restore';
+  openCallback?: () => void;
   closeCallback?: () => void;
   fullyDismissedCallback?: () => void;
   Footer?: React.FC;
@@ -62,6 +66,7 @@ export const BottomSheetModal = ({
   enableDynamicSizing = true,
   keyboardBehavior = Platform.OS === 'ios' ? 'interactive' : 'extend',
   keyboardBlurBehavior,
+  openCallback,
   closeCallback,
   fullyDismissedCallback,
   Footer,
@@ -74,6 +79,8 @@ export const BottomSheetModal = ({
   const styles = useBottomSheetStyles();
   const {height: screenHeight} = useWindowDimensions();
   const {top: safeAreaTop} = useSafeAreaInsets();
+  // Space above the nearest SafeAreaProvider, e.g. the no internet banner.
+  const {y: frameTop} = useSafeAreaFrame();
   const [footerHeight, setFooterHeight] = useState(0);
   const {theme} = useThemeContext();
   const focusRef = React.useRef<View>(null);
@@ -150,8 +157,9 @@ export const BottomSheetModal = ({
     if (canRunCallbacksRef.current) return;
 
     canRunCallbacksRef.current = true;
+    openCallback?.();
     setIsOpen(true);
-  }, [setIsOpen]);
+  }, [openCallback, setIsOpen]);
 
   const {internalRef} = useInternalBottomSheetModalRef(
     bottomSheetModalRef,
@@ -211,7 +219,7 @@ export const BottomSheetModal = ({
       }}
       accessible={false}
       overrideReduceMotion={ReduceMotion.Never}
-      maxDynamicContentSize={screenHeight - safeAreaTop}
+      maxDynamicContentSize={screenHeight - frameTop - safeAreaTop}
       footerComponent={renderFooter}
       children={content}
     />

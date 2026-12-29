@@ -60,6 +60,13 @@ target 'app' do
       target.build_configurations.each do |config|
         # Workaround fix for https://github.com/facebook/react-native/issues/34106#issuecomment-1417685116
         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+
+        # Swift explicit module builds compile the libc++ module without the
+        # deployment target, so Swift/C++ interop code (Nitro) links iOS 18-only
+        # libc++ symbols and crashes at launch on iOS < 18.
+        if ['NitroModules', 'NitroAbt'].include?(target.name)
+          config.build_settings['SWIFT_ENABLE_EXPLICIT_MODULES'] = 'NO'
+        end
       end
     end
 

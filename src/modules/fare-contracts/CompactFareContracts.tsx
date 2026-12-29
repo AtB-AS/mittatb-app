@@ -1,6 +1,7 @@
 import {Button} from '@atb/components/button';
 import {
   FareZone,
+  FareZoneGroup,
   findReferenceDataById,
   SupplementProduct,
   useFirestoreConfigurationContext,
@@ -59,7 +60,8 @@ export const CompactFareContracts: React.FC<Props> = ({
   );
 
   const {t} = useTranslation();
-  const {fareZones, userProfiles} = useFirestoreConfigurationContext();
+  const {fareZones, fareZoneGroups, userProfiles} =
+    useFirestoreConfigurationContext();
   const {data: preassignedFareProducts} = useGetFareProductsQuery();
   const {data: supplementProducts} = useGetSupplementProductsQuery();
 
@@ -81,6 +83,7 @@ export const CompactFareContracts: React.FC<Props> = ({
               fareContract,
               serverNow,
               fareZones,
+              fareZoneGroups,
               userProfiles,
               preassignedFareProducts,
               supplementProducts,
@@ -105,6 +108,7 @@ export const getFareContractInfoDetails = (
   fareContract: FareContractType,
   now: number,
   fareZones: FareZone[],
+  fareZoneGroups: FareZoneGroup[],
   userProfiles: UserProfile[],
   preassignedFareProducts: PreassignedFareProduct[],
   supplementProducts: SupplementProduct[],
@@ -113,6 +117,7 @@ export const getFareContractInfoDetails = (
     endDateTime,
     fareProductRef: productRef,
     fareZoneRefs,
+    groupOfFareZonesRef,
   } = fareContract.travelRights[0];
   let validTo = endDateTime.getTime();
   const validityStatus = getValidityStatus(now, fareContract);
@@ -124,6 +129,9 @@ export const getFareContractInfoDetails = (
     : undefined;
   const toFareZone = lastZone
     ? findReferenceDataById(fareZones, lastZone)
+    : undefined;
+  const fareZoneGroup = groupOfFareZonesRef
+    ? findReferenceDataById(fareZoneGroups, groupOfFareZonesRef)
     : undefined;
   const preassignedFareProduct = findReferenceDataById(
     preassignedFareProducts,
@@ -161,6 +169,7 @@ export const getFareContractInfoDetails = (
     preassignedFareProduct: preassignedFareProduct,
     fromFareZone: fromFareZone,
     toFareZone: toFareZone,
+    fareZoneGroup,
     userProfilesWithCount,
     baggageProductsWithCount,
     status: validityStatus,

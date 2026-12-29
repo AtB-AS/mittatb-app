@@ -702,7 +702,7 @@ export const ShmoWarnings = {
     'An error has occurred and the trip is paused in our systems. Press the button below to continue the trip.',
     'Det har oppstått ein feil og turen er pauset i våre system. Trykk på knappen nedenfor for å fortsette turen.',
   ),
-  vehicleDisabled: _(
+  vehicleUnavailable: _(
     'Dette kjøretøyet er ikke tilgjengelig akkurat nå',
     'This vehicle is not available right now',
     'Dette køyretøyet er ikkje tilgjengeleg akkurat no',

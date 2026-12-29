@@ -1,6 +1,6 @@
 import {QueryClient} from '@tanstack/react-query';
 import {ReactNode} from 'react';
-import {isAxiosError} from 'axios';
+import {defaultRetry} from './default-retry';
 import {PersistQueryClientProvider} from '@tanstack/react-query-persist-client';
 import {createAsyncStoragePersister} from '@tanstack/query-async-storage-persister';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -11,12 +11,7 @@ const queryClient = new QueryClient({
     queries: {
       // Run queries even when offline to trigger errors instead of pausing.
       networkMode: 'always',
-      retry: (failureCount, error) => {
-        if (isAxiosError(error) && error.response?.status === 429) {
-          return false;
-        }
-        return failureCount < 3; // Default is 3
-      },
+      retry: defaultRetry,
       refetchOnWindowFocus: false,
     },
     mutations: {

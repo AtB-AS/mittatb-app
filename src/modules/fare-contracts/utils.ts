@@ -12,6 +12,7 @@ import {
 } from '@atb-as/utils';
 import {
   FareZone,
+  FareZoneGroup,
   findReferenceDataById,
   getReferenceDataName,
   useFirestoreConfigurationContext,
@@ -223,11 +224,10 @@ export const useFareZoneSummary = (
   preassignedFareProduct?: PreassignedFareProduct,
   fromFareZone?: FareZone,
   toFareZone?: FareZone,
+  fareZoneGroup?: FareZoneGroup,
 ) => {
   const {t, language} = useTranslation();
   const {fareProductTypeConfigs} = useFirestoreConfigurationContext();
-
-  if (!fromFareZone || !toFareZone) return undefined;
 
   const fareProductTypeConfig = fareProductTypeConfigs.find(
     (c) => c.type === preassignedFareProduct?.type,
@@ -235,6 +235,9 @@ export const useFareZoneSummary = (
   const zoneSelectionModeDisabledForProduct =
     fareProductTypeConfig?.configuration.zoneSelectionMode === 'none';
   if (zoneSelectionModeDisabledForProduct) return undefined;
+
+  if (fareZoneGroup) return getReferenceDataName(fareZoneGroup, language);
+  if (!fromFareZone || !toFareZone) return undefined;
 
   return fareZonesSummary(fromFareZone, toFareZone, language, t);
 };

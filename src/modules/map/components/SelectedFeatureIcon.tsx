@@ -10,6 +10,8 @@ import {
   VehicleFeaturePropertiesSchema,
 } from '@atb/api/types/mobility';
 
+const followFontScale = [0.8, 2];
+
 export const SelectedFeatureIcon = ({
   selectedFeature,
 }: {
@@ -32,7 +34,7 @@ export const SelectedFeatureIcon = ({
     reachFullScaleAtZoomLevel: 0,
     textSizeFactor,
   });
-  const {iconImage} = iconStyle;
+  const {iconImage, iconSizeScaleRange} = iconStyle;
   if (!selectedFeatureWithId) {
     return null;
   }
@@ -75,6 +77,8 @@ export const SelectedFeatureIcon = ({
           textTranslateAnchor: 'viewport',
           iconTextFit: 'both',
           iconSize: 1,
+          iconSizeScaleRange:
+            pinType === 'stop' ? followFontScale : iconSizeScaleRange,
           iconAllowOverlap: true,
         }}
       />

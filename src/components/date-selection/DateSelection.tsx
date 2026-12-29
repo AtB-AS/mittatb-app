@@ -124,7 +124,6 @@ export const DateSelection = ({
         options={DepartureDateOptions.map((option) => ({
           option,
           text: t(DeparturesTexts.dateNavigation.options[option]),
-          selected: searchTime.option === option,
         }))}
         bottomSheetModalRef={bottomSheetModalRef}
         onCloseFocusRef={onCloseFocusRef}

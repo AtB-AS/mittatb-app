@@ -36,6 +36,7 @@ export type RemoteConfig = {
   enable_map_3d: boolean;
   enable_map_pitch: boolean;
   enable_map_tile_preloading: boolean;
+  enable_no_internet_banner: boolean;
   enable_non_transit_trip_search: boolean;
   enable_nynorsk: boolean;
   enable_new_token_barcode_base64: boolean;
@@ -119,6 +120,7 @@ export const defaultRemoteConfig: RemoteConfig = {
   enable_map_3d: true,
   enable_map_pitch: false,
   enable_map_tile_preloading: false,
+  enable_no_internet_banner: false,
   enable_non_transit_trip_search: true,
   enable_new_token_barcode_base64: false,
   enable_nynorsk: true,
@@ -245,6 +247,9 @@ export function getConfig(): RemoteConfig {
   const enable_map_tile_preloading =
     values['enable_map_tile_preloading']?.asBoolean() ??
     defaultRemoteConfig.enable_map_tile_preloading;
+  const enable_no_internet_banner =
+    values['enable_no_internet_banner']?.asBoolean() ??
+    defaultRemoteConfig.enable_no_internet_banner;
   const enable_non_transit_trip_search =
     values['enable_non_transit_trip_search']?.asBoolean() ??
     defaultRemoteConfig.enable_non_transit_trip_search;
@@ -428,6 +433,7 @@ export function getConfig(): RemoteConfig {
     enable_map_3d,
     enable_map_pitch,
     enable_map_tile_preloading,
+    enable_no_internet_banner,
     enable_non_transit_trip_search,
     enable_new_token_barcode_base64,
     enable_nynorsk,

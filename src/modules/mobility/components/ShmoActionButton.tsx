@@ -194,7 +194,7 @@ export const ShmoActionButton = ({
       {vehicle?.isDisabled && (
         <MessageInfoBox
           type="warning"
-          message={t(ShmoWarnings.vehicleDisabled)}
+          message={t(ShmoWarnings.vehicleUnavailable)}
         />
       )}
       {initShmoOneStopBookingIsError && (

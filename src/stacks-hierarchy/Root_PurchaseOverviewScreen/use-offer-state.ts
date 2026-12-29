@@ -27,7 +27,10 @@ import {
   getCheapestOffer,
 } from './offer-price-calculator';
 import {searchTripPatternOffers} from '@atb/api/sales';
-import {mapToOfferSearchLegs} from '@atb/stacks-hierarchy/Root_TripSelectionScreen/utils';
+import {
+  doesOfferCoverTrip,
+  mapToOfferSearchLegs,
+} from '@atb/stacks-hierarchy/Root_TripSelectionScreen/utils';
 
 export type UserProfileWithCountAndOffer = UserProfileWithCount & {
   offer: TicketOffer;
@@ -290,7 +293,11 @@ export function useOfferState({
               bonusProductId,
             };
             const response = await searchTripPatternOffers(params);
-            offers = response.offers;
+            // Don't sell an offer that only covers part of the trip
+            const coversTrip = response.offers.every((offer) =>
+              doesOfferCoverTrip(offer, selection.legs),
+            );
+            offers = coversTrip ? response.offers : [];
           } else {
             const params: OfferSearchParams = {
               zones: selection?.zones && [

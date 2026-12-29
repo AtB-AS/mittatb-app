@@ -2,22 +2,42 @@ import React from 'react';
 import {Button} from '@atb/components/button';
 import {Loading} from '@atb/components/loading';
 import {MessageInfoBox} from '@atb/components/message-info-box';
-import {MobilityTexts} from '@atb/translations/screens/subscreens/MobilityTexts';
-import {useTranslation} from '@atb/translations';
+import {
+  MobilityTexts,
+  ShmoWarnings,
+} from '@atb/translations/screens/subscreens/MobilityTexts';
+import {Language, useTranslation} from '@atb/translations';
+import {TFunc} from '@leile/lobo-t';
 import {ExternalLink} from '@atb/assets/svg/mono-icons/navigation';
+import {isErrorResponse} from '@atb/api/utils';
+import {isVehicleNotAvailableError} from '../utils';
 
 type AppSwitchActionButtonProps = {
   label: string;
   onPress: () => void;
   isLoading: boolean;
-  hasError: boolean;
+  error: unknown;
+};
+
+const getAppSwitchErrorMessage = (
+  error: unknown,
+  t: TFunc<typeof Language>,
+) => {
+  if (isVehicleNotAvailableError(error)) {
+    return t(ShmoWarnings.vehicleUnavailable);
+  }
+  // Claiming the value code (benefit or bonus voucher) failed.
+  if (isErrorResponse(error) && error.kind === 'VALUE_CODE_ERROR') {
+    return t(MobilityTexts.errorLoadingValueCode.message);
+  }
+  return t(ShmoWarnings.somethingWentWrong);
 };
 
 export const AppSwitchActionButton = ({
   label,
   onPress,
   isLoading,
-  hasError,
+  error,
 }: AppSwitchActionButtonProps) => {
   const {t} = useTranslation();
 
@@ -25,15 +45,21 @@ export const AppSwitchActionButton = ({
     return <Loading />;
   }
 
-  if (hasError) {
+  if (error) {
+    // A vehicle that is gone stays gone, so retrying can't succeed.
+    const canRetry = !isVehicleNotAvailableError(error);
     return (
       <MessageInfoBox
         type="error"
-        message={t(MobilityTexts.errorLoadingValueCode.message)}
-        onPressConfig={{
-          action: onPress,
-          text: t(MobilityTexts.errorLoadingValueCode.retry),
-        }}
+        message={getAppSwitchErrorMessage(error, t)}
+        onPressConfig={
+          canRetry
+            ? {
+                action: onPress,
+                text: t(MobilityTexts.errorLoadingValueCode.retry),
+              }
+            : undefined
+        }
       />
     );
   }
