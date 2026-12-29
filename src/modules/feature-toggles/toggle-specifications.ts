@@ -78,6 +78,10 @@ export const toggleSpecifications = [
     remoteConfigKey: 'enable_map_tile_preloading',
   },
   {
+    name: 'isNoInternetBannerEnabled',
+    remoteConfigKey: 'enable_no_internet_banner',
+  },
+  {
     name: 'isNonTransitTripSearchEnabled',
     remoteConfigKey: 'enable_non_transit_trip_search',
   },

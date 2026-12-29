@@ -124,8 +124,8 @@ importers:
         specifier: ^12.2.0
         version: 12.2.0(zod@4.1.11)
       '@atb-as/generate-assets':
-        specifier: ^18.20.0
-        version: 18.20.0
+        specifier: ^18.22.0
+        version: 18.22.0
       '@atb-as/mapbox-shared':
         specifier: ^1.0.4
         version: 1.0.4(@atb-as/theme@16.4.0)
@@ -620,8 +620,8 @@ packages:
     peerDependencies:
       zod: ^4.1.11
 
-  '@atb-as/generate-assets@18.20.0':
-    resolution: {integrity: sha512-ue9ZN3qUDg9SNsongUEOzlc5uWXbicO84rtm3ekvvnJ0Yko+aXDUtIjEYJP2eFqJobJHnH5W9ICEbQ3YAljl/w==}
+  '@atb-as/generate-assets@18.22.0':
+    resolution: {integrity: sha512-SJ4SzHF/535Vx9g4GScQ4bz63aqTDT5TVDsW4jxKDU9pPO2lA6U9Sqw4J8yBe64XI3Bn/18WCj26WBFBmLuaAg==}
     hasBin: true
 
   '@atb-as/mapbox-shared@1.0.4':
@@ -7831,7 +7831,7 @@ snapshots:
       yargs: 17.7.2
       zod: 4.1.11
 
-  '@atb-as/generate-assets@18.20.0':
+  '@atb-as/generate-assets@18.22.0':
     dependencies:
       '@atb-as/theme': 14.0.1
       commander: 9.5.0
