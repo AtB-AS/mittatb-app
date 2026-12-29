@@ -16,8 +16,6 @@ type Args = {
   allTokenInspectable: boolean | undefined;
   /** Remote config `enable_token_fallback` */
   enableFallback: boolean;
-  /** Remote config `use_trygg_overgang_qr_code` */
-  useStaticQr: boolean;
 };
 
 /**
@@ -50,11 +48,8 @@ export const getMobileTokenStatus = ({
   thisDeviceRemoteToken,
   allTokenInspectable,
   enableFallback,
-  useStaticQr,
 }: Args): MobileTokenStatus => {
-  const fallbackStatus = getFallbackStatus(useStaticQr);
-  const unknown = enableFallback ? fallbackStatus : 'error';
-  const inspectable = useStaticQr ? 'staticQr' : 'success-and-inspectable';
+  const unknown = enableFallback ? 'fallback' : 'error';
 
   if (lifecycleStatus !== 'done') return 'loading';
   // The token details may arrive shortly after `start` resolves
@@ -86,8 +81,5 @@ export const getMobileTokenStatus = ({
     !thisDeviceRemoteToken &&
     allTokenInspectable === undefined;
   if (isMissingFromList) return 'loading';
-  return inspectable;
+  return 'success-and-inspectable';
 };
-
-export const getFallbackStatus = (useStaticQr: boolean): MobileTokenStatus =>
-  useStaticQr ? 'staticQr' : 'fallback';

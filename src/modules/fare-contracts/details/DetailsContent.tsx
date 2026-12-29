@@ -118,7 +118,7 @@ export const DetailsContent: React.FC<Props> = ({
 
   const firstTravelRight = fc.travelRights[0];
   const {userProfiles} = useFirestoreConfigurationContext();
-  const {isInspectable, mobileTokenStatus} = useMobileTokenContext();
+  const {isInspectable} = useMobileTokenContext();
   const {benefits} = useOperatorBenefitsForFareProduct(
     preassignedFareProduct?.id,
     getSingleUserProfileRef(fc.travelRights),
@@ -217,13 +217,7 @@ export const DetailsContent: React.FC<Props> = ({
       )}
 
       {isInspectable && validityStatus === 'valid' && (
-        <GenericSectionItem
-          style={
-            mobileTokenStatus === 'staticQr'
-              ? styles.enlargedWhiteBarcodePaddingView
-              : undefined
-          }
-        >
+        <GenericSectionItem>
           <Barcode validityStatus={validityStatus} fc={fc} />
         </GenericSectionItem>
       )}
@@ -342,10 +336,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => {
     globalMessages: {
       flex: 1,
       rowGap: theme.spacing.medium,
-    },
-    enlargedWhiteBarcodePaddingView: {
-      backgroundColor: '#ffffff',
-      paddingVertical: theme.spacing.xLarge * 2,
     },
   };
 });

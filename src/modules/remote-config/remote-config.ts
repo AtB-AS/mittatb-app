@@ -88,7 +88,6 @@ export type RemoteConfig = {
   service_disruption_url: string;
   token_timeout_in_seconds: number;
   use_product_api_v2: boolean;
-  use_trygg_overgang_qr_code: boolean;
 };
 
 export const defaultRemoteConfig: RemoteConfig = {
@@ -173,7 +172,6 @@ export const defaultRemoteConfig: RemoteConfig = {
   service_disruption_url: '',
   token_timeout_in_seconds: 10,
   use_product_api_v2: false,
-  use_trygg_overgang_qr_code: false,
 };
 
 export type RemoteConfigKeys = keyof RemoteConfig;
@@ -400,9 +398,6 @@ export function getConfig(): RemoteConfig {
   const use_product_api_v2 =
     values['use_product_api_v2']?.asBoolean() ??
     defaultRemoteConfig.use_product_api_v2;
-  const use_trygg_overgang_qr_code =
-    values['use_trygg_overgang_qr_code']?.asBoolean() ??
-    defaultRemoteConfig.use_trygg_overgang_qr_code;
 
   return {
     default_map_filter,
@@ -480,6 +475,5 @@ export function getConfig(): RemoteConfig {
     service_disruption_url,
     token_timeout_in_seconds,
     use_product_api_v2,
-    use_trygg_overgang_qr_code,
   };
 }

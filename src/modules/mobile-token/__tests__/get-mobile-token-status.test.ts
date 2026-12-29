@@ -19,7 +19,6 @@ const inspectable: Args = {
   thisDeviceRemoteToken: {isInspectable: true},
   allTokenInspectable: undefined,
   enableFallback: true,
-  useStaticQr: false,
 };
 
 const status = (args: Partial<Args>) =>
@@ -94,10 +93,6 @@ describe('getMobileTokenStatus', () => {
         thisDeviceRemoteToken: {isInspectable: false},
       }),
     ).toBe('success-not-inspectable');
-  });
-
-  it('shows the static QR code for an inspectable token when configured', () => {
-    expect(status({useStaticQr: true})).toBe('staticQr');
   });
 
   it('is loading while a token missing from the list is replaced', () => {

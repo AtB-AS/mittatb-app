@@ -88,7 +88,6 @@ export type MobileTokenStatus =
   | 'loading'
   | 'success-and-inspectable'
   | 'success-not-inspectable'
-  | 'staticQr'
   | 'error'
   | 'fallback';
 

@@ -9,7 +9,6 @@ import {FareContractTexts, useTranslation} from '@atb/translations';
 import {useIsFocusedAndActive} from '@atb/utils/use-is-focused-and-active';
 import Bugsnag from '@bugsnag/react-native';
 import {renderAztec} from '@entur-private/abt-mobile-barcode-javascript-lib';
-import QRCode from 'qrcode';
 import React, {RefObject, useEffect, useRef, useState} from 'react';
 import {Alert, View} from 'react-native';
 import {NativeTouchable} from '@atb/components/native-touchable';
@@ -66,8 +65,6 @@ const BarcodeContent = ({fc}: {fc: FareContractType}) => {
       return <LoadingBarcode />;
     case 'fallback':
       return <StaticAztec fc={fc} />;
-    case 'staticQr':
-      return <StaticQrCode fc={fc} />;
     case 'success-and-inspectable':
       return <BarcodeInspectionView fc={fc} />;
     case 'success-not-inspectable':
@@ -238,54 +235,6 @@ const StaticAztec = ({fc}: {fc: FareContractType}) => {
   );
 };
 
-const StaticQrCode = ({fc}: {fc: FareContractType}) => {
-  const styles = useStyles();
-  const {t} = useTranslation();
-  const [qrCodeSvg, setQrCodeSvg] = useState<string>();
-  const onCloseFocusRef = useRef<View | null>(null);
-  const bottomSheetModalRef = useRef<BottomSheetModalMethods | null>(null);
-
-  useEffect(() => {
-    if (fc.qrCode) {
-      QRCode.toString(fc.qrCode, {type: 'svg'}).then(setQrCodeSvg);
-    }
-  }, [fc.qrCode, setQrCodeSvg]);
-
-  if (!qrCodeSvg) return null;
-
-  return (
-    <>
-      <View
-        style={[
-          styles.aztecCode,
-          styles.staticQrCode,
-          styles.staticQrCodeSmall,
-        ]}
-      >
-        <NativeTouchable
-          variant="block"
-          onPress={() => bottomSheetModalRef.current?.present()}
-          accessibilityRole="button"
-          accessibilityLabel={t(
-            FareContractTexts.details.barcodeA11yLabelWithActivation,
-          )}
-          testID="staticQRCode"
-          ref={onCloseFocusRef}
-        >
-          <SecureView style={styles.secureViewFill}>
-            <SvgXml xml={qrCodeSvg} width="100%" height="100%" />
-          </SecureView>
-        </NativeTouchable>
-      </View>
-      <StaticBarcodeBottomSheet
-        qrCodeSvg={qrCodeSvg}
-        onCloseFocusRef={onCloseFocusRef}
-        bottomSheetModalRef={bottomSheetModalRef}
-      />
-    </>
-  );
-};
-
 const useStyles = StyleSheet.createThemeHook(() => ({
   sessionReplayMask: {
     flex: 1,
@@ -316,14 +265,11 @@ const useStyles = StyleSheet.createThemeHook(() => ({
     flex: 1,
     backgroundColor: '#ffffff',
   },
-  staticQrCode: {
+  largeBarcode: {
     padding: 0,
     marginLeft: 'auto',
     marginRight: 'auto',
     maxWidth: 250,
-  },
-  staticQrCodeSmall: {
-    maxWidth: 125,
   },
 }));
 
@@ -349,7 +295,7 @@ const StaticBarcodeBottomSheet = ({
       snapPoints={['80%']}
     >
       <SessionReplayMask style={styles.staticBottomContainer}>
-        <View style={[styles.aztecCode, styles.staticQrCode]}>
+        <View style={[styles.aztecCode, styles.largeBarcode]}>
           <NativeTouchable
             variant="block"
             onPress={() => bottomSheetModalRef.current?.dismiss()}
