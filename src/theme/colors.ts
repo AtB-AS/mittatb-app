@@ -94,7 +94,7 @@ export type ForegroundType = keyof ContrastColor['foreground'];
  * ThemeIcon. The resolution priority is:
  *
  * 1. ContrastColor object → foreground[type]
- * 2. Status string ("info", "error", …) → status hue (primary.background)
+ * 2. SurfaceColorName string ("info", "neutral", …) → surface[x].strong.background
  * 3. TextColor string ("primary", "secondary", "disabled") → foreground.dynamic
  * 4. Raw ColorValue → passthrough
  * 5. undefined → foreground.dynamic.primary
