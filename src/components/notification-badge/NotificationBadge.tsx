@@ -23,7 +23,7 @@ export const NotificationBadge = ({count}: Props) => {
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
     >
-      <ThemeText typography="body__xs" color={theme.color.status.error.primary}>
+      <ThemeText typography="body__xs" color={theme.color.surface.error.strong}>
         {count}
       </ThemeText>
     </View>
@@ -36,6 +36,6 @@ const useStyles = StyleSheet.createThemeHook((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: theme.border.radius.circle,
-    backgroundColor: theme.color.status.error.primary.background,
+    backgroundColor: theme.color.surface.error.strong.background,
   },
 }));

@@ -14,7 +14,7 @@ export function useFareProductColor(fareProductType?: string): ContrastColor {
   const transportColor = useTransportColor(mode, subMode);
 
   if (!mode) {
-    return theme.color.status.valid.primary;
+    return theme.color.surface.valid.strong;
   }
   return transportColor;
 }

@@ -693,7 +693,7 @@ export const Profile_DebugInfoScreen = () => {
             suffixNode={
               serverOverrides.length > 0 ? (
                 <NotificationIndicator
-                  color={theme.color.status.error.primary}
+                  color={theme.color.surface.error.strong}
                   iconSize="normal"
                 />
               ) : undefined

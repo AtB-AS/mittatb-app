@@ -225,24 +225,24 @@ export const Profile_DesignSystemScreen = ({
                 style={{marginRight: 12}}
                 svg={Ticket}
                 size="xSmall"
-                notification={{color: theme.color.status.valid.primary}}
+                notification={{color: theme.color.surface.valid.strong}}
               />
               <ThemeIcon
                 style={{marginRight: 12}}
                 svg={Ticket}
                 size="small"
-                notification={{color: theme.color.status.warning.primary}}
+                notification={{color: theme.color.surface.warning.strong}}
               />
               <ThemeIcon
                 style={{marginRight: 12}}
                 svg={Ticket}
-                notification={{color: theme.color.status.info.primary}}
+                notification={{color: theme.color.surface.info.strong}}
               />
               <ThemeIcon
                 style={{marginRight: 12}}
                 svg={Ticket}
                 size="large"
-                notification={{color: theme.color.status.error.primary}}
+                notification={{color: theme.color.surface.error.strong}}
               />
             </View>
             <View style={styles.contentContainer}>
@@ -255,7 +255,7 @@ export const Profile_DesignSystemScreen = ({
                 svg={Ticket}
                 size="xSmall"
                 notification={{
-                  color: theme.color.status.valid.primary,
+                  color: theme.color.surface.valid.strong,
                   backgroundColor: theme.color.background.neutral[0],
                 }}
               />
@@ -264,7 +264,7 @@ export const Profile_DesignSystemScreen = ({
                 svg={Ticket}
                 size="small"
                 notification={{
-                  color: theme.color.status.warning.primary,
+                  color: theme.color.surface.warning.strong,
                   backgroundColor: theme.color.background.neutral[0],
                 }}
               />
@@ -272,7 +272,7 @@ export const Profile_DesignSystemScreen = ({
                 style={{marginRight: 12}}
                 svg={Ticket}
                 notification={{
-                  color: theme.color.status.info.primary,
+                  color: theme.color.surface.info.strong,
                   backgroundColor: theme.color.background.neutral[0],
                 }}
               />
@@ -281,7 +281,7 @@ export const Profile_DesignSystemScreen = ({
                 svg={Ticket}
                 size="large"
                 notification={{
-                  color: theme.color.status.error.primary,
+                  color: theme.color.surface.error.strong,
                   backgroundColor: theme.color.background.neutral[0],
                 }}
               />
@@ -909,7 +909,7 @@ export const Profile_DesignSystemScreen = ({
                   mode="primary"
                   rightIcon={{
                     svg: Delete,
-                    notificationColor: theme.color.status.error.primary,
+                    notificationColor: theme.color.surface.error.strong,
                   }}
                   style={{margin: 4}}
                 />
@@ -947,7 +947,7 @@ export const Profile_DesignSystemScreen = ({
                     mode="primary"
                     leftIcon={{
                       svg: Add,
-                      notificationColor: theme.color.status.valid.primary,
+                      notificationColor: theme.color.surface.valid.strong,
                     }}
                     style={{margin: 4}}
                   />

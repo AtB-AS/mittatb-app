@@ -128,7 +128,7 @@ export const Root_TabNavigatorStack = () => {
       shouldShowPaymentAgreementDiscovery
     ) {
       return {
-        color: theme.color.status.error.primary,
+        color: theme.color.surface.error.strong,
         backgroundColor: theme.color.surface.neutral.strong,
       };
     }

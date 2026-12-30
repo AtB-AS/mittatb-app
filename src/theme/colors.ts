@@ -6,23 +6,25 @@ import {
   createExtendedThemes,
   createTextTypeStyles,
   createThemesFor,
-  StatusColorName,
+  SurfaceColorName,
   TextColor,
   ThemeVariant,
 } from '@atb-as/theme';
 import {AppOrgs} from '../../types/app-orgs';
 
 export type {
-  StatusColorName as Statuses,
   Mode,
   TextColor,
   ContrastColor,
   TextNames,
   SurfaceColorName,
   TransportColors,
-  StatusColors,
-  StatusColor,
 } from '@atb-as/theme';
+
+export type Statuses = Extract<
+  SurfaceColorName,
+  'valid' | 'info' | 'warning' | 'error'
+>;
 
 export {textNames} from '@atb-as/theme';
 
@@ -75,11 +77,11 @@ export const themes = createExtendedThemes<AppThemeExtension>(mainThemes, {
   },
 });
 
-export const isStatusColor = (
+export const isSurfaceColor = (
   color: unknown,
   theme: Theme,
-): color is StatusColorName =>
-  Object.keys(theme.color.status).includes(color as string);
+): color is SurfaceColorName =>
+  Object.keys(theme.color.surface).includes(color as string);
 export const isTextColor = (color: unknown, theme: Theme): color is TextColor =>
   Object.keys(theme.color.foreground.dynamic).includes(color as string);
 
@@ -92,20 +94,20 @@ export type ForegroundType = keyof ContrastColor['foreground'];
  * ThemeIcon. The resolution priority is:
  *
  * 1. ContrastColor object → foreground[type]
- * 2. Status string ("info", "error", …) → status hue (primary.background)
+ * 2. SurfaceColorName string ("info", "neutral", …) → surface[x].strong.background
  * 3. TextColor string ("primary", "secondary", "disabled") → foreground.dynamic
  * 4. Raw ColorValue → passthrough
  * 5. undefined → foreground.dynamic.primary
  */
 export function resolveColorValue(
-  color: ContrastColor | StatusColorName | TextColor | ColorValue | undefined,
+  color: ContrastColor | SurfaceColorName | TextColor | ColorValue | undefined,
   type: ForegroundType,
   theme: Theme,
 ): string {
   if (typeof color === 'object') {
     return color.foreground[type];
-  } else if (isStatusColor(color, theme)) {
-    return theme.color.status[color].primary.background;
+  } else if (isSurfaceColor(color, theme)) {
+    return theme.color.surface[color].strong.background;
   } else if (isTextColor(color, theme) || color === undefined) {
     return theme.color.foreground.dynamic[color ?? type];
   } else {

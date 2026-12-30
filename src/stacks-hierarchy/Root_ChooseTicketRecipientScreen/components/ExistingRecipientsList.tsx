@@ -108,7 +108,7 @@ export const ExistingRecipientsList = ({
             icon: (props) => (
               <Delete
                 {...props}
-                fill={theme.color.status.error.primary.background}
+                fill={theme.color.surface.error.strong.background}
               />
             ),
             onPress: () => onDeletePress(item),

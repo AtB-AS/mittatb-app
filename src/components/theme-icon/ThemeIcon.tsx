@@ -2,7 +2,7 @@ import {useThemeContext} from '@atb/theme';
 import {
   ContrastColor,
   resolveColorValue,
-  Statuses,
+  SurfaceColorName,
   TextColor,
   Theme,
 } from '@atb/theme/colors';
@@ -16,7 +16,11 @@ import {
 import React from 'react';
 import {notifyBugsnag} from '@atb/utils/bugsnag-utils';
 
-export type IconColor = ContrastColor | TextColor | Statuses | ColorValue;
+export type IconColor =
+  | ContrastColor
+  | TextColor
+  | SurfaceColorName
+  | ColorValue;
 export type ThemeIconProps = {
   svg(props: SvgProps): React.JSX.Element;
   color?: IconColor;

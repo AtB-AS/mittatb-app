@@ -110,8 +110,8 @@ const PrimaryTag: React.FC<BaseTagProps> = ({
 
 const usePrimaryTagStyles = StyleSheet.createThemeHook((theme) => ({
   container: {
-    backgroundColor: theme.color.status.info.primary.background,
-    borderColor: theme.color.status.info.primary.background,
+    backgroundColor: theme.color.surface.info.strong.background,
+    borderColor: theme.color.surface.info.strong.background,
   },
 }));
 
@@ -203,20 +203,20 @@ const SemanticTag: React.FC<
 
 const useSemanticTagStyles = StyleSheet.createThemeHook((theme) => ({
   info: {
-    backgroundColor: theme.color.status.info.secondary.background,
-    borderColor: theme.color.status.info.primary.background,
+    backgroundColor: theme.color.surface.info.subtle.background,
+    borderColor: theme.color.surface.info.strong.background,
   },
   valid: {
-    backgroundColor: theme.color.status.valid.secondary.background,
-    borderColor: theme.color.status.valid.primary.background,
+    backgroundColor: theme.color.surface.valid.subtle.background,
+    borderColor: theme.color.surface.valid.strong.background,
   },
   error: {
-    backgroundColor: theme.color.status.error.secondary.background,
-    borderColor: theme.color.status.error.primary.background,
+    backgroundColor: theme.color.surface.error.subtle.background,
+    borderColor: theme.color.surface.error.strong.background,
   },
   warning: {
-    backgroundColor: theme.color.status.warning.secondary.background,
-    borderColor: theme.color.status.warning.primary.background,
+    backgroundColor: theme.color.surface.warning.subtle.background,
+    borderColor: theme.color.surface.warning.strong.background,
   },
 }));
 

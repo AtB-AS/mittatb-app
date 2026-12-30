@@ -368,7 +368,7 @@ export const Profile_RootScreen = ({navigation}: ProfileProps) => {
                 leftIcon={{
                   svg: Phone,
                   notificationColor: unreadCount
-                    ? theme.color.status.error.primary
+                    ? theme.color.surface.error.strong
                     : undefined,
                 }}
                 text={t(ProfileTexts.sections.contact.chat)}
@@ -426,7 +426,7 @@ export const Profile_RootScreen = ({navigation}: ProfileProps) => {
                     serverOverrides.length
                       ? {
                           svg: ChevronRight,
-                          notificationColor: theme.color.status.error.primary,
+                          notificationColor: theme.color.surface.error.strong,
                         }
                       : undefined
                   }

@@ -2,26 +2,34 @@ import {ContrastColor, resolveColorValue, Theme} from '../colors';
 
 /**
  * Minimal theme subset sufficient for resolveColorValue and the type guards
- * it depends on (isStatusColor, isTextColor).
+ * it depends on (isSurfaceColor, isTextColor).
  */
 const theme = {
   color: {
-    status: {
+    surface: {
+      neutral: {
+        strong: {background: '#37424a'},
+        subtle: {background: '#e1e8eb'},
+      },
+      accent: {
+        strong: {background: '#007c92'},
+        subtle: {background: '#b8dbe2'},
+      },
       valid: {
-        primary: {background: '#608000'},
-        secondary: {background: '#e4f0c2'},
+        strong: {background: '#608000'},
+        subtle: {background: '#e4f0c2'},
       },
       info: {
-        primary: {background: '#0959aa'},
-        secondary: {background: '#c2d9f0'},
+        strong: {background: '#0959aa'},
+        subtle: {background: '#c2d9f0'},
       },
       warning: {
-        primary: {background: '#e5b21a'},
-        secondary: {background: '#f7e8ba'},
+        strong: {background: '#e5b21a'},
+        subtle: {background: '#f7e8ba'},
       },
       error: {
-        primary: {background: '#a1122a'},
-        secondary: {background: '#f2c0c8'},
+        strong: {background: '#a1122a'},
+        subtle: {background: '#f2c0c8'},
       },
     },
     foreground: {
@@ -64,7 +72,7 @@ describe('resolveColorValue', () => {
     });
   });
 
-  describe('Status string', () => {
+  describe('Surface color string', () => {
     it('should resolve "info" to the info status hue', () => {
       expect(resolveColorValue('info', 'primary', theme)).toBe('#0959aa');
     });
@@ -81,7 +89,15 @@ describe('resolveColorValue', () => {
       expect(resolveColorValue('warning', 'primary', theme)).toBe('#e5b21a');
     });
 
-    it('should ignore the type parameter for status strings', () => {
+    it('should resolve "neutral" to the neutral surface strong background', () => {
+      expect(resolveColorValue('neutral', 'primary', theme)).toBe('#37424a');
+    });
+
+    it('should resolve "accent" to the accent surface strong background', () => {
+      expect(resolveColorValue('accent', 'primary', theme)).toBe('#007c92');
+    });
+
+    it('should ignore the type parameter for surface color strings', () => {
       expect(resolveColorValue('info', 'secondary', theme)).toBe('#0959aa');
       expect(resolveColorValue('info', 'disabled', theme)).toBe('#0959aa');
     });
