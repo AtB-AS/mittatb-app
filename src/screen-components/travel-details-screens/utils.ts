@@ -623,6 +623,20 @@ function isExpressBoatLeg(leg: Leg): boolean {
 }
 
 /**
+ * Only checks boarding/destination harbors. Cancelled stops between
+ * the boarding and arrival stops don't count, as the trip would still be valid.
+ */
+export function hasCancelledExpressBoatLeg(legs: Leg[]): boolean {
+  return legs
+    .filter(isExpressBoatLeg)
+    .some(
+      (leg) =>
+        !!leg.fromEstimatedCall?.cancellation ||
+        !!leg.toEstimatedCall?.cancellation,
+    );
+}
+
+/**
  * A booking trip is identified by a trip whose non-free legs are all express
  * boat legs carrying a datedServiceJourney. Trips that combine express boat
  * with other transport modes are not sold. When matched we sell a boat-single

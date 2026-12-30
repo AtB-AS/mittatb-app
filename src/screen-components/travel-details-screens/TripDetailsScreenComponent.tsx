@@ -22,6 +22,7 @@ import {
   getNonFreeLegs,
   getTicketInfoForExpressBoatBookingTrip,
   getTripPatternAnalytics,
+  hasCancelledExpressBoatLeg,
   type TripAnalytics,
 } from './utils';
 import {formatToClock, secondsBetween} from '@atb/utils/date';
@@ -232,6 +233,11 @@ function usePurchaseSelectionFromTrip(
 
   if (!isFromTravelSearchToTicketBoatEnabled) {
     // Boat ticket is disabled, avoid returning any ticket info
+    return;
+  }
+
+  // Do not allow purchase if either from/to harbor is closed
+  if (hasCancelledExpressBoatLeg(nonFreeLegs)) {
     return;
   }
 
