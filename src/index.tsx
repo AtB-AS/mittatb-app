@@ -44,6 +44,7 @@ import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 import {BottomSheetContextProvider} from './components/bottom-sheet/BottomSheetContext';
 import {EventStreamContextProvider} from './modules/event-stream/EventStreamContext';
 import {StoredTripPatternsContextProvider} from '@atb/modules/store-trip-patterns';
+import {GlobalSnackbarContextProvider} from '@atb/components/snackbar';
 
 configureAndStartBugsnag();
 configureReanimatedLogger({
@@ -113,13 +114,15 @@ export const App = () => {
                                                       <GlobalMessagesContextProvider>
                                                         <AnnouncementsContextProvider>
                                                           <NotificationContextProvider>
-                                                            <BottomSheetModalProvider>
-                                                              <BottomSheetContextProvider>
-                                                                <OnboardingContextProvider>
-                                                                  <RootStack />
-                                                                </OnboardingContextProvider>
-                                                              </BottomSheetContextProvider>
-                                                            </BottomSheetModalProvider>
+                                                            <GlobalSnackbarContextProvider>
+                                                              <BottomSheetModalProvider>
+                                                                <BottomSheetContextProvider>
+                                                                  <OnboardingContextProvider>
+                                                                    <RootStack />
+                                                                  </OnboardingContextProvider>
+                                                                </BottomSheetContextProvider>
+                                                              </BottomSheetModalProvider>
+                                                            </GlobalSnackbarContextProvider>
                                                           </NotificationContextProvider>
                                                         </AnnouncementsContextProvider>
                                                       </GlobalMessagesContextProvider>

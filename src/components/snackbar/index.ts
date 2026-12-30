@@ -4,7 +4,10 @@ export type {
   SnackbarContent,
   SnackbarProps,
 } from './Snackbar';
-export {useSnackbar} from './use-snackbar';
+export {
+  GlobalSnackbarContextProvider,
+  useGlobalSnackbar,
+} from './GlobalSnackbarContext';
 export {useSnackbarVerticalPositionAnimation} from './use-snackbar-vertical-position-animation';
 export {useSnackbarIsVisible} from './use-snackbar-is-visible';
 export {useSnackbarScreenReaderFocus} from './use-snackbar-screen-reader-focus';
