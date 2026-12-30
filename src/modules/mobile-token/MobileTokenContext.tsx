@@ -39,7 +39,6 @@ import {setAttestationRequirementReporter} from './attestation-requirement';
 import {useTokenLifecycle} from './use-token-lifecycle';
 import {useAutomaticTokenReset} from './use-automatic-token-reset';
 import {
-  getFallbackStatus,
   getHasInspectionRight,
   getMobileTokenStatus,
 } from './get-mobile-token-status';
@@ -87,7 +86,6 @@ export const MobileTokenContextProvider = ({children}: Props) => {
     token_timeout_in_seconds,
     enable_token_fallback,
     enable_token_fallback_on_timeout,
-    use_trygg_overgang_qr_code,
   } = useRemoteConfigContext();
 
   const [isTimeout, setIsTimeout] = useState(false);
@@ -222,7 +220,6 @@ export const MobileTokenContextProvider = ({children}: Props) => {
     thisDeviceRemoteToken,
     allTokenInspectable,
     enableFallback: enable_token_fallback,
-    useStaticQr: use_trygg_overgang_qr_code,
   });
 
   const isLoading = tokenStatus === 'loading';
@@ -272,7 +269,7 @@ export const MobileTokenContextProvider = ({children}: Props) => {
       ? 'success-not-inspectable'
       : isTimeout || alwaysFallback
         ? enable_token_fallback_on_timeout
-          ? getFallbackStatus(use_trygg_overgang_qr_code)
+          ? 'fallback'
           : 'loading'
         : tokenStatus;
 
@@ -397,7 +394,6 @@ function timeoutHandler<T>(fn: () => T, timeoutInSeconds: number): () => void {
  * @param mobileTokenStatus - The current status of the mobile token.
  *   - `'success-and-inspectable'`: The token is successfully generated and can be inspected.
  *   - `'fallback'`: The token is in a fallback state and can be inspected.
- *   - `'staticQr'`: The token is represented as a static QR and can be inspected.
  *   - `'error'`: The token generation failed and is not inspectable.
  *   - `'success-not-inspectable'`: The token is generated but cannot be inspected.
  *   - `'loading'`: The token is in the process of being generated and is not inspectable.
@@ -409,7 +405,6 @@ export const getIsInspectableFromStatus = (
   switch (mobileTokenStatus) {
     case 'success-and-inspectable':
     case 'fallback':
-    case 'staticQr':
       return true;
     case 'error':
     case 'success-not-inspectable':

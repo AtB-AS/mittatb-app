@@ -176,7 +176,6 @@ export const useNonInspectableTokenWarning = () => {
   switch (mobileTokenStatus) {
     case 'success-and-inspectable':
     case 'fallback':
-    case 'staticQr':
     case 'loading':
       return undefined;
     case 'error':
@@ -200,7 +199,6 @@ export const useOtherDeviceIsInspectableWarning = () => {
   switch (mobileTokenStatus) {
     case 'success-and-inspectable':
     case 'fallback':
-    case 'staticQr':
     case 'loading':
       return undefined;
     case 'error':
