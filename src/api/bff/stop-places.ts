@@ -62,3 +62,28 @@ export const getStopPlaceDistances = async (
 
   return result.data;
 };
+
+export type DefinedStopPlaceDistance = {
+  isDefined: boolean;
+  distance?: number;
+};
+
+/**
+ * Check whether a distance is defined between two stop places, in either
+ * direction. Unlike `getStopPlaceDistances`, distances calculated via other stop
+ * places do not count as defined.
+ */
+export const getDefinedStopPlaceDistance = async (
+  fromStopPlaceId: string,
+  toStopPlaceId: string,
+  opts?: AxiosRequestConfig,
+): Promise<DefinedStopPlaceDistance> => {
+  const url = '/bff/v2/stop-places/distances/defined';
+  const query = qs.stringify({fromStopPlaceId, toStopPlaceId});
+  const result = await client.get<DefinedStopPlaceDistance>(
+    stringifyUrl(url, query),
+    opts,
+  );
+
+  return result.data;
+};
