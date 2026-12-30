@@ -52,7 +52,7 @@ import {
   isActiveTripBooking,
 } from '@atb/modules/mobility';
 
-import {Snackbar, useSnackbar, useStableValue} from '@atb/components/snackbar';
+import {useGlobalSnackbar, useStableValue} from '@atb/components/snackbar';
 import {useActiveShmoBookingQuery} from '@atb/modules/mobility';
 import {MobilityTexts} from '@atb/translations/screens/subscreens/MobilityTexts';
 import {ThemeIcon} from '@atb/components/theme-icon';
@@ -91,7 +91,6 @@ export const DEFAULT_ZOOM_LEVEL = 14.5;
 
 export const Map = (props: MapProps) => {
   const {
-    includeSnackbar,
     isFocused,
     isMapTabFocused,
     tabBarHeight,
@@ -150,7 +149,7 @@ export const Map = (props: MapProps) => {
   } = useFeatureTogglesContext();
 
   const {getGeofencingZoneContent} = useGeofencingZoneContent();
-  const {snackbarProps, showSnackbar, hideSnackbar} = useSnackbar();
+  const {showSnackbar, hideSnackbar} = useGlobalSnackbar();
 
   const {data: activeShmoBooking} = useActiveShmoBookingQuery(isFocused);
 
@@ -236,6 +235,11 @@ export const Map = (props: MapProps) => {
     // hide the snackbar when the bottom sheet is closed
     !selectedFeature && hideSnackbar();
   }, [selectedFeature, hideSnackbar]);
+
+  useEffect(() => {
+    // hide the snackbar when navigating away from the map
+    !isFocused && hideSnackbar();
+  }, [isFocused, hideSnackbar]);
 
   const showGeofencingZoneSnackbar = useCallback(
     (geofencingZoneCode?: GeofencingZoneCode, isStationParking?: boolean) => {
@@ -566,14 +570,6 @@ export const Map = (props: MapProps) => {
           navigateToBonusScreen={props.navigateToBonusScreen}
           onBonusButtonLayoutChange={setBonusButtonHeight}
         />
-        {includeSnackbar && (
-          <Snackbar
-            {...snackbarProps}
-            onHideSnackbar={
-              isGeofencingZonesAsTilesEnabled ? hideSnackbar : undefined
-            }
-          />
-        )}
         {!!showShmoTesting && (
           <ShmoTesting navigateToShmoSupport={navigateToShmoSupport} />
         )}

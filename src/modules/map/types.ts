@@ -66,7 +66,6 @@ export type MapProps = {
   isMapTabFocused: boolean;
   tabBarHeight: number;
   initialLocation?: Location;
-  includeSnackbar?: boolean;
   navigateToQuay: NavigateToQuayCallback;
   navigateToDetails: NavigateToDetailsCallback;
   navigateToTripSearch: NavigateToTripSearchCallback;

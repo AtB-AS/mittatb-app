@@ -195,7 +195,6 @@ export const Map_RootScreen = ({
       navigateToPaymentMethods={navigateToPaymentMethods}
       navigateToBonusScreen={navigateToBonusScreen}
       navigateToPricingDetails={navigateToPricingDetails}
-      includeSnackbar={true}
     />
   );
 };
