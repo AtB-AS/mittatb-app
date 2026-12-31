@@ -4,7 +4,14 @@ import {
   type PurchaseSelectionType,
 } from '../types';
 import {createEmptyBuilder} from '../purchase-selection-builder';
-import {TEST_INPUT, TEST_PRODUCT, TEST_SELECTION} from './test-utils';
+import {
+  TEST_INPUT,
+  TEST_PRODUCT,
+  TEST_SELECTION,
+  TEST_SUPPLEMENT_PRODUCT,
+  TEST_TYPE_CONFIG,
+  TEST_USER_PROFILE,
+} from './test-utils';
 
 describe('PurchaseSelectionBuilder originFareContract', () => {
   let builder: PurchaseSelectionEmptyBuilder;
@@ -105,5 +112,52 @@ describe('PurchaseSelectionBuilder originFareContract', () => {
     expect(selection.preassignedFareProduct.id).toBe('P1');
     expect(selection.userProfilesWithCount).toHaveLength(1);
     expect(selection.userProfilesWithCount[0].id).toBe('UP1');
+  });
+
+  test('should keep supplement product granted by the origin product when the supplement fare product has no supplement product refs', () => {
+    const originProduct = {
+      ...TEST_PRODUCT,
+      id: 'ET1',
+      limitations: {
+        ...TEST_PRODUCT.limitations,
+        supplementProductRefs: ['SP1'],
+      },
+    };
+    const supplementFareProduct = {
+      ...TEST_PRODUCT,
+      id: 'SP1',
+      type: 'supplement',
+      limitations: {
+        ...TEST_PRODUCT.limitations,
+        supplementProductRefs: [],
+      },
+    };
+    const input = {
+      ...TEST_INPUT,
+      fareProductTypeConfigs: [
+        TEST_TYPE_CONFIG,
+        {...TEST_TYPE_CONFIG, type: 'supplement'},
+      ],
+      preassignedFareProducts: [originProduct, supplementFareProduct],
+    };
+    const originFareContract: FareContractStub = {
+      id: 'FC1',
+      product: originProduct,
+      startDate: new Date().toISOString(),
+      endDate: new Date().toISOString(),
+    };
+
+    const selection = createEmptyBuilder(input)
+      .forType('supplement')
+      .product(supplementFareProduct)
+      .originFareContract(originFareContract)
+      .supplementProducts([{...TEST_SUPPLEMENT_PRODUCT, id: 'SP1', count: 1}])
+      .userProfiles([{...TEST_USER_PROFILE, count: 1}])
+      .build().selection;
+
+    expect(selection.preassignedFareProduct.id).toBe('SP1');
+    expect(selection.supplementProductsWithCount).toHaveLength(1);
+    expect(selection.supplementProductsWithCount[0].id).toBe('SP1');
+    expect(selection.supplementProductsWithCount[0].count).toBe(1);
   });
 });
