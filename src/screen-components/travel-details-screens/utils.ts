@@ -470,6 +470,30 @@ export function getIsTooLateToBookFlexLine(
   );
 }
 
+/**
+ * The service journey whose live vehicle the trip map should follow: the
+ * next live leg to board, or the one in progress once every live leg has
+ * started.
+ */
+export function getServiceJourneyIdToFollow(
+  legs: Pick<Leg, 'expectedStartTime' | 'expectedEndTime' | 'serviceJourney'>[],
+  liveServiceJourneyIds: string[],
+  now: number,
+): string | undefined {
+  const liveLegs = legs.filter(
+    (leg) =>
+      !!leg.serviceJourney?.id &&
+      liveServiceJourneyIds.includes(leg.serviceJourney.id),
+  );
+  const nextToBoard = liveLegs.find(
+    (leg) => parseISO(leg.expectedStartTime).getTime() > now,
+  );
+  const inProgress = liveLegs.find(
+    (leg) => parseISO(leg.expectedEndTime).getTime() > now,
+  );
+  return (nextToBoard ?? inProgress ?? liveLegs[0])?.serviceJourney?.id;
+}
+
 export const getShouldShowLiveVehicle = (
   estimatedCalls: Pick<EstimatedCall, 'aimedDepartureTime'>[],
 ): boolean => {

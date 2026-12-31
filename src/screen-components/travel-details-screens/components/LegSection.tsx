@@ -55,6 +55,8 @@ import {Realtime as RealtimeDark} from '@atb/assets/svg/color/icons/status/dark'
 import {Realtime as RealtimeLight} from '@atb/assets/svg/color/icons/status/light';
 import {TripProps} from './Trip';
 import {Button} from '@atb/components/button';
+import {Map} from '@atb/assets/svg/mono-icons/map';
+import {useFontScale} from '@atb/utils/use-font-scale';
 import {useRealtimeText} from '../use-realtime-text';
 import {useNow} from '@atb/utils/use-now';
 import {useRemoteConfigContext} from '@atb/modules/remote-config';
@@ -90,6 +92,8 @@ type LegSectionProps = {
    */
   nextLegStartTime?: string;
   testID?: string;
+  /** Opens the trip map following this leg's live vehicle. */
+  onPressFollowVehicle?: () => void;
   onPressDeparture: TripProps['onPressDeparture'];
   onPressQuay: TripProps['onPressQuay'];
 };
@@ -102,11 +106,13 @@ export const LegSection: React.FC<LegSectionProps> = ({
   leg,
   nextLegStartTime,
   testID,
+  onPressFollowVehicle,
   onPressDeparture,
   onPressQuay,
 }) => {
   const {t, language} = useTranslation();
   const style = useSectionStyles();
+  const fontScale = useFontScale();
   const {themeName} = useThemeContext();
   const onCloseFocusRef = React.useRef(null);
   const bottomSheetModalRef = React.useRef<BottomSheetModalMethods | null>(
@@ -501,28 +507,55 @@ export const LegSection: React.FC<LegSectionProps> = ({
             </TripRow>
           )}
           {leg.authority && <AuthorityRow {...leg.authority} />}
-          {realtimeText && (
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            >
-              <TripRow dimensionOverrides={NEW_TRIP_DIMENSIONS}>
-                <View style={style.realtime}>
-                  <ThemeIcon
-                    svg={themeName == 'dark' ? RealtimeDark : RealtimeLight}
-                    size="xSmall"
-                    style={style.realtimeIcon}
-                  />
-                  <ThemeText
-                    style={style.realtimeText}
-                    typography="body__s"
-                    type="secondary"
+          {(realtimeText || onPressFollowVehicle) && (
+            <TripRow dimensionOverrides={NEW_TRIP_DIMENSIONS}>
+              <View style={style.realtime}>
+                {realtimeText && (
+                  <View
+                    style={[
+                      style.realtimeTextContainer,
+                      fontScale >= 1.3 && style.realtimeTextContainerFullWidth,
+                    ]}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
                   >
-                    {realtimeText}
-                  </ThemeText>
-                </View>
-              </TripRow>
-            </View>
+                    <ThemeIcon
+                      svg={themeName == 'dark' ? RealtimeDark : RealtimeLight}
+                      size="xSmall"
+                      style={style.realtimeIcon}
+                    />
+                    <ThemeText
+                      style={style.realtimeText}
+                      typography="body__s"
+                      type="secondary"
+                    >
+                      {realtimeText}
+                    </ThemeText>
+                  </View>
+                )}
+                {onPressFollowVehicle && (
+                  <Button
+                    surfaceColor="accent"
+                    mode="secondary"
+                    type="small"
+                    expanded={false}
+                    leftIcon={{svg: Map}}
+                    text={t(
+                      TripDetailsTexts.trip.leg.live(
+                        t(
+                          getTranslatedModeName(
+                            leg.mode,
+                            leg.line?.transportSubmode,
+                          ),
+                        ),
+                      ),
+                    )}
+                    onPress={onPressFollowVehicle}
+                    style={style.followVehicleButton}
+                  />
+                )}
+              </View>
+            </TripRow>
           )}
           {hasIntermediateStops && (
             <IntermediateInfo
@@ -1040,7 +1073,23 @@ const useSectionStyles = StyleSheet.createThemeHook((theme) => ({
   },
   realtime: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
+    gap: theme.spacing.small,
+  },
+  realtimeTextContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  // With large text sizes the follow button gets its own line, so the
+  // realtime text is not squeezed into a narrow column beside it.
+  realtimeTextContainerFullWidth: {
+    minWidth: '100%',
+  },
+  followVehicleButton: {
+    flexShrink: 0,
+    marginLeft: 'auto',
   },
   realtimeIcon: {
     marginRight: theme.spacing.xSmall,
