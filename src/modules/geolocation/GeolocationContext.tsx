@@ -15,6 +15,7 @@ import Geolocation, {
 } from '@react-native-community/geolocation';
 import {
   check,
+  checkLocationAccuracy,
   checkMultiple,
   PERMISSIONS,
   PermissionStatus,
@@ -172,7 +173,14 @@ export const GeolocationContextProvider = ({children}: Props) => {
         openBlockedLocationAlert(requestPrecise);
       } else {
         const status = await requestGeolocationPermission(requestPrecise);
-        dispatch({type: 'PERMISSION_CHANGED', status, locationEnabled: true});
+        const generalStatus = requestPrecise
+          ? await checkGeolocationPermission(false)
+          : status;
+        dispatch({
+          type: 'PERMISSION_CHANGED',
+          status: generalStatus,
+          locationEnabled: true,
+        });
         dispatch({
           type: 'PRECISE_LOCATION_PERMISSION_CHANGED',
           status: status === 'granted' && requestPrecise,
@@ -343,6 +351,17 @@ const requestGeolocationPermission = async (
     if (permissionStatus === 'blocked') {
       openSettingsAlert(requestPrecise);
       return permissionStatus;
+    } else if (requestPrecise) {
+      if (permissionStatus === 'granted') {
+        return permissionStatus;
+      }
+      const whenInUseStatus = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+      if (whenInUseStatus === 'granted') {
+        openSettingsAlert(requestPrecise);
+        return permissionStatus;
+      }
+      await request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+      return await checkGeolocationPermission(requestPrecise);
     } else {
       return await request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
     }
@@ -352,12 +371,15 @@ const requestGeolocationPermission = async (
     if (permissionStatus === 'denied') {
       const permissions = [
         PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
-        ...(requestPrecise ? [] : [PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION]),
+        PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,
       ];
       const requestedStatus = await requestMultiple(permissions);
-      const permissionBlocked = permissions.every(
-        (permission) => requestedStatus[permission] === 'blocked',
-      );
+      const permissionBlocked = requestPrecise
+        ? requestedStatus[PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION] ===
+          'blocked'
+        : permissions.every(
+            (permission) => requestedStatus[permission] === 'blocked',
+          );
       if (permissionBlocked) {
         openSettingsAlert(requestPrecise);
         return permissionStatus;
@@ -443,7 +465,16 @@ export async function checkGeolocationPermission(
   checkPrecise: boolean,
 ): Promise<PermissionStatus> {
   if (Platform.OS === 'ios') {
-    return await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+    const status = await check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+    if (checkPrecise && status === 'granted') {
+      try {
+        const accuracy = await checkLocationAccuracy();
+        return accuracy === 'full' ? status : 'denied';
+      } catch {
+        return 'denied';
+      }
+    }
+    return status;
   } else {
     if (checkPrecise) {
       const status = await check(PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION);
