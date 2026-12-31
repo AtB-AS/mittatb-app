@@ -167,6 +167,7 @@ export const Trip: React.FC<TripProps> = ({
                   destination: leg && getLineDestinationName(t, leg),
                 };
               }),
+              followVehicle: hasLiveVehicle,
               mapFilter,
               stopIds: getStopIdsFromLegs(tripPatternLegs),
             });
