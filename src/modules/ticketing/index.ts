@@ -3,7 +3,11 @@ export {
   useTicketingContext,
 } from './TicketingContext';
 export {useGetHasReservationOrAvailableFareContract} from './use-get-has-reservation-or-available-fare-contract';
-export {useFareContracts, useNeedsRefreshStore} from './use-fare-contracts';
+export {
+  useFareContracts,
+  useNeedsRefreshStore,
+  invalidateFareContractsQuery,
+} from './use-fare-contracts';
 export {useListRecurringPaymentsQuery} from './use-list-recurring-payments-query';
 export {
   usePaymentAgreementsQuery,
