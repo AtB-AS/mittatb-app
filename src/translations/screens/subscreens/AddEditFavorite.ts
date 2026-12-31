@@ -36,16 +36,16 @@ const AddEditFavoriteTexts = {
       ),
     },
     icon: {
-      label: _('Ikon', 'Icon', 'Ikon'),
+      label: _('Emoji', 'Emoji', 'Emoji'),
       a11yLabel: _(
-        'Ikon for favoritten',
-        'Favourite icon',
-        'Ikon for favoritten',
+        'Emoji for favoritten',
+        'Favourite emoji',
+        'Emoji for favoritten',
       ),
       a11yHint: _(
-        'Aktivér for å velge ikon for favoritten',
-        'Activate to select favourite icon',
-        'Aktiver for å velje eit ikon for favoritten',
+        'Aktivér for å velge emoji for favoritten',
+        'Activate to select favourite emoji',
+        'Aktiver for å velje ein emoji for favoritten',
       ),
     },
   },

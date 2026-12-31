@@ -52,7 +52,7 @@ export function Summary({
           {t(PurchaseOverviewTexts.summary.price(formattedPrice))}
         </ThemeText>
       ) : isLoading ? (
-        <Loading size="large" />
+        <Loading size="small" />
       ) : null}
       {!isLoading && !!formattedPrice && originalPrice !== price && (
         <ThemeText
